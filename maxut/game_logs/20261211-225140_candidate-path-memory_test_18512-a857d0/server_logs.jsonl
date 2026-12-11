@@ -1,0 +1,757 @@
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [118 745]: wall (0/1 steps)", "time": "2026-12-11T16:48:57.352613225Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [119 745]: wall (0/1 steps)", "time": "2026-12-11T16:48:57.352615465Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [121 744]: wall (2/3 steps)", "time": "2026-12-11T16:48:57.352618688Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [117 745]: wall (4/5 steps)", "time": "2026-12-11T16:48:57.352621634Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [122 744]: wall (4/5 steps)", "time": "2026-12-11T16:48:57.352624304Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [119 745]: wall (1/2 steps)", "time": "2026-12-11T16:48:58.850334416Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [119 745]: wall (0/5 steps)", "time": "2026-12-11T16:48:58.85033649Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 path limited to 0/1 steps: cell [119 744] is taken by another mouse", "time": "2026-12-11T16:48:58.853366499Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [119 745]: wall (1/2 steps)", "time": "2026-12-11T16:49:00.351992361Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [125 746]: wall (2/3 steps)", "time": "2026-12-11T16:49:00.351999738Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (4/5 steps)", "time": "2026-12-11T16:49:00.352008039Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (0/3 steps)", "time": "2026-12-11T16:49:01.852434439Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [128 750]: wall (4/5 steps)", "time": "2026-12-11T16:49:03.350316721Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (0/3 steps)", "time": "2026-12-11T16:49:03.350320878Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed path limited to 4/5 steps: cell [129 750] is taken by another mouse", "time": "2026-12-11T16:49:03.353226516Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (1/5 steps)", "time": "2026-12-11T16:49:04.850773768Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [128 737]: wall (2/3 steps)", "time": "2026-12-11T16:49:04.850789808Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:04.850792895Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (1/5 steps)", "time": "2026-12-11T16:49:04.850795454Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (0/3 steps)", "time": "2026-12-11T16:49:04.850797518Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed path limited to 0/1 steps: cell [129 750] is taken by another mouse", "time": "2026-12-11T16:49:04.853586482Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:49:06.353754851Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [130 737]: wall (2/3 steps)", "time": "2026-12-11T16:49:06.353758369Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:06.353763023Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (1/5 steps)", "time": "2026-12-11T16:49:06.35376728Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (0/3 steps)", "time": "2026-12-11T16:49:06.353771103Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed path limited to 0/1 steps: cell [129 750] is taken by another mouse", "time": "2026-12-11T16:49:06.357043469Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:49:07.851672052Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:07.851677775Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (1/5 steps)", "time": "2026-12-11T16:49:07.851680832Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (0/3 steps)", "time": "2026-12-11T16:49:07.851684185Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed path limited to 0/1 steps: cell [129 750] is taken by another mouse", "time": "2026-12-11T16:49:07.854604909Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:49:09.354149369Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [134 738]: wall (3/4 steps)", "time": "2026-12-11T16:49:09.354153405Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:09.354158086Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (1/5 steps)", "time": "2026-12-11T16:49:09.354161571Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (0/3 steps)", "time": "2026-12-11T16:49:09.354167314Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed path limited to 0/1 steps: cell [129 750] is taken by another mouse", "time": "2026-12-11T16:49:09.358772019Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:49:10.85135467Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:10.8513605Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (1/5 steps)", "time": "2026-12-11T16:49:10.851364531Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce dash truncated at [118 738]: cannot enter respawn room 195 from the maze (0/8 steps)", "time": "2026-12-11T16:49:10.851370541Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce dash missed enemy 5f1352900f2c735ab0c5ae229d3ba6cb: the target at [119 737] is not right in front of the head at [119 738]", "time": "2026-12-11T16:49:10.85216288Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce was hit in the side for 30 from [119 737] (HP 70)", "time": "2026-12-11T16:49:10.852225642Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed path limited to 0/1 steps: cell [129 750] is taken by another mouse", "time": "2026-12-11T16:49:10.853799078Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:49:12.352273045Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [134 736]: wall (3/4 steps)", "time": "2026-12-11T16:49:12.352275969Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:12.352279076Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (1/5 steps)", "time": "2026-12-11T16:49:12.352281354Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (0/3 steps)", "time": "2026-12-11T16:49:12.35228379Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed path limited to 0/1 steps: cell [129 750] is taken by another mouse", "time": "2026-12-11T16:49:12.355578478Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:49:13.847857925Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [138 737]: wall (3/4 steps)", "time": "2026-12-11T16:49:13.847861467Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:13.847864115Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (1/5 steps)", "time": "2026-12-11T16:49:13.847866054Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (0/3 steps)", "time": "2026-12-11T16:49:13.847868123Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed path limited to 0/1 steps: cell [129 750] is taken by another mouse", "time": "2026-12-11T16:49:13.851376199Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:49:15.355622279Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [138 738]: wall (3/4 steps)", "time": "2026-12-11T16:49:15.35562667Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:15.355660563Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (1/5 steps)", "time": "2026-12-11T16:49:15.355668469Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (0/3 steps)", "time": "2026-12-11T16:49:15.355672761Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed path limited to 0/1 steps: cell [129 750] is taken by another mouse", "time": "2026-12-11T16:49:15.362848124Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:49:16.852728697Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [138 740]: wall (2/3 steps)", "time": "2026-12-11T16:49:16.852734215Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:16.852742674Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (1/5 steps)", "time": "2026-12-11T16:49:16.852755937Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (0/3 steps)", "time": "2026-12-11T16:49:16.852760968Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed path limited to 0/1 steps: cell [129 750] is taken by another mouse", "time": "2026-12-11T16:49:16.85636909Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:18.357969298Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (1/5 steps)", "time": "2026-12-11T16:49:18.35797589Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (0/3 steps)", "time": "2026-12-11T16:49:18.357981729Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 hit enemy 5f1352900f2c735ab0c5ae229d3ba6cb in the side for 30 (enemy HP 70)", "time": "2026-12-11T16:49:18.361379597Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed path limited to 0/1 steps: cell [129 750] is taken by another mouse", "time": "2026-12-11T16:49:18.364175351Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (3/5 steps)", "time": "2026-12-11T16:49:19.850106796Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:19.850111817Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (1/5 steps)", "time": "2026-12-11T16:49:19.850116819Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (0/3 steps)", "time": "2026-12-11T16:49:19.850119791Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 path limited to 2/3 steps: cell [126 746] is taken by another mouse", "time": "2026-12-11T16:49:19.853472449Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed path limited to 0/1 steps: cell [129 750] is taken by another mouse", "time": "2026-12-11T16:49:19.853474152Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (1/5 steps)", "time": "2026-12-11T16:49:21.351362964Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [134 742]: wall (2/3 steps)", "time": "2026-12-11T16:49:21.351366439Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:21.35137225Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (1/5 steps)", "time": "2026-12-11T16:49:21.351375301Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (0/3 steps)", "time": "2026-12-11T16:49:21.351378853Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 was hit in the back for 50 from [127 745] (HP 50)", "time": "2026-12-11T16:49:21.353111253Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed path limited to 0/1 steps: cell [129 750] is taken by another mouse", "time": "2026-12-11T16:49:21.354787172Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:49:22.852585675Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:22.852598403Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (1/5 steps)", "time": "2026-12-11T16:49:22.852603726Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (0/3 steps)", "time": "2026-12-11T16:49:22.852610193Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed path limited to 0/1 steps: cell [129 750] is taken by another mouse", "time": "2026-12-11T16:49:22.857502051Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:49:24.35445167Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [137 748]: wall (2/3 steps)", "time": "2026-12-11T16:49:24.354456337Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:24.354460852Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (1/5 steps)", "time": "2026-12-11T16:49:24.35446502Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (0/3 steps)", "time": "2026-12-11T16:49:24.354473157Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed path limited to 0/1 steps: cell [129 750] is taken by another mouse", "time": "2026-12-11T16:49:24.358473585Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec teleported [136 748] -> [144 748]", "time": "2026-12-11T16:49:24.358906026Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:49:25.850001714Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:25.850011998Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (1/5 steps)", "time": "2026-12-11T16:49:25.850015781Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (0/3 steps)", "time": "2026-12-11T16:49:25.850019755Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed path limited to 0/1 steps: cell [129 750] is taken by another mouse", "time": "2026-12-11T16:49:25.854125383Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:49:27.350812636Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [145 745]: wall (2/3 steps)", "time": "2026-12-11T16:49:27.350816207Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:27.350818756Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (1/5 steps)", "time": "2026-12-11T16:49:27.350821448Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (0/3 steps)", "time": "2026-12-11T16:49:27.35082475Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed path limited to 0/1 steps: cell [129 750] is taken by another mouse", "time": "2026-12-11T16:49:27.354522042Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:49:28.855465939Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [146 745]: wall (3/4 steps)", "time": "2026-12-11T16:49:28.855470295Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:28.855474249Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (1/5 steps)", "time": "2026-12-11T16:49:28.855478767Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (0/3 steps)", "time": "2026-12-11T16:49:28.855483344Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed path limited to 0/1 steps: cell [129 750] is taken by another mouse", "time": "2026-12-11T16:49:28.860946311Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:49:30.350544532Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [148 745]: wall (2/3 steps)", "time": "2026-12-11T16:49:30.350548352Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (1/5 steps)", "time": "2026-12-11T16:49:30.350555254Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (0/3 steps)", "time": "2026-12-11T16:49:30.350558913Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c hit enemy 274afd06fa2cfc0eeb32777558154c67 in the front for 20 (enemy HP 0)", "time": "2026-12-11T16:49:30.352571724Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce was hit in the back for 50 from [120 738] (HP 20)", "time": "2026-12-11T16:49:30.352579677Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c killed enemy 274afd06fa2cfc0eeb32777558154c67, +1 points (total 1)", "time": "2026-12-11T16:49:30.352629146Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:49:31.853033081Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [150 745]: wall (2/3 steps)", "time": "2026-12-11T16:49:31.853037679Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [133 755]: cannot enter respawn room 191 from the maze (2/5 steps)", "time": "2026-12-11T16:49:31.853042684Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:31.853046208Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (0/3 steps)", "time": "2026-12-11T16:49:31.853050108Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:49:33.353735075Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [152 745]: wall (2/3 steps)", "time": "2026-12-11T16:49:33.353737718Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [133 755]: cannot enter respawn room 191 from the maze (0/4 steps)", "time": "2026-12-11T16:49:33.353740971Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:33.353743951Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (0/3 steps)", "time": "2026-12-11T16:49:33.35374712Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:49:34.852029483Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [154 745]: wall (2/3 steps)", "time": "2026-12-11T16:49:34.852032348Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [133 755]: cannot enter respawn room 191 from the maze (0/4 steps)", "time": "2026-12-11T16:49:34.852035613Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:34.852039426Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (0/3 steps)", "time": "2026-12-11T16:49:34.852042383Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:49:36.350475527Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [156 745]: wall (2/3 steps)", "time": "2026-12-11T16:49:36.350478771Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [133 755]: cannot enter respawn room 191 from the maze (0/4 steps)", "time": "2026-12-11T16:49:36.350484634Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:36.35048755Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (0/3 steps)", "time": "2026-12-11T16:49:36.35048968Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec hit by rolling ball, damage 75 (HP 25/100)", "time": "2026-12-11T16:49:36.357323113Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:49:37.852998537Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [158 745]: wall (2/3 steps)", "time": "2026-12-11T16:49:37.853002246Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [133 755]: cannot enter respawn room 191 from the maze (0/4 steps)", "time": "2026-12-11T16:49:37.853007582Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:37.853011638Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (0/3 steps)", "time": "2026-12-11T16:49:37.853015361Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:49:39.351677518Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [160 745]: wall (2/3 steps)", "time": "2026-12-11T16:49:39.351681525Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [133 755]: cannot enter respawn room 191 from the maze (0/4 steps)", "time": "2026-12-11T16:49:39.351685889Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:39.351688996Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (0/3 steps)", "time": "2026-12-11T16:49:39.351692466Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:49:40.853831772Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [133 755]: cannot enter respawn room 191 from the maze (0/4 steps)", "time": "2026-12-11T16:49:40.853837919Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:40.853841374Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (0/3 steps)", "time": "2026-12-11T16:49:40.853887956Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:49:42.352558036Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [154 741]: wall (3/4 steps)", "time": "2026-12-11T16:49:42.352563089Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [133 755]: cannot enter respawn room 191 from the maze (0/4 steps)", "time": "2026-12-11T16:49:42.352567591Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:42.35257165Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (0/3 steps)", "time": "2026-12-11T16:49:42.352575443Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [133 755]: cannot enter respawn room 191 from the maze (0/4 steps)", "time": "2026-12-11T16:49:43.850236352Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:43.850240724Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (0/3 steps)", "time": "2026-12-11T16:49:43.850243692Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 hit enemy 5f1352900f2c735ab0c5ae229d3ba6cb in the side for 30 (enemy HP 40)", "time": "2026-12-11T16:49:43.851872119Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (3/5 steps)", "time": "2026-12-11T16:49:45.353253868Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [153 737]: wall (3/4 steps)", "time": "2026-12-11T16:49:45.353257398Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [133 755]: cannot enter respawn room 191 from the maze (0/4 steps)", "time": "2026-12-11T16:49:45.353261601Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:45.353264678Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (0/3 steps)", "time": "2026-12-11T16:49:45.353270857Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:49:46.855090852Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [133 755]: cannot enter respawn room 191 from the maze (0/4 steps)", "time": "2026-12-11T16:49:46.855098028Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:46.855103704Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (0/3 steps)", "time": "2026-12-11T16:49:46.855108633Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:49:48.350086912Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [133 755]: cannot enter respawn room 191 from the maze (0/4 steps)", "time": "2026-12-11T16:49:48.350095594Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:48.350099053Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (0/3 steps)", "time": "2026-12-11T16:49:48.350101732Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:49:49.859987071Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [133 755]: cannot enter respawn room 191 from the maze (0/4 steps)", "time": "2026-12-11T16:49:49.859991965Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:49.859994519Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (0/3 steps)", "time": "2026-12-11T16:49:49.859997147Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:49:51.350308528Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [161 738]: wall (2/3 steps)", "time": "2026-12-11T16:49:51.350312885Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [133 755]: cannot enter respawn room 191 from the maze (0/4 steps)", "time": "2026-12-11T16:49:51.350315637Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:51.350317721Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [118 738]: cannot enter respawn room 195 from the maze (0/3 steps)", "time": "2026-12-11T16:49:51.350319866Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce was hit in the back for 50 from [120 738] (HP 0)", "time": "2026-12-11T16:49:51.352039332Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce was killed by a hit", "time": "2026-12-11T16:49:51.352092142Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce died at [119 738]", "time": "2026-12-11T16:49:51.35209432Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:49:52.857975191Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [163 738]: wall (2/3 steps)", "time": "2026-12-11T16:49:52.857980411Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [133 755]: cannot enter respawn room 191 from the maze (0/4 steps)", "time": "2026-12-11T16:49:52.857986267Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:52.857991231Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:49:54.354722149Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [162 742]: wall (3/4 steps)", "time": "2026-12-11T16:49:54.354728197Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [133 755]: cannot enter respawn room 191 from the maze (0/4 steps)", "time": "2026-12-11T16:49:54.354733825Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:54.354738845Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:49:55.850624549Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [162 744]: wall (2/3 steps)", "time": "2026-12-11T16:49:55.850627022Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [133 755]: cannot enter respawn room 191 from the maze (0/4 steps)", "time": "2026-12-11T16:49:55.850629477Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:55.850632543Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:49:57.352300166Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [162 746]: wall (2/3 steps)", "time": "2026-12-11T16:49:57.352303707Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [133 755]: cannot enter respawn room 191 from the maze (0/4 steps)", "time": "2026-12-11T16:49:57.35230743Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:57.352310805Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:49:58.851761363Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [162 748]: wall (2/3 steps)", "time": "2026-12-11T16:49:58.851777215Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [133 755]: cannot enter respawn room 191 from the maze (0/4 steps)", "time": "2026-12-11T16:49:58.851782198Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:49:58.851785886Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 was hit in the back for 50 from [126 745] (HP 0)", "time": "2026-12-11T16:49:58.852598076Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 was killed by a hit", "time": "2026-12-11T16:49:58.852621365Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 died at [126 746]", "time": "2026-12-11T16:49:58.852623244Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [162 750]: wall (2/3 steps)", "time": "2026-12-11T16:50:00.355403092Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:50:00.355410647Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c hit enemy bcd4da936f8431a1d6ea2a5d3d723856 in the side for 30 (enemy HP 70)", "time": "2026-12-11T16:50:00.356980944Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [162 752]: wall (2/3 steps)", "time": "2026-12-11T16:50:01.860005193Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [136 758]: cannot enter respawn room 190 from the maze (4/5 steps)", "time": "2026-12-11T16:50:01.860009667Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:50:01.860013537Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [162 754]: wall (2/3 steps)", "time": "2026-12-11T16:50:03.354789267Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [136 758]: cannot enter respawn room 190 from the maze (0/2 steps)", "time": "2026-12-11T16:50:03.354796809Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:50:03.354801149Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [161 754]: wall (3/4 steps)", "time": "2026-12-11T16:50:04.854062741Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [136 758]: cannot enter respawn room 190 from the maze (0/2 steps)", "time": "2026-12-11T16:50:04.854068008Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:50:04.854072255Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [161 753]: wall (3/4 steps)", "time": "2026-12-11T16:50:06.352017841Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:50:06.35202182Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c hit enemy 9f37054eee2b891ca03f756b188c4e66 in the side, blocked by immunity or the spawn, for 0 (enemy HP 100)", "time": "2026-12-11T16:50:06.353395136Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [161 751]: wall (2/3 steps)", "time": "2026-12-11T16:50:07.849963975Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [136 758]: cannot enter respawn room 190 from the maze (0/2 steps)", "time": "2026-12-11T16:50:07.849967674Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:50:07.849969868Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [161 749]: wall (2/3 steps)", "time": "2026-12-11T16:50:09.351960595Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [136 758]: cannot enter respawn room 190 from the maze (0/2 steps)", "time": "2026-12-11T16:50:09.351965513Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:50:09.351968317Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [136 758]: cannot enter respawn room 190 from the maze (0/2 steps)", "time": "2026-12-11T16:50:10.853461323Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed hit enemy 5f1352900f2c735ab0c5ae229d3ba6cb in the back for 50 (enemy HP 0)", "time": "2026-12-11T16:50:10.855329615Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed killed enemy 5f1352900f2c735ab0c5ae229d3ba6cb, +1 points (total 2)", "time": "2026-12-11T16:50:10.855349745Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (1/5 steps)", "time": "2026-12-11T16:50:12.353123381Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c hit enemy 9f37054eee2b891ca03f756b188c4e66 in the side, blocked by immunity or the spawn, for 0 (enemy HP 60)", "time": "2026-12-11T16:50:12.355179934Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:50:13.850298798Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec at [149 747] picked up 1 cheese (cheese 1/2, coins 0/5)", "time": "2026-12-11T16:50:13.86053592Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec ate 1 cheese: HP 25 -> 75", "time": "2026-12-11T16:50:15.354348354Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:50:15.354354427Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:50:16.850519815Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec fell into a hatch at [151 750] and took damage 50 (HP 25/100)", "time": "2026-12-11T16:50:16.854233712Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 763]: wall (2/3 steps)", "time": "2026-12-11T16:50:18.352808758Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:50:18.352814194Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec at [151 752] picked up 1 cheese (cheese 1/2, coins 0/5)", "time": "2026-12-11T16:50:18.362682074Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec ate 1 cheese: HP 25 -> 75", "time": "2026-12-11T16:50:19.851866009Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [149 764]: wall (2/3 steps)", "time": "2026-12-11T16:50:19.851869441Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:50:19.851873756Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [150 754]: wall (2/3 steps)", "time": "2026-12-11T16:50:21.353023526Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [150 765]: wall (2/3 steps)", "time": "2026-12-11T16:50:21.35313308Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:50:21.353143613Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [149 754]: wall (3/4 steps)", "time": "2026-12-11T16:50:22.855615713Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:50:22.855624931Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c hit enemy 510138899fed733da0aeadfdfaf766d8 in the front for 20 (enemy HP 80)", "time": "2026-12-11T16:50:22.857747075Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (2/4 steps)", "time": "2026-12-11T16:50:24.351049812Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:50:24.351054354Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:50:25.851858928Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:50:25.85186253Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [144 754]: wall (2/3 steps)", "time": "2026-12-11T16:50:27.359445536Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:50:27.35945067Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:50:27.359455259Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:50:28.84949596Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 751]: cannot enter respawn room 192 from the maze (0/4 steps)", "time": "2026-12-11T16:50:28.849498822Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [149 758]: wall (2/3 steps)", "time": "2026-12-11T16:50:30.350686524Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:50:30.350690208Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed hit enemy bcd4da936f8431a1d6ea2a5d3d723856 in the side for 30 (enemy HP 40)", "time": "2026-12-11T16:50:30.352369274Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [149 760]: wall (2/3 steps)", "time": "2026-12-11T16:50:31.851748887Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:50:31.851754497Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [126 747]: cannot enter respawn room 193 from the maze (4/5 steps)", "time": "2026-12-11T16:50:31.851769662Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:50:33.351863083Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:50:33.351867642Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [150 758]: wall (4/5 steps)", "time": "2026-12-11T16:50:34.850449481Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:50:34.850453823Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:50:34.850461517Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [150 760]: wall (2/3 steps)", "time": "2026-12-11T16:50:36.352564611Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:50:36.352567428Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:50:36.352570299Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [150 762]: wall (2/3 steps)", "time": "2026-12-11T16:50:37.85762245Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:50:37.857627893Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:50:37.857631806Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:50:39.358629125Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:50:39.358646975Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec fell into a hatch at [152 761] and took damage 50 (HP 25/100)", "time": "2026-12-11T16:50:39.367903915Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [155 761]: wall (4/5 steps)", "time": "2026-12-11T16:50:40.852864743Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:50:40.85286807Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:50:40.852871257Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:50:42.350654174Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:50:42.350657054Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:50:43.852644558Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:50:43.852648015Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec hit enemy 8107ee40ee95f791ce4a134939c79583 in the back, blocked by the armor, for 0 (enemy HP 100)", "time": "2026-12-11T16:50:43.854366616Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:50:45.350982771Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:50:45.350986357Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [154 754]: wall (4/5 steps)", "time": "2026-12-11T16:50:46.860409579Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:50:46.860418293Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:50:46.860424309Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [154 756]: wall (2/3 steps)", "time": "2026-12-11T16:50:48.353050748Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:50:48.353056253Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:50:48.353061047Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:50:49.852139884Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:50:49.852144789Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:50:51.357216038Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [126 747]: cannot enter respawn room 193 from the maze (0/5 steps)", "time": "2026-12-11T16:50:51.357221535Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec died at [151 750]", "time": "2026-12-11T16:50:51.363984332Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec fell into a hatch at [151 750] and died (HP 25 of 100, at or below half max)", "time": "2026-12-11T16:50:51.363987477Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c dash truncated at [148 770]: cannot enter respawn room 187 from the maze (0/8 steps)", "time": "2026-12-11T16:50:52.849312125Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c dash missed enemy 10477ee3aa20c135d086e9a123c55b8b: the target at [148 769] is not right in front of the head at [149 770]", "time": "2026-12-11T16:50:52.850660584Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed hit enemy 3d533ebef433dff4e9fa8a6b1e8b5e60 in the side for 30 (enemy HP 70)", "time": "2026-12-11T16:50:52.850691226Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:50:54.350457419Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:50:55.852860278Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [122 733]: wall (4/5 steps)", "time": "2026-12-11T16:50:55.852863391Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:50:57.351051859Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [122 731]: wall (2/3 steps)", "time": "2026-12-11T16:50:57.351054934Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:50:58.85412038Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [122 729]: wall (2/3 steps)", "time": "2026-12-11T16:50:58.854125691Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:51:00.355238282Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [122 727]: wall (2/3 steps)", "time": "2026-12-11T16:51:00.355242288Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:51:01.854301291Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [122 725]: wall (2/3 steps)", "time": "2026-12-11T16:51:01.85430428Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:51:03.353189552Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [122 723]: wall (2/3 steps)", "time": "2026-12-11T16:51:03.353193003Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:51:04.85434656Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [122 721]: wall (2/3 steps)", "time": "2026-12-11T16:51:04.854350189Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:51:06.352679405Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [122 719]: wall (2/3 steps)", "time": "2026-12-11T16:51:06.352681922Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:51:07.853763848Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:51:09.354483715Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [121 715]: wall (2/3 steps)", "time": "2026-12-11T16:51:09.354488618Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c hit enemy 5ad684891f85c502b70c72d1114025cb in the back for 50 (enemy HP 20)", "time": "2026-12-11T16:51:10.853199878Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed fell into a hatch at [125 715] and took damage 50 (HP 50/100)", "time": "2026-12-11T16:51:10.855744489Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (1/5 steps)", "time": "2026-12-11T16:51:12.352940507Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [129 714]: wall (4/5 steps)", "time": "2026-12-11T16:51:12.35294439Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:51:13.853266277Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed died at [130 715]", "time": "2026-12-11T16:51:13.860024639Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed fell into a hatch at [130 715] and died (HP 50 of 100, at or below half max)", "time": "2026-12-11T16:51:13.86002728Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:51:15.355857634Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:51:16.850046623Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:51:18.351105531Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:51:19.859986069Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:51:21.353601146Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:51:22.855130958Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:51:24.357477262Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:51:25.853336009Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:51:27.349279691Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:51:28.851128628Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:51:30.351471747Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:51:31.851226105Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:51:33.352133929Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:51:34.852402707Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (0/4 steps)", "time": "2026-12-11T16:51:36.348371791Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [148 770]: cannot enter respawn room 187 from the maze (1/4 steps)", "time": "2026-12-11T16:51:40.8536297Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [146 768]: wall (2/3 steps)", "time": "2026-12-11T16:51:42.357576179Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [145 767]: wall (2/3 steps)", "time": "2026-12-11T16:51:43.850617602Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [145 765]: wall (2/3 steps)", "time": "2026-12-11T16:51:45.350994129Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c dash truncated at [142 764]: cannot enter respawn room 188 from the maze (4/5 steps)", "time": "2026-12-11T16:51:46.852390851Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c dash missed enemy c6cfc3a381e7df3b4ff143951212c918: the target at [142 763] is not right in front of the head at [143 764]", "time": "2026-12-11T16:51:46.853518301Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [143 765]: wall (0/1 steps)", "time": "2026-12-11T16:51:48.350997821Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [144 765]: wall (1/2 steps)", "time": "2026-12-11T16:51:49.853309002Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [142 764]: cannot enter respawn room 188 from the maze (1/3 steps)", "time": "2026-12-11T16:51:51.353168087Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c hit enemy c6cfc3a381e7df3b4ff143951212c918 in the side for 30 (enemy HP 70)", "time": "2026-12-11T16:51:52.856485933Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [141 763]: wall (1/2 steps)", "time": "2026-12-11T16:51:54.351785199Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c path limited to 0/1 steps: cell [142 763] is taken by another mouse", "time": "2026-12-11T16:51:54.354608953Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [141 763]: wall (1/2 steps)", "time": "2026-12-11T16:51:55.85134201Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c path limited to 0/1 steps: cell [142 763] is taken by another mouse", "time": "2026-12-11T16:51:55.855318677Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [141 763]: wall (1/2 steps)", "time": "2026-12-11T16:51:57.351910269Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c path limited to 0/1 steps: cell [142 763] is taken by another mouse", "time": "2026-12-11T16:51:57.354841258Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c hit enemy c6cfc3a381e7df3b4ff143951212c918 in the side for 30 (enemy HP 40)", "time": "2026-12-11T16:51:58.854654953Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [141 763]: wall (1/2 steps)", "time": "2026-12-11T16:52:00.351957991Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c path limited to 0/1 steps: cell [142 763] is taken by another mouse", "time": "2026-12-11T16:52:00.354381086Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [141 763]: wall (1/2 steps)", "time": "2026-12-11T16:52:01.852324908Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c path limited to 0/1 steps: cell [142 763] is taken by another mouse", "time": "2026-12-11T16:52:01.855818277Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [141 763]: wall (1/2 steps)", "time": "2026-12-11T16:52:03.353034071Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c path limited to 0/1 steps: cell [142 763] is taken by another mouse", "time": "2026-12-11T16:52:03.356880555Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c hit enemy c6cfc3a381e7df3b4ff143951212c918 in the side for 30 (enemy HP 10)", "time": "2026-12-11T16:52:04.852986967Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [141 763]: wall (1/2 steps)", "time": "2026-12-11T16:52:06.351866459Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c path limited to 0/1 steps: cell [142 763] is taken by another mouse", "time": "2026-12-11T16:52:06.355887486Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [141 763]: wall (1/2 steps)", "time": "2026-12-11T16:52:07.854260482Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c path limited to 0/1 steps: cell [142 763] is taken by another mouse", "time": "2026-12-11T16:52:07.857664445Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [141 763]: wall (1/2 steps)", "time": "2026-12-11T16:52:09.352929007Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c path limited to 0/1 steps: cell [142 763] is taken by another mouse", "time": "2026-12-11T16:52:09.357154946Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c hit enemy c6cfc3a381e7df3b4ff143951212c918 in the side for 30 (enemy HP 0)", "time": "2026-12-11T16:52:10.857346016Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c killed enemy c6cfc3a381e7df3b4ff143951212c918, +1 points (total 3)", "time": "2026-12-11T16:52:10.857398125Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [142 764]: cannot enter respawn room 188 from the maze (1/5 steps)", "time": "2026-12-11T16:52:12.351912695Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [139 761]: cannot enter respawn room 189 from the maze (4/5 steps)", "time": "2026-12-11T16:52:13.852592187Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [139 761]: cannot enter respawn room 189 from the maze (2/5 steps)", "time": "2026-12-11T16:52:15.357373839Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [137 759]: wall (2/3 steps)", "time": "2026-12-11T16:52:16.854047754Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [136 758]: cannot enter respawn room 190 from the maze (2/3 steps)", "time": "2026-12-11T16:52:18.353842492Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [136 758]: cannot enter respawn room 190 from the maze (2/5 steps)", "time": "2026-12-11T16:52:19.852018Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [134 756]: wall (2/3 steps)", "time": "2026-12-11T16:52:21.355847583Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [133 755]: cannot enter respawn room 191 from the maze (2/3 steps)", "time": "2026-12-11T16:52:22.861386811Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [133 755]: cannot enter respawn room 191 from the maze (2/5 steps)", "time": "2026-12-11T16:52:24.354205984Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [131 753]: wall (2/3 steps)", "time": "2026-12-11T16:52:25.853958012Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [130 752]: wall (2/3 steps)", "time": "2026-12-11T16:52:27.351665254Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [129 751]: cannot enter respawn room 192 from the maze (2/3 steps)", "time": "2026-12-11T16:52:28.854746526Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [129 751]: cannot enter respawn room 192 from the maze (2/5 steps)", "time": "2026-12-11T16:52:30.354111875Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [127 748]: wall (3/4 steps)", "time": "2026-12-11T16:52:31.851534666Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [126 747]: cannot enter respawn room 193 from the maze (2/3 steps)", "time": "2026-12-11T16:52:33.352292508Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c path limited to 4/5 steps: cell [127 742] is taken by another mouse", "time": "2026-12-11T16:52:34.852246475Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c dash missed enemy fad5d8bcf13944d2df14321659d2a1b5: the target at [126 742] is not right in front of the head at [127 743]", "time": "2026-12-11T16:52:34.852382503Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [122 743]: cannot enter respawn room 194 from the maze (4/5 steps)", "time": "2026-12-11T16:52:36.35201732Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [122 743]: cannot enter respawn room 194 from the maze (2/5 steps)", "time": "2026-12-11T16:52:37.852603224Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c was hit in the back for 50 from [123 742] (HP 50)", "time": "2026-12-11T16:52:39.352949512Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [118 738]: cannot enter respawn room 195 from the maze (2/3 steps)", "time": "2026-12-11T16:52:40.854156873Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [118 738]: cannot enter respawn room 195 from the maze (2/5 steps)", "time": "2026-12-11T16:52:42.351759841Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c was hit in the back for 50 from [120 738] (HP 0)", "time": "2026-12-11T16:52:42.354503195Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c was killed by a hit", "time": "2026-12-11T16:52:42.354523552Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c died at [119 738]", "time": "2026-12-11T16:52:42.35452592Z"}
+{"message": "trip lost 5 mice — points penalty -1 (0.5% each)", "time": "2026-12-11T16:52:42.364920757Z"}
+{"message": "no mice left in the maze — the squad respawns in 5 turn(s)", "time": "2026-12-11T16:52:42.36492322Z"}
+{"message": "no mice left in the maze — respawned 5 in respawn room 76", "time": "2026-12-11T16:52:49.86561275Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [711 819]: wall (2/3 steps)", "time": "2026-12-11T16:52:51.352888711Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [710 819]: wall (2/3 steps)", "time": "2026-12-11T16:52:51.352891699Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [709 819]: wall (1/2 steps)", "time": "2026-12-11T16:52:51.352895239Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed hit enemy e9463c5f05d2b2060a84f40a04ec2d45 in the front for 20 (enemy HP 10)", "time": "2026-12-11T16:52:51.354989453Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed was hit in the front, blocked by immunity or the spawn, for 0 from [710 813] (HP 100)", "time": "2026-12-11T16:52:51.35504482Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce gave up its spawn immunity by attacking", "time": "2026-12-11T16:52:52.853245641Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce hit enemy 7b830f4c63f10c832fcfea89b1954074 in the back for 50 (enemy HP 0)", "time": "2026-12-11T16:52:52.853405124Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce killed enemy 7b830f4c63f10c832fcfea89b1954074, +1 points (total 3)", "time": "2026-12-11T16:52:52.853421119Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [714 811]: cannot enter respawn room 75 from the maze (2/3 steps)", "time": "2026-12-11T16:52:54.355346711Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec gave up its spawn immunity by attacking", "time": "2026-12-11T16:52:54.357230651Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 hit enemy e9463c5f05d2b2060a84f40a04ec2d45 in the front for 20 (enemy HP 0)", "time": "2026-12-11T16:52:54.357420963Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec hit enemy b0c040ad9ead8444fedb2e5726f271a7 in the back for 50 (enemy HP 50)", "time": "2026-12-11T16:52:54.357426622Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 killed enemy e9463c5f05d2b2060a84f40a04ec2d45, +1 points (total 4)", "time": "2026-12-11T16:52:54.357510018Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [705 817]: cannot enter respawn room 77 from the maze (3/5 steps)", "time": "2026-12-11T16:52:55.856800647Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [705 817]: cannot enter respawn room 77 from the maze (1/5 steps)", "time": "2026-12-11T16:52:55.85680514Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c path limited to 2/3 steps: cell [705 816] is taken by another mouse", "time": "2026-12-11T16:52:55.863927941Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [714 811]: cannot enter respawn room 75 from the maze (1/5 steps)", "time": "2026-12-11T16:52:57.353875659Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [714 811]: cannot enter respawn room 75 from the maze (1/5 steps)", "time": "2026-12-11T16:52:57.353883944Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed gave up its spawn immunity by attacking", "time": "2026-12-11T16:52:57.356391709Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed hit enemy 93147f79ceb58cb0940c33140c035b0e in the back for 50 (enemy HP 20)", "time": "2026-12-11T16:52:57.356556262Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 path limited to 0/1 steps: cell [713 811] is taken by another mouse", "time": "2026-12-11T16:52:57.359034769Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec path limited to 0/1 steps: cell [713 811] is taken by another mouse", "time": "2026-12-11T16:52:57.359038718Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [714 811]: cannot enter respawn room 75 from the maze (1/5 steps)", "time": "2026-12-11T16:52:58.853708155Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [714 811]: cannot enter respawn room 75 from the maze (1/5 steps)", "time": "2026-12-11T16:52:58.853714215Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [701 820]: cannot enter respawn room 78 from the maze (1/2 steps)", "time": "2026-12-11T16:52:58.853723409Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c gave up its spawn immunity by attacking", "time": "2026-12-11T16:52:58.855250059Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c hit enemy 3789b237bc127e3b0029f4c3599d8ace in the side for 30 (enemy HP 0)", "time": "2026-12-11T16:52:58.855412597Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce hit enemy 21449a92f13359bdf3bdb2fdc28137d1 in the front for 20 (enemy HP 50)", "time": "2026-12-11T16:52:58.855418647Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c killed enemy 3789b237bc127e3b0029f4c3599d8ace, +1 points (total 5)", "time": "2026-12-11T16:52:58.855447306Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 path limited to 0/1 steps: cell [713 811] is taken by another mouse", "time": "2026-12-11T16:52:58.85827495Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec path limited to 0/1 steps: cell [713 811] is taken by another mouse", "time": "2026-12-11T16:52:58.858277605Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [714 811]: cannot enter respawn room 75 from the maze (1/5 steps)", "time": "2026-12-11T16:53:00.351883944Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [703 819]: wall (3/4 steps)", "time": "2026-12-11T16:53:00.351888471Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [719 807]: cannot enter respawn room 74 from the maze (4/5 steps)", "time": "2026-12-11T16:53:00.351893249Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec hit enemy 21449a92f13359bdf3bdb2fdc28137d1 in the side for 30 (enemy HP 20)", "time": "2026-12-11T16:53:00.353475421Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce was hit in the front for 20 from [714 808] (HP 80)", "time": "2026-12-11T16:53:00.3535206Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [705 817]: cannot enter respawn room 77 from the maze (2/5 steps)", "time": "2026-12-11T16:53:01.852345608Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [695 817]: wall (4/5 steps)", "time": "2026-12-11T16:53:01.852352189Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [719 807]: cannot enter respawn room 74 from the maze (2/4 steps)", "time": "2026-12-11T16:53:01.852357334Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 path limited to 2/3 steps: cell [713 808] is taken by another mouse", "time": "2026-12-11T16:53:01.853810712Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 gave up its spawn immunity by attacking", "time": "2026-12-11T16:53:01.853886895Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 dash missed enemy 21449a92f13359bdf3bdb2fdc28137d1: the target at [714 808] is not right in front of the head at [713 809]", "time": "2026-12-11T16:53:01.8539445Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [714 803]: wall (2/4 steps)", "time": "2026-12-11T16:53:03.35372216Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [721 806]: wall (3/4 steps)", "time": "2026-12-11T16:53:03.353751548Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [714 801]: wall (2/4 steps)", "time": "2026-12-11T16:53:04.851871028Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [701 820]: cannot enter respawn room 78 from the maze (4/5 steps)", "time": "2026-12-11T16:53:04.85187441Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [723 804]: cannot enter respawn room 73 from the maze (2/4 steps)", "time": "2026-12-11T16:53:04.851881943Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 path limited to 4/5 steps: cell [715 801] is taken by another mouse", "time": "2026-12-11T16:53:04.855311157Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [713 801]: wall (4/5 steps)", "time": "2026-12-11T16:53:06.357492713Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [712 801]: wall (4/5 steps)", "time": "2026-12-11T16:53:06.357495885Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [687 823]: wall (2/3 steps)", "time": "2026-12-11T16:53:06.357500062Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [710 801]: wall (3/4 steps)", "time": "2026-12-11T16:53:07.851274145Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [697 823]: cannot enter respawn room 79 from the maze (0/3 steps)", "time": "2026-12-11T16:53:07.851281287Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [685 824]: wall (3/4 steps)", "time": "2026-12-11T16:53:07.851285588Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [728 800]: cannot enter respawn room 72 from the maze (4/5 steps)", "time": "2026-12-11T16:53:07.851291561Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [695 824]: wall (3/4 steps)", "time": "2026-12-11T16:53:09.36075558Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [694 825]: wall (2/3 steps)", "time": "2026-12-11T16:53:10.851756841Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [732 797]: cannot enter respawn room 71 from the maze (2/3 steps)", "time": "2026-12-11T16:53:10.851768252Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [714 797]: wall (4/5 steps)", "time": "2026-12-11T16:53:12.351939687Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [692 826]: cannot enter respawn room 80 from the maze (3/5 steps)", "time": "2026-12-11T16:53:12.35194375Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [685 822]: wall (2/3 steps)", "time": "2026-12-11T16:53:12.351945849Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [734 795]: wall (4/5 steps)", "time": "2026-12-11T16:53:12.351948857Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [712 797]: wall (4/5 steps)", "time": "2026-12-11T16:53:13.852402523Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [692 826]: cannot enter respawn room 80 from the maze (2/5 steps)", "time": "2026-12-11T16:53:13.852407344Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [714 793]: wall (4/5 steps)", "time": "2026-12-11T16:53:15.353140551Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [713 793]: wall (3/4 steps)", "time": "2026-12-11T16:53:15.353144278Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [687 821]: wall (2/3 steps)", "time": "2026-12-11T16:53:15.353162928Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [736 794]: cannot enter respawn room 70 from the maze (0/4 steps)", "time": "2026-12-11T16:53:15.35316642Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [714 791]: wall (2/3 steps)", "time": "2026-12-11T16:53:16.852227568Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [713 791]: wall (2/3 steps)", "time": "2026-12-11T16:53:16.852230966Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [687 829]: cannot enter respawn room 81 from the maze (1/4 steps)", "time": "2026-12-11T16:53:16.852234903Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [686 817]: wall (3/4 steps)", "time": "2026-12-11T16:53:16.852238493Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce hit enemy c59a3aede9832434ac01a933f7d88f83 in the side, blocked by immunity or the spawn, for 0 (enemy HP 100)", "time": "2026-12-11T16:53:16.853499928Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [714 789]: wall (2/3 steps)", "time": "2026-12-11T16:53:18.354907513Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [687 829]: cannot enter respawn room 81 from the maze (2/5 steps)", "time": "2026-12-11T16:53:18.354928063Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [686 815]: wall (2/3 steps)", "time": "2026-12-11T16:53:18.35493082Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [738 792]: wall (4/5 steps)", "time": "2026-12-11T16:53:18.354933575Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [713 789]: wall (3/4 steps)", "time": "2026-12-11T16:53:19.854594246Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [739 791]: wall (2/3 steps)", "time": "2026-12-11T16:53:19.854601025Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [711 789]: wall (2/3 steps)", "time": "2026-12-11T16:53:21.354374956Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [718 793]: wall (3/4 steps)", "time": "2026-12-11T16:53:21.354378874Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [678 828]: wall (3/4 steps)", "time": "2026-12-11T16:53:21.354381991Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [740 790]: wall (2/3 steps)", "time": "2026-12-11T16:53:21.354387019Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [722 793]: wall (4/5 steps)", "time": "2026-12-11T16:53:22.85225021Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [676 829]: wall (3/4 steps)", "time": "2026-12-11T16:53:22.852252717Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [681 813]: wall (3/4 steps)", "time": "2026-12-11T16:53:22.852255088Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce hit enemy 4f6e34577e783993e4fd870783ebca18 in the side for 30 (enemy HP 70)", "time": "2026-12-11T16:53:22.853289714Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [707 790]: wall (2/3 steps)", "time": "2026-12-11T16:53:24.350338724Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [679 813]: wall (2/3 steps)", "time": "2026-12-11T16:53:24.350351465Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec hit enemy f5f22cd6cffde335edbff099ce32b168 in the side for 30 (enemy HP 70)", "time": "2026-12-11T16:53:24.352635126Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c hit enemy 7e649a837822b347aa5a403df29c6d48 in the back for 50 (enemy HP 20)", "time": "2026-12-11T16:53:24.352638939Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 1/2 steps: cell [744 786] is taken by another mouse", "time": "2026-12-11T16:53:24.354507011Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed fell into a hatch at [679 812] and took damage 50 (HP 50/100)", "time": "2026-12-11T16:53:24.354789215Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [704 789]: wall (4/5 steps)", "time": "2026-12-11T16:53:25.853551523Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [722 794]: wall (1/2 steps)", "time": "2026-12-11T16:53:25.853555289Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [674 830]: wall (4/5 steps)", "time": "2026-12-11T16:53:25.853559037Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [745 786]: cannot enter respawn room 68 from the maze (1/2 steps)", "time": "2026-12-11T16:53:25.853563846Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/1 steps: cell [744 786] is taken by another mouse", "time": "2026-12-11T16:53:25.8620301Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [705 785]: wall (3/4 steps)", "time": "2026-12-11T16:53:27.354352938Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [722 796]: wall (2/3 steps)", "time": "2026-12-11T16:53:27.354355515Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed move truncated at [682 815]: wall (2/3 steps)", "time": "2026-12-11T16:53:27.354358928Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [745 786]: cannot enter respawn room 68 from the maze (1/2 steps)", "time": "2026-12-11T16:53:27.354361806Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/1 steps: cell [744 786] is taken by another mouse", "time": "2026-12-11T16:53:27.357822389Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [701 785]: wall (4/5 steps)", "time": "2026-12-11T16:53:28.850680644Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [677 835]: cannot enter respawn room 83 from the maze (1/4 steps)", "time": "2026-12-11T16:53:28.850686164Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce hit enemy 8c74f57a1f2715367e5a467f906f95da in the back for 50 (enemy HP 50)", "time": "2026-12-11T16:53:28.852874688Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed died at [684 813]", "time": "2026-12-11T16:53:28.855592347Z"}
+{"message": "mouse 5dbc9b74-fef8-4875-b9ce-93fe856c9eed was crushed by a rolling ball (damage 75)", "time": "2026-12-11T16:53:28.855594778Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [701 786]: wall (3/4 steps)", "time": "2026-12-11T16:53:30.354111543Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [722 789]: wall (2/3 steps)", "time": "2026-12-11T16:53:30.354120003Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [745 786]: cannot enter respawn room 68 from the maze (1/2 steps)", "time": "2026-12-11T16:53:30.354129943Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c hit enemy 7e649a837822b347aa5a403df29c6d48 in the side for 30 (enemy HP 0)", "time": "2026-12-11T16:53:30.356278806Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c killed enemy 7e649a837822b347aa5a403df29c6d48, +1 points (total 6)", "time": "2026-12-11T16:53:30.356354095Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/1 steps: cell [744 786] is taken by another mouse", "time": "2026-12-11T16:53:30.358950644Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [726 789]: wall (4/5 steps)", "time": "2026-12-11T16:53:31.854864822Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [669 833]: wall (3/4 steps)", "time": "2026-12-11T16:53:31.854870118Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [745 786]: cannot enter respawn room 68 from the maze (1/2 steps)", "time": "2026-12-11T16:53:31.854880019Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/1 steps: cell [744 786] is taken by another mouse", "time": "2026-12-11T16:53:31.859321072Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [703 790]: wall (3/4 steps)", "time": "2026-12-11T16:53:33.351841515Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [726 790]: wall (3/4 steps)", "time": "2026-12-11T16:53:33.351846644Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [667 834]: wall (3/4 steps)", "time": "2026-12-11T16:53:33.351849541Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [745 786]: cannot enter respawn room 68 from the maze (1/2 steps)", "time": "2026-12-11T16:53:33.351852722Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/1 steps: cell [744 786] is taken by another mouse", "time": "2026-12-11T16:53:33.35605113Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [705 790]: wall (2/3 steps)", "time": "2026-12-11T16:53:34.851605429Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [726 792]: wall (2/3 steps)", "time": "2026-12-11T16:53:34.851609671Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce hit enemy 8c74f57a1f2715367e5a467f906f95da in the back for 50 (enemy HP 0)", "time": "2026-12-11T16:53:34.853256267Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce killed enemy 8c74f57a1f2715367e5a467f906f95da, +1 points (total 7)", "time": "2026-12-11T16:53:34.853305555Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [665 835]: wall (2/3 steps)", "time": "2026-12-11T16:53:36.361268023Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [745 786]: cannot enter respawn room 68 from the maze (1/3 steps)", "time": "2026-12-11T16:53:36.361277567Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [706 796]: wall (2/3 steps)", "time": "2026-12-11T16:53:37.849179372Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [726 785]: wall (2/3 steps)", "time": "2026-12-11T16:53:37.849182901Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [665 833]: wall (2/3 steps)", "time": "2026-12-11T16:53:37.849185247Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [747 784]: wall (4/5 steps)", "time": "2026-12-11T16:53:37.849187707Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [725 785]: wall (3/4 steps)", "time": "2026-12-11T16:53:39.351436752Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [666 833]: wall (3/4 steps)", "time": "2026-12-11T16:53:39.351441026Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:53:39.351446344Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:53:39.355788373Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 hit by rolling ball, damage 75 (HP 25/100)", "time": "2026-12-11T16:53:39.357010117Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [723 785]: wall (2/3 steps)", "time": "2026-12-11T16:53:40.854426693Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [666 829]: wall (4/5 steps)", "time": "2026-12-11T16:53:40.854431404Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/1 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:53:40.856064557Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce dash missed enemy 5c1b75f262c088c16a12a6d146fc78e4: the target at [747 783] is not right in front of the head at [746 784]", "time": "2026-12-11T16:53:40.856187239Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [702 796]: wall (2/3 steps)", "time": "2026-12-11T16:53:42.354005406Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [666 827]: wall (2/3 steps)", "time": "2026-12-11T16:53:42.354012426Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:53:42.3540162Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec hit enemy 4cc4d869b20f5a723a091d7f6b222e91 in the side for 30 (enemy HP 20)", "time": "2026-12-11T16:53:42.355491257Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:53:42.358647423Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [666 825]: wall (2/3 steps)", "time": "2026-12-11T16:53:43.852427516Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:53:43.85243141Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:53:43.855878444Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [701 794]: wall (4/5 steps)", "time": "2026-12-11T16:53:45.351690214Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [725 778]: wall (2/3 steps)", "time": "2026-12-11T16:53:45.351695066Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [666 823]: wall (2/3 steps)", "time": "2026-12-11T16:53:45.35169964Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:53:45.351704962Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:53:45.356865524Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec fell into a hatch at [724 778] and took damage 50 (HP 50/100)", "time": "2026-12-11T16:53:45.357272765Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 move truncated at [701 796]: wall (2/3 steps)", "time": "2026-12-11T16:53:46.854273027Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [725 776]: wall (2/3 steps)", "time": "2026-12-11T16:53:46.854276796Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [666 821]: wall (2/3 steps)", "time": "2026-12-11T16:53:46.854281526Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/1 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:53:46.857156442Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce dash missed enemy 5c1b75f262c088c16a12a6d146fc78e4: the target at [747 783] is not right in front of the head at [746 784]", "time": "2026-12-11T16:53:46.857298404Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [666 819]: wall (2/3 steps)", "time": "2026-12-11T16:53:48.351244167Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:53:48.351248099Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec hit enemy 0f42f44d0783b92dd7bc154bc7ff36df in the back for 50 (enemy HP 30)", "time": "2026-12-11T16:53:48.352912111Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:53:48.355309331Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 died at [700 792]", "time": "2026-12-11T16:53:48.356907526Z"}
+{"message": "mouse 68ddcf70-658f-48dd-8923-503707e62a05 was crushed by a rolling ball (damage 75)", "time": "2026-12-11T16:53:48.356909135Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:53:49.858161095Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:53:49.865037025Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c teleported [670 819] -> [675 825]", "time": "2026-12-11T16:53:49.867149376Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [721 773]: wall (4/5 steps)", "time": "2026-12-11T16:53:51.365272876Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [674 825]: wall (0/1 steps)", "time": "2026-12-11T16:53:51.365280137Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:53:51.365288191Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:53:51.371552686Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [721 769]: wall (4/5 steps)", "time": "2026-12-11T16:53:52.857695151Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [674 826]: wall (1/2 steps)", "time": "2026-12-11T16:53:52.857699978Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/1 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:53:52.859975091Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce dash missed enemy 5c1b75f262c088c16a12a6d146fc78e4: the target at [747 783] is not right in front of the head at [746 784]", "time": "2026-12-11T16:53:52.860125449Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c path limited to 0/1 steps: cell [675 826] is taken by another mouse", "time": "2026-12-11T16:53:52.86248416Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec move truncated at [721 767]: wall (2/3 steps)", "time": "2026-12-11T16:53:54.351221168Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [674 826]: wall (1/2 steps)", "time": "2026-12-11T16:53:54.351224156Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:53:54.351228895Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c path limited to 0/1 steps: cell [675 826] is taken by another mouse", "time": "2026-12-11T16:53:54.357331725Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:53:54.357334812Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [674 826]: wall (1/2 steps)", "time": "2026-12-11T16:53:55.852538321Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:53:55.852543383Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c path limited to 0/1 steps: cell [675 826] is taken by another mouse", "time": "2026-12-11T16:53:55.857413057Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:53:55.85741533Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [674 826]: wall (1/2 steps)", "time": "2026-12-11T16:53:57.351255417Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:53:57.351260184Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:53:57.354751857Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/1 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:53:58.85585412Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce dash missed enemy 5c1b75f262c088c16a12a6d146fc78e4: the target at [747 783] is not right in front of the head at [746 784]", "time": "2026-12-11T16:53:58.855951038Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c hit enemy a465057cb9e48ca0c335d181125d6cba in the back for 50 (enemy HP 50)", "time": "2026-12-11T16:53:58.855982974Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:54:00.351265685Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:00.353844123Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c hit by rolling ball, damage 75 (HP 25/100)", "time": "2026-12-11T16:54:00.355740498Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:54:01.851708624Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:01.856385186Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [678 825]: wall (1/2 steps)", "time": "2026-12-11T16:54:03.350990824Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:54:03.350994108Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:03.355410931Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/1 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:04.85138166Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce dash missed enemy 5c1b75f262c088c16a12a6d146fc78e4: the target at [747 783] is not right in front of the head at [746 784]", "time": "2026-12-11T16:54:04.851504414Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec died at [716 783]", "time": "2026-12-11T16:54:04.854677544Z"}
+{"message": "mouse 93da93f9-ad93-47d6-a98c-25d157cf2dec fell into a hatch at [716 783] and died (HP 50 of 100, at or below half max)", "time": "2026-12-11T16:54:04.854679514Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [677 821]: wall (3/4 steps)", "time": "2026-12-11T16:54:06.351993272Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:54:06.35199999Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:06.354736079Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [675 821]: wall (2/3 steps)", "time": "2026-12-11T16:54:07.852315354Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:54:07.852319055Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:07.856003634Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [677 817]: wall (4/5 steps)", "time": "2026-12-11T16:54:09.352745997Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:54:09.352751367Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:09.35732145Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c teleported [676 818] -> [684 813]", "time": "2026-12-11T16:54:09.357863914Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/1 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:10.851818625Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce dash missed enemy 5c1b75f262c088c16a12a6d146fc78e4: the target at [747 783] is not right in front of the head at [746 784]", "time": "2026-12-11T16:54:10.851938076Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c hit enemy a526720ca2be91900c10e9457bd2659c in the side for 30 (enemy HP 0)", "time": "2026-12-11T16:54:10.852080297Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c killed enemy a526720ca2be91900c10e9457bd2659c, +1 points (total 8)", "time": "2026-12-11T16:54:10.852102264Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:54:12.356895321Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:12.359909341Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [682 808]: wall (2/3 steps)", "time": "2026-12-11T16:54:13.851306484Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:54:13.851313357Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:13.854786734Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:54:15.351749898Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:15.356763016Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/1 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:16.862788513Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce dash missed enemy 5c1b75f262c088c16a12a6d146fc78e4: the target at [747 783] is not right in front of the head at [746 784]", "time": "2026-12-11T16:54:16.862993231Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [693 810]: wall (3/4 steps)", "time": "2026-12-11T16:54:18.353227578Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:54:18.353232034Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:18.357137425Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:54:19.850037881Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:19.854428444Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:54:21.360913387Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:21.371148453Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [692 809]: wall (2/3 steps)", "time": "2026-12-11T16:54:22.849840347Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/1 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:22.851481963Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce dash missed enemy 5c1b75f262c088c16a12a6d146fc78e4: the target at [747 783] is not right in front of the head at [746 784]", "time": "2026-12-11T16:54:22.851591571Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [690 809]: wall (2/3 steps)", "time": "2026-12-11T16:54:24.348743855Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:54:24.348746741Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:24.35216148Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:54:25.852958881Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:25.857539204Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [689 803]: wall (2/3 steps)", "time": "2026-12-11T16:54:27.349686485Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:54:27.349689003Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:27.352794562Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/1 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:28.856863613Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce dash missed enemy 5c1b75f262c088c16a12a6d146fc78e4: the target at [747 783] is not right in front of the head at [746 784]", "time": "2026-12-11T16:54:28.856979955Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c teleported [685 803] -> [680 801]", "time": "2026-12-11T16:54:28.860202895Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [681 801]: wall (0/1 steps)", "time": "2026-12-11T16:54:30.352379179Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:54:30.352386237Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:30.358592924Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [681 802]: wall (1/2 steps)", "time": "2026-12-11T16:54:31.85314478Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:54:31.853149642Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:31.861228688Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [681 804]: wall (2/3 steps)", "time": "2026-12-11T16:54:33.3513965Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:54:33.351399904Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:33.354947984Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [681 806]: wall (2/3 steps)", "time": "2026-12-11T16:54:34.851081436Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/1 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:34.852691263Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce dash missed enemy 5c1b75f262c088c16a12a6d146fc78e4: the target at [747 783] is not right in front of the head at [746 784]", "time": "2026-12-11T16:54:34.852763521Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [681 808]: wall (2/3 steps)", "time": "2026-12-11T16:54:36.36193599Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:54:36.361940031Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:36.365638553Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [676 809]: wall (4/5 steps)", "time": "2026-12-11T16:54:37.851302612Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:54:37.851307452Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:37.854736422Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c teleported [679 808] -> [676 806]", "time": "2026-12-11T16:54:37.855547477Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [677 806]: wall (0/1 steps)", "time": "2026-12-11T16:54:39.350510301Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:54:39.350513202Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:39.353261522Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/1 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:40.851330445Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce dash missed enemy 5c1b75f262c088c16a12a6d146fc78e4: the target at [747 783] is not right in front of the head at [746 784]", "time": "2026-12-11T16:54:40.85142871Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [673 806]: wall (1/2 steps)", "time": "2026-12-11T16:54:42.349635393Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:54:42.349638395Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:42.352048406Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [673 810]: wall (4/5 steps)", "time": "2026-12-11T16:54:43.85704375Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:54:43.857047427Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:43.859998159Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [674 810]: wall (3/4 steps)", "time": "2026-12-11T16:54:45.351298254Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:54:45.351301279Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:45.354531329Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [676 810]: wall (2/3 steps)", "time": "2026-12-11T16:54:46.849560839Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/1 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:46.851611295Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce dash missed enemy 5c1b75f262c088c16a12a6d146fc78e4: the target at [747 783] is not right in front of the head at [746 784]", "time": "2026-12-11T16:54:46.851743336Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [674 814]: wall (4/5 steps)", "time": "2026-12-11T16:54:48.350236869Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:54:48.350239985Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:48.353743331Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [677 817]: wall (4/5 steps)", "time": "2026-12-11T16:54:49.857555003Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:54:49.857558482Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:49.861364474Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:54:51.352235374Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:51.357361349Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/1 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:52.853184382Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce dash missed enemy 5c1b75f262c088c16a12a6d146fc78e4: the target at [747 783] is not right in front of the head at [746 784]", "time": "2026-12-11T16:54:52.85325482Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [673 815]: wall (2/3 steps)", "time": "2026-12-11T16:54:54.351734375Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:54:54.351737369Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:54.35536177Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [669 814]: wall (3/4 steps)", "time": "2026-12-11T16:54:55.851794409Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:54:55.851803802Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:55.855699952Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [669 813]: wall (3/4 steps)", "time": "2026-12-11T16:54:57.352486477Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:54:57.35249009Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:57.357074001Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [669 811]: wall (2/3 steps)", "time": "2026-12-11T16:54:58.850321605Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/1 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:54:58.851912776Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce dash missed enemy 5c1b75f262c088c16a12a6d146fc78e4: the target at [747 783] is not right in front of the head at [746 784]", "time": "2026-12-11T16:54:58.852005503Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [669 809]: wall (2/3 steps)", "time": "2026-12-11T16:55:00.35357962Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:55:00.353583365Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:55:00.358060615Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c move truncated at [669 807]: wall (2/3 steps)", "time": "2026-12-11T16:55:01.874856185Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:55:01.874860767Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:55:01.883535798Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:55:03.353664406Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:55:03.35825577Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c died at [667 811]", "time": "2026-12-11T16:55:03.36019167Z"}
+{"message": "mouse 8d9cbfe7-a1e7-41be-886a-0c87e29fa80c was crushed by a rolling ball (damage 75)", "time": "2026-12-11T16:55:03.360194124Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/1 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:55:04.855884773Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce dash missed enemy 5c1b75f262c088c16a12a6d146fc78e4: the target at [747 783] is not right in front of the head at [746 784]", "time": "2026-12-11T16:55:04.856058434Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:55:06.349149523Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:55:06.35310553Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:55:07.850296806Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:55:07.853536003Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:55:09.35446636Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:55:09.358866431Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/1 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:55:10.851545607Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce dash missed enemy 5c1b75f262c088c16a12a6d146fc78e4: the target at [747 783] is not right in front of the head at [746 784]", "time": "2026-12-11T16:55:10.851601253Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:55:12.350248254Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:55:12.356324474Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:55:13.852909034Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:55:13.855666844Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:55:15.350042124Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:55:15.354815707Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/1 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:55:16.85394496Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce dash missed enemy 5c1b75f262c088c16a12a6d146fc78e4: the target at [747 783] is not right in front of the head at [746 784]", "time": "2026-12-11T16:55:16.854012944Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:55:18.36104138Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:55:18.363975768Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:55:19.853597995Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:55:19.858412723Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce move truncated at [748 783]: cannot enter respawn room 67 from the maze (2/3 steps)", "time": "2026-12-11T16:55:21.357364393Z"}
+{"message": "mouse 0bcf1884-4427-4290-906f-671ebc2c94ce path limited to 0/2 steps: cell [746 783] is taken by another mouse", "time": "2026-12-11T16:55:21.361566393Z"}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "roundId": "18513-cb8b3a",
+  "turnsPlayed": 80,
+  "errorsByType": {},
+  "invalidOrders": 0,
+  "truncatedByReason": {
+    "wall": 19,
+    "teleport": 2
+  },
+  "mouseDeaths": [],
+  "requestLatencyMsAverage": 213.76,
+  "requestLatencyMsMax": 438.0,
+  "skippedTurns": 0
+}

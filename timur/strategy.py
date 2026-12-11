@@ -12,7 +12,7 @@ def manhattan(a: Point, b: Point) -> int:
 
 
 def get_dir_vectors(y_up_sign: int | None) -> dict[str, Point]:
-    up_y = 1 if y_up_sign is None else y_up_sign
+    up_y = -1 if y_up_sign is None else y_up_sign
     return {
         "right": (1, 0),
         "left": (-1, 0),
@@ -30,7 +30,7 @@ def direction_between(src: Point, dst: Point, y_up_sign: int | None) -> str | No
 
 
 def predict_ball_danger_cells(traps: list[dict], y_up_sign: int | None, walls: set[Point]) -> set[Point]:
-    """Предсказывает клетки, по которым прокатятся видимые шары в этом ходу (скорость 4)."""
+    """Предсказывает клетки, по которым прокатятся видимые шары в этом ходу (до шести клеток)."""
     dirs = get_dir_vectors(y_up_sign)
     danger: set[Point] = set()
     for t in traps:
@@ -39,7 +39,7 @@ def predict_ball_danger_cells(traps: list[dict], y_up_sign: int | None, walls: s
         x, y = t["position"]
         vx, vy = dirs.get(t.get("facing", ""), (0, 0))
         danger.add((x, y))
-        for _ in range(4):
+        for _ in range(6):
             nx, ny = x + vx, y + vy
             if (nx, ny) in walls:
                 vx, vy = -vx, -vy
@@ -59,6 +59,8 @@ def bfs_path(
     turn_no: int,
     max_dist: int = 80,
     allow_unknown: bool = True,
+    danger_steps: int = 5,
+    avoid_stop: Point | None = None,
 ) -> list[Point] | None:
     """Быстрый BFS до ближайшей клетки из goals. Возвращает список шагов (без start)."""
     if start in goals:
@@ -79,18 +81,20 @@ def bfs_path(
             nxt = (nx, ny)
             if nxt in parent:
                 continue
-            if nxt in memory.walls or nxt in memory.spawn_blocked:
+            if nxt in memory.walls or (cur, nxt) in memory.blocked_spawn_entries:
                 continue
             if memory.is_trap_dangerous(nxt, turn_no):
                 continue
-            if nxt in danger_cells and d < 5:
+            if nxt in danger_cells and d < danger_steps:
+                continue
+            if nxt == avoid_stop and d + 1 == danger_steps:
                 continue
             if not allow_unknown and nxt not in memory.walkable:
                 continue
 
             parent[nxt] = cur
             dist[nxt] = d + 1
-            if nxt in goals:
+            if nxt in goals and (nxt != avoid_stop or d + 1 > danger_steps):
                 path = []
                 p: Point | None = nxt
                 while p is not None and p != start:
@@ -161,6 +165,7 @@ def try_dash_attack(
             turn_no,
             max_dist=max_range,
             allow_unknown=False,
+            danger_steps=max_range,
         )
         if path is None or len(path) > max_range:
             continue
@@ -208,6 +213,7 @@ class BotStrategy:
 
         danger_cells = predict_ball_danger_cells(traps, self.memory.y_up_sign, self.memory.walls)
         center = self.memory.get_estimated_center()
+        center_is_credible = self.memory.spawn_based_center is not None or config.EXIT_OVERRIDE is not None
         turns_left = max(1, config.TOTAL_TURNS - turn_no)
 
         commands: list[dict] = []
@@ -218,6 +224,7 @@ class BotStrategy:
             mid = mouse["id"]
             pos = tuple(mouse["position"])
             speed = mouse.get("speed", 5)
+            avoid_stop = self.memory.last_collision_destinations.get(mid)
             hp = mouse.get("hp", 100)
             pocket = mouse.get("pocket", {})
             coins = pocket.get("coins", 0)
@@ -249,7 +256,7 @@ class BotStrategy:
                 if near_threat is not None:
                     dx = near_threat[0] - pos[0]
                     dy = near_threat[1] - pos[1]
-                    up_y = 1 if self.memory.y_up_sign is None else self.memory.y_up_sign
+                    up_y = self.memory.y_up_sign
                     if abs(dx) >= abs(dy):
                         face = "right" if dx > 0 else "left"
                     else:
@@ -263,15 +270,18 @@ class BotStrategy:
             dist_to_center = manhattan(pos, center)
             must_evacuate = (
                 coins >= coins_cap
-                or (coins >= 3 and dist_to_center <= 25)
+                or (center_is_credible and coins >= 3 and dist_to_center <= 25)
                 or (coins > 0 and turns_left <= (dist_to_center // max(1, speed)) + 25)
             )
 
             path: list[Point] | None = None
-            if must_evacuate:
-                path = bfs_path(pos, {center}, self.memory, danger_cells, turn_no, max_dist=150)
+            if must_evacuate and center_is_credible and 0 < dist_to_center <= 150:
+                path = bfs_path(
+                    pos, {center}, self.memory, danger_cells, turn_no,
+                    max_dist=150, danger_steps=speed, avoid_stop=avoid_stop,
+                )
 
-            if path is None:
+            if path is None and not must_evacuate:
                 # Формируем множество интересных целей
                 targets: set[Point] = set()
                 if coins < coins_cap:
@@ -293,7 +303,7 @@ class BotStrategy:
                 # Исключаем уже занятые другими нашими мышами цели
                 available_targets = targets - claimed_targets
                 if available_targets:
-                    path = bfs_path(pos, available_targets, self.memory, danger_cells, turn_no, max_dist=50)
+                    path = bfs_path(pos, available_targets, self.memory, danger_cells, turn_no, max_dist=50, danger_steps=speed, avoid_stop=avoid_stop)
                     if path:
                         claimed_targets.add(path[-1])
 
@@ -307,17 +317,31 @@ class BotStrategy:
                             frontier.add(nxt)
                 frontier -= claimed_targets
                 if frontier:
-                    path = bfs_path(pos, frontier, self.memory, danger_cells, turn_no, max_dist=40)
+                    if center_is_credible or config.CENTER_HINT is not None:
+                        inward = {point for point in frontier if manhattan(point, center) < dist_to_center}
+                        if inward:
+                            path = bfs_path(
+                                pos, inward, self.memory, danger_cells, turn_no,
+                                max_dist=40, danger_steps=speed, avoid_stop=avoid_stop,
+                            )
+                    if path is None:
+                        path = bfs_path(
+                            pos, frontier, self.memory, danger_cells, turn_no,
+                            max_dist=40, danger_steps=speed, avoid_stop=avoid_stop,
+                        )
                     if path:
                         claimed_targets.add(path[-1])
 
-            if path is None:
-                path = bfs_path(pos, {center}, self.memory, danger_cells, turn_no, max_dist=80)
+            if path is None and center_is_credible:
+                path = bfs_path(
+                    pos, {center}, self.memory, danger_cells, turn_no,
+                    max_dist=80, danger_steps=speed, avoid_stop=avoid_stop,
+                )
 
             if path:
                 step_path = path[:speed]
                 # Избегаем коллизий конечных клеток между своими мышами
-                while step_path and step_path[-1] in reserved_end_cells:
+                while step_path and (step_path[-1] in reserved_end_cells or step_path[-1] == avoid_stop):
                     step_path.pop()
                 if step_path:
                     reserved_end_cells.add(step_path[-1])
@@ -326,6 +350,7 @@ class BotStrategy:
 
             reserved_end_cells.add(pos)
 
+        self.memory.remember_paths(turn_no, commands)
         return {
             "roundId": round_id,
             "turnNo": turn_no,

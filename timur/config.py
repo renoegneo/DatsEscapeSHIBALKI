@@ -19,7 +19,13 @@ DASH_BOOST_RANGE = 11
 
 # Если известны точные координаты центра (выхода) в текущем раунде,
 # можно задать их через переменную окружения, например: "500,500"
-_exit_env = os.getenv("DATS_EXIT", "")
-EXIT_OVERRIDE: tuple[int, int] | None = (
-    tuple(map(int, _exit_env.split(","))) if "," in _exit_env else None
-)
+def read_position(name: str) -> tuple[int, int] | None:
+    value = os.getenv(name)
+    if not value:
+        return None
+    x, y = value.split(",")
+    return int(x), int(y)
+
+
+EXIT_OVERRIDE = read_position("DATS_EXIT")
+CENTER_HINT = read_position("DATS_CENTER_HINT")

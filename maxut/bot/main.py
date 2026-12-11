@@ -119,7 +119,7 @@ def run():
                 orders = decide({**arena, "roundId": round_id, "turnNo": turn_no}, memory)
                 good, bad = validate_orders(
                     orders, mice, value(arena, "enemy", default=[]),
-                    y_up_sign=memory.y_up_sign if memory.y_up_sign is not None else 1,
+                    y_up_sign=memory.y_up_sign,
                 )
                 invalid_count += len(bad)
                 for order, why in bad:

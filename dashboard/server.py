@@ -292,10 +292,14 @@ def handler(logs, stats):
                 except OSError:
                     return self.json({"error": "Журнал сейчас недоступен. Повторите обновление."}, 503)
             static = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
-                      "/style.css": ("style.css", "text/css")}
+                      "/arena-art.js": ("arena-art.js", "text/javascript"),
+                      "/style.css": ("style.css", "text/css"),
+                      "/mouse-overhead.png": ("mouse-overhead.png", "image/png")}
             if url.path in static:
                 filename, kind = static[url.path]
-                return self.send(200, kind + "; charset=utf-8", (HERE / filename).read_bytes())
+                if not kind.startswith("image/"):
+                    kind += "; charset=utf-8"
+                return self.send(200, kind, (HERE / filename).read_bytes())
             self.send_error(404)
 
     return Dashboard

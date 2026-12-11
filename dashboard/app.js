@@ -9,6 +9,8 @@ const date = Intl.DateTimeFormat("ru", {dateStyle: "short", timeStyle: "medium"}
 const position = point => point ? point.join(" / ") : "—";
 const canvas = element("map");
 const ctx = canvas.getContext("2d");
+const art = createArenaArt(ctx, () => draw());
+const followScale = 38;
 const minimap = element("minimap");
 const overview = minimap.getContext("2d");
 const layers = {fog: true, grid: true, route: true, traps: true, loot: true, labels: true};
@@ -22,8 +24,9 @@ let requestVersion = 0;
 let livePending = false;
 let standings;
 const names = new Map();
-const view = {width: 0, height: 0, x: 0, y: 0, scale: 22, mode: "follow"};
+const view = {width: 0, height: 0, x: 0, y: 0, scale: followScale, mode: "follow"};
 let miniProjection;
+let wallCells = new Set();
 
 async function get(url) {
   const response = await fetch(url, {cache: "no-store"});
@@ -90,11 +93,11 @@ function draw() {
   ctx.beginPath();
   ctx.strokeStyle = "#202b2e";
   ctx.lineWidth = 1;
-  for (let x = (originX % grid + grid) % grid; x < width; x += grid) {
+  for (let x = ((originX - scale / 2) % grid + grid) % grid; x < width; x += grid) {
     ctx.moveTo(x, 0);
     ctx.lineTo(x, height);
   }
-  for (let y = (originY % grid + grid) % grid; y < height; y += grid) {
+  for (let y = ((originY - scale / 2) % grid + grid) % grid; y < height; y += grid) {
     ctx.moveTo(0, y);
     ctx.lineTo(width, y);
   }
@@ -102,31 +105,29 @@ function draw() {
   set("coordinates", frame ? position([Math.round(view.x), Math.round(view.y)]) : "X / Y");
   if (!frame) return;
   const visible = new Set(frame.visible.map(point => point.join(",")));
-  const size = scale > 5 ? scale - 0.65 : Math.max(1, scale);
+  const size = scale > 5 ? scale - (layers.grid ? .8 : 0) : Math.max(1, scale);
+  const walls = [];
   for (const [x, y, kind] of frame.terrain) {
     const [px, py] = project([x, y]);
     if (px < -scale || py < -scale || px > width + scale || py > height + scale) continue;
     const active = !layers.fog || visible.has([x, y].join(","));
-    ctx.fillStyle = kind === "wall" ? (active ? "#60758e" : "#35455a") : (active ? "#2e445d" : "#1a2839");
-    ctx.fillRect(px - size / 2, py - size / 2, size, size);
+    const left = px - size / 2, top = py - size / 2;
+    if (kind === "wall") {
+      walls.push([left, top, active, !wallCells.has([x + 1, y].join(",")), !wallCells.has([x, y + 1].join(","))]);
+    } else art.tile(left, top, size, scale, false, active);
   }
+  for (const [left, top, active, edgeRight, edgeBelow] of walls) {
+    art.tile(left, top, size, scale, true, active, edgeRight, edgeBelow);
+  }
+  const iconSize = Math.max(3, Math.min(16, scale * .29));
   for (const trap of layers.traps ? frame.traps : []) {
     if (!trap.position) continue;
     const [x, y] = project(trap.position);
-    const r = Math.max(4, Math.min(scale * 0.42, 8));
-    ctx.beginPath();
-    ctx.moveTo(x, y - r);
-    ctx.lineTo(x + r, y);
-    ctx.lineTo(x, y + r);
-    ctx.lineTo(x - r, y);
-    ctx.closePath();
-    ctx.fillStyle = trap.lastTriggeredTurn != null || trap.active === false ? "#8d6c94" : "#e393e7";
-    ctx.fill();
+    art.trap(trap, x, y, iconSize);
   }
   if (layers.loot) {
     for (const [kind, items] of Object.entries(frame.loot)) {
-      const color = {coins: "#f8c76f", cheese: "#f59a5c", bags: "#c38c69"}[kind];
-      for (const item of items) dot(item.position ?? item, Math.max(3, Math.min(7, scale * .22)), color);
+      for (const item of items) art.loot(kind, ...project(item.position ?? item), iconSize * .9);
     }
   }
   const path = frame.orders[mouse]?.path ?? [];
@@ -135,29 +136,43 @@ function draw() {
     ctx.moveTo(...project(selected.position));
     for (const point of path) ctx.lineTo(...project(point));
     ctx.strokeStyle = "#79b9ff";
-    ctx.lineWidth = 3;
-    ctx.setLineDash([8, 5]);
+    ctx.lineWidth = Math.max(2, Math.min(scale * .09, 4));
+    ctx.lineCap = "round";
+    ctx.setLineDash([Math.max(5, scale * .32), Math.max(4, scale * .18)]);
     ctx.stroke();
     ctx.setLineDash([]);
-    dot(path.at(-1), 4, "#79b9ff");
+    art.arrow(...project(path.at(-1)), ...project(path.at(-2) ?? selected.position), iconSize * .91);
   }
-  for (const enemy of frame.enemy) dot(enemy.position, Math.max(4, Math.min(8, scale / 3)), "#ff859e");
+  for (const enemy of frame.enemy) {
+    if (enemy.position) art.mouse(enemy, ...project(enemy.position), scale, "enemy", false);
+  }
   for (const member of frame.mice) {
-    const radius = Math.max(4, Math.min(10, scale / 2.5));
-    dot(member.position, radius, member.hp <= 0 ? "#87969a" : "#7de5bc");
-    if (!member.position || !layers.labels || scale < 8) continue;
+    if (!member.position) continue;
     const [x, y] = project(member.position);
+    art.mouse(member, x, y, scale, "own", member.id === mouse);
+    if (!layers.labels || scale < 13) continue;
+    const radius = Math.max(8, Math.min(23, scale * .52));
     ctx.font = "600 11px Consolas, monospace";
     ctx.textAlign = "center";
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = "#0b121e";
+    ctx.lineWidth = 3;
     ctx.fillStyle = "#dceeff";
-    ctx.fillText(names.get(member.id) ?? "", x, y - radius - 6);
+    ctx.strokeText(names.get(member.id) ?? "", x, y - radius - 5);
+    ctx.fillText(names.get(member.id) ?? "", x, y - radius - 5);
     ctx.fillStyle = "#26384d";
     ctx.fillRect(x - 10, y + radius + 2, 20, 2);
     ctx.fillStyle = "#7de5bc";
     ctx.fillRect(x - 10, y + radius + 2, 20 * Math.max(0, Math.min(1, (member.hp ?? 0) / 100)), 2);
+    if (member.id === mouse && member.pocket?.coins > 0 && scale >= 24) {
+      const badgeX = x + radius * .9, badgeY = y - radius * .7;
+      art.loot("coins", badgeX, badgeY, 7);
+      ctx.fillStyle = "#392b15";
+      ctx.font = "bold 8px Consolas, monospace";
+      ctx.fillText(member.pocket.coins, badgeX, badgeY + 2.5);
+    }
   }
-  if (selected) dot(selected.position, Math.max(8, Math.min(13, scale / 2)), "#c7fff0", true);
-  if (layers.route) dot(frame.results[mouse]?.position, 14, "#ffda80", true);
+  if (layers.route) dot(frame.results[mouse]?.position, Math.max(7, Math.min(23, scale * .52)), "#ffda80", true);
   drawMinimap();
 }
 
@@ -352,11 +367,13 @@ function updateTransport() {
 
 function display(data) {
   if (frame?.recording !== data.recording || frame?.round !== data.round) {
-    view.scale = 22;
+    view.scale = followScale;
     names.clear();
     camera("follow");
   }
   frame = data;
+  wallCells = new Set(data.terrain.filter(([, , kind]) => kind === "wall")
+    .map(([x, y]) => [x, y].join(",")));
   set("round", data.round);
   set("turn", data.turn);
   set("explored", number.format(data.terrain.length));
@@ -536,7 +553,7 @@ canvas.addEventListener("pointerup", event => {
     const hit = frame?.mice.find(member => member.position && Math.hypot(
       project(member.position)[0] - (event.clientX - box.left),
       project(member.position)[1] - (event.clientY - box.top),
-    ) <= 8);
+    ) <= Math.max(8, Math.min(22, view.scale * .53)));
     if (hit) {
       mouse = hit.id;
       renderMouse();
@@ -565,7 +582,7 @@ element("zoom-in").onclick = () => zoom(1.4);
 element("zoom-out").onclick = () => zoom(1 / 1.4);
 element("fit").onclick = () => { camera("overview"); draw(); };
 element("follow").onclick = () => {
-  if (view.mode !== "follow") view.scale = 22;
+  if (view.mode !== "follow") view.scale = followScale;
   camera(view.mode === "follow" ? "free" : "follow");
   draw();
 };

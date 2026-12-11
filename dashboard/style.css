@@ -78,8 +78,12 @@ dd { margin: 4px 0 0; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 8px; font: 10px "Segoe UI", system-ui, sans-serif; }
 .legend span { display: inline-flex; align-items: center; gap: 4px; }
 .legend i { width: 8px; height: 8px; display: inline-block; }
-.floor { background: #324962; } .wall { background: #778ba4; } .mouse { background: #7de5bc; border-radius: 100%; }
-.enemy { background: #ff859e; border-radius: 100%; } .trap { background: #cd98ff; transform: rotate(45deg); }
+.floor { background: #324962; }
+.wall { background: linear-gradient(#829ab3 22%, #506581 24% 72%, #26364b 73%); }
+.mouse { background: #82c7ff; border-radius: 100%; }
+.enemy { background: #ff859e; border-radius: 100%; }
+.trap { border: 1px solid #cd98ff; box-shadow: inset 0 0 0 1px #4d306a; border-radius: 100%; }
+.loot { background: linear-gradient(#ffe78e, #b9752d); border-radius: 100%; }
 .legend .route { width: 12px; height: 0; border-top: 2px dashed var(--blue); }
 .result { border-radius: 100%; border: 1px solid #ffda80; }
 .map-empty { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; color: var(--muted); }

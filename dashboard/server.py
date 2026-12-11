@@ -112,6 +112,8 @@ class Recording:
                     self.stops.setdefault((result_round, receipt), []).append({
                         "turn": receipt, "kind": "stop", "type": diff["reason"],
                         "mouse": mouse, "position": diff.get("position"),
+                        "sentTurn": sent, "steps": diff.get("steps"),
+                        "requested": diff.get("requested"),
                     })
 
     def frame(self, index):
@@ -122,29 +124,63 @@ class Recording:
         roster = {}
         history = []
         events = []
-        for key in self.keys[:index + 1]:
+        dead = set()
+        for frame_index, key in enumerate(self.keys[:index + 1]):
             if key[0] == round_id:
                 state = self.frames[key]
                 mice = state.get("mice") or []
+                deaths = {}
                 record = self.turn_rows.get(key, {})
                 terrain.update((tuple(p), "floor") for p in state.get("cells") or [])
                 terrain.update((tuple(p), "wall") for p in state.get("walls") or [])
                 for member in mice:
                     roster[member["id"]] = {**member, "seenTurn": key[1]}
+                    hp = member.get("hp")
+                    if type(hp) is int:
+                        if hp > 0:
+                            dead.discard(member["id"])
+                        else:
+                            deaths[member["id"]] = {"position": member.get("position"), "cause": None}
                 history.append({"turn": key[1], "mice": sum(m.get("hp", 0) > 0 for m in mice),
                                 "coins": sum((m.get("pocket") or {}).get("coins", 0) for m in mice),
                                 "cells": len(terrain), "arenaMs": record.get("arenaResponseMs"),
                                 "points": (state.get("counters") or {}).get("points")})
-                events.extend(self.stops.get(key, []))
+                events.extend({**event, "index": frame_index} for event in self.stops.get(key, []))
+                trap_hits = {}
                 for event in state.get("trapEvents") or []:
-                    events.append({"turn": key[1], "kind": "trap", "type": event.get("type"),
+                    trap_hits.setdefault(event.get("mouseId"), set()).add(event.get("type"))
+                    events.append({"turn": key[1], "index": frame_index, "kind": "trap", "type": event.get("type"),
                                    "mouse": event.get("mouseId"), "position": event.get("position")})
                     if event.get("type") in {"hatch", "teleport"} and event.get("position"):
                         discovered_traps[tuple(event["position"])] = {
                             "position": event["position"], "type": event["type"],
                             "lastTriggeredTurn": key[1],
                         }
+                for move in state.get("moves") or []:
+                    identifier = move.get("mouseId")
+                    if move.get("alive") is not False or not identifier:
+                        continue
+                    death = deaths.setdefault(identifier, {"position": move.get("position"), "cause": None})
+                    if move.get("reason") == "trap":
+                        hits = trap_hits.get(identifier, set())
+                        # A teleport can end a move without dealing damage.
+                        if hits != {"teleport"}:
+                            lethal_hits = hits & {"ball", "hatch"}
+                            death["cause"] = next(iter(lethal_hits)) if len(lethal_hits) == 1 else "trap"
+                for identifier, death in deaths.items():
+                    if identifier not in dead:
+                        same_turn_hits = trap_hits.get(identifier, set()) & {"ball", "hatch"}
+                        if death["cause"] is None and len(same_turn_hits) == 1:
+                            death["sameTurnHit"] = next(iter(same_turn_hits))
+                        events.append({"turn": key[1], "index": frame_index, "kind": "death",
+                                       "type": "death", "mouse": identifier, **death})
+                        dead.add(identifier)
         orders = self.orders.get((round_id, turn), {})
+        # Keep important events in view even after a long stretch of routine stops.
+        recent = {event_index for event_index in range(max(0, len(events) - 240), len(events))}
+        important = [event_index for event_index, event in enumerate(events)
+                     if event["kind"] != "stop" or event["type"] == "trap"]
+        recent.update(important[-80:])
         return {
             "round": round_id,
             "turn": turn,
@@ -161,7 +197,8 @@ class Recording:
             "traps": [*discovered_traps.values(), *(raw.get("traps") or [])],
             "loot": {kind: raw.get(kind) or [] for kind in ("coins", "cheese", "bags")},
             "history": [*history[:-1:max(1, len(history) // 120)], history[-1]],
-            "events": list(reversed(events[-45:])),
+            "events": [events[event_index] for event_index in sorted(recent, reverse=True)],
+            "eventsLimited": len(recent) < len(events),
             "orders": orders,
             "results": {mouse: self.results[round_id, turn, mouse] for mouse in orders
                         if (round_id, turn, mouse) in self.results},

@@ -126,6 +126,7 @@ def run():
                     orders, mice, value(arena, "enemy", default=[]),
                     y_up_sign=memory.y_up_sign,
                 )
+                memory.remember_paths(turn_no, good)
                 invalid_count += len(bad)
                 for order, why in bad:
                     logger.write_error({"type": "InvalidOrder", "message": why, "turnNo": turn_no, "order": order, "lastOrders": previous_orders})

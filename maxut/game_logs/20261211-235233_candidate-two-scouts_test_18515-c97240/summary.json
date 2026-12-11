@@ -1,19 +1,20 @@
 {
   "schema": 1,
   "roundId": "18515-c97240",
-  "turnsPlayed": 420,
+  "turnsPlayed": 898,
   "errorsByType": {},
   "invalidOrders": 0,
   "truncatedByReason": {
-    "spawn": 7,
-    "collision": 10,
-    "trap": 22,
-    "wall": 134,
-    "teleport": 11,
-    "dead": 2
+    "spawn": 30,
+    "collision": 64,
+    "trap": 65,
+    "wall": 437,
+    "teleport": 19,
+    "dead": 4,
+    "missing_from_moves": 38
   },
   "mouseDeaths": [],
-  "requestLatencyMsAverage": 197.87,
+  "requestLatencyMsAverage": 167.24,
   "requestLatencyMsMax": 2734.0,
   "skippedTurns": 0
 }

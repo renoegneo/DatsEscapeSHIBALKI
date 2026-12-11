@@ -33,25 +33,38 @@ def direction_between(src: Point, dst: Point, y_up_sign: int | None) -> str | No
     return None
 
 
-def predict_ball_danger_cells(traps: list[dict], y_up_sign: int | None, walls: set[Point]) -> set[Point]:
-    """Предсказывает клетки, по которым прокатятся видимые шары в этом ходу (до шести клеток)."""
-    dirs = get_dir_vectors(y_up_sign)
+def ball_trajectory(position: Point, velocity: Point, walls: set[Point], steps: int) -> list[Point]:
+    x, y = position
+    vx, vy = velocity
+    path = [position]
+    for _ in range(steps):
+        nxt = (x + vx, y + vy)
+        if nxt in walls:
+            vx, vy = -vx, -vy
+            nxt = (x + vx, y + vy)
+            if nxt in walls:
+                break
+        x, y = nxt
+        path.append(nxt)
+    return path
+
+
+def predict_ball_danger_cells(
+    traps: list[dict], y_up_sign: int | None, walls: set[Point], *, next_turn: bool = False,
+) -> set[Point]:
+    directions = get_dir_vectors(y_up_sign)
+    horizon = BALL_STEPS_PER_TURN * (2 if next_turn else 1)
     danger: set[Point] = set()
-    for t in traps:
-        if t.get("type") != "ball" or not t.get("active", True):
+    for trap in traps:
+        if trap.get("type") != "ball" or not trap.get("active", True):
             continue
-        x, y = t["position"]
-        vx, vy = dirs.get(t.get("facing", ""), (0, 0))
-        danger.add((x, y))
-        for _ in range(BALL_STEPS_PER_TURN):
-            nx, ny = x + vx, y + vy
-            if (nx, ny) in walls:
-                vx, vy = -vx, -vy
-                nx, ny = x + vx, y + vy
-                if (nx, ny) in walls:
-                    break
-            x, y = nx, ny
-            danger.add((x, y))
+        path = ball_trajectory(
+            tuple(trap["position"]), directions.get(trap.get("facing", ""), (0, 0)), walls, horizon,
+        )
+        if next_turn:
+            danger.update(path[min(BALL_STEPS_PER_TURN, len(path) - 1):])
+        else:
+            danger.update(path)
     return danger
 
 
@@ -93,6 +106,7 @@ def bfs_path(
     allow_unknown: bool = True,
     danger_steps: int = 5,
     avoid_stop: Point | None = None,
+    domain: set[Point] | None = None,
 ) -> list[Point] | None:
     """Быстрый BFS до ближайшей клетки из goals. Возвращает список шагов (без start)."""
     if start in goals:
@@ -111,7 +125,7 @@ def bfs_path(
         cx, cy = cur
         for nx, ny in ((cx + 1, cy), (cx - 1, cy), (cx, cy + 1), (cx, cy - 1)):
             nxt = (nx, ny)
-            if nxt in parent:
+            if nxt in parent or (domain is not None and nxt not in domain):
                 continue
             if nxt in memory.walls or (cur, nxt) in memory.blocked_spawn_entries:
                 continue
@@ -142,10 +156,13 @@ def bfs_path(
 def scout_route(
     start: Point, goals: set[Point], center: Point, memory: WorldMemory,
     danger: set[Point], turn_no: int, speed: int, avoid_stop: Point | None,
+    *, domain: set[Point] | None = None, other_route: set[Point] | None = None,
 ) -> list[Point] | None:
     """Выбирает маршрут вглубь лабиринта по разведанным проходам."""
     queue = deque([(start, 0)])
     parent: dict[Point, Point | None] = {start: None}
+    overlap = {start: 0}
+    other_route = other_route or set()
     best: Point | None = None
     best_cost = float("inf")
     while queue:
@@ -154,7 +171,9 @@ def scout_route(
             continue
         current = (x, y)
         for point in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
-            if point in parent or point in memory.walls or (current, point) in memory.blocked_spawn_entries:
+            if point in parent or (domain is not None and point not in domain):
+                continue
+            if point in memory.walls or (current, point) in memory.blocked_spawn_entries:
                 continue
             if memory.is_trap_dangerous(point, turn_no) or (steps < speed and point in danger):
                 continue
@@ -164,8 +183,9 @@ def scout_route(
             if point not in memory.walkable and point not in goals:
                 continue
             parent[point] = current
+            overlap[point] = overlap[current] + (point in other_route)
             if point in goals and (point != avoid_stop or next_steps > speed):
-                cost = dist(point, center) + 0.25 * next_steps
+                cost = dist(point, center) + 0.25 * next_steps + 1.5 * overlap[point]
                 if cost < best_cost:
                     best, best_cost = point, cost
             if point in memory.walkable:
@@ -177,6 +197,86 @@ def scout_route(
         path.append(best)
         best = parent[best]
     return path[::-1]
+
+
+def verified_carrier_route(
+    pos: Point, center: Point, exact_exit: Point | None, has_center_hint: bool,
+    memory: WorldMemory, danger: set[Point], turn_no: int, speed: int, avoid_stop: Point | None,
+) -> list[Point] | None:
+    verified = memory.visited_positions
+    if exact_exit is not None and exact_exit in verified and pos != exact_exit:
+        direct = bfs_path(
+            pos, {exact_exit}, memory, danger, turn_no, max_dist=150,
+            danger_steps=speed, avoid_stop=avoid_stop, domain=verified,
+        )
+        if direct:
+            return direct
+    if not has_center_hint:
+        return None
+    radius = dist(pos, center)
+    forward = {
+        point for point in verified
+        if dist(point, center) <= radius - 2
+        and not memory.is_trap_dangerous(point, turn_no)
+    }
+    for goals in (forward & memory.scout_passages, forward):
+        if goals:
+            path = scout_route(
+                pos, goals, center, memory, danger, turn_no, speed, avoid_stop, domain=verified,
+            )
+            if path:
+                return path
+    return None
+
+
+def staging_route(
+    mid: str, pos: Point, memory: WorldMemory, danger: set[Point],
+    turn_no: int, speed: int, avoid_stop: Point | None,
+) -> list[Point] | None:
+    """Меняет безопасный участок ожидания при остановке или петле в проверенных проходах."""
+    tried = memory.tried_staging.setdefault(mid, set())
+    previous = memory.staging_targets.get(mid)
+    if previous is not None:
+        if previous != pos:
+            path = bfs_path(
+                pos, {previous}, memory, danger, turn_no, max_dist=40,
+                danger_steps=speed, avoid_stop=avoid_stop, domain=memory.visited_positions,
+            )
+            if path:
+                return path
+        tried.add(previous)
+        memory.staging_targets.pop(mid, None)
+    recent = memory.recent_positions.get(mid, ())
+    if not memory.is_looping(mid):
+        return None
+    candidates = {
+        point for point in memory.visited_positions
+        if 3 <= manhattan(point, pos) <= 20 and point not in tried and point not in recent
+    }
+    for goals in (candidates & memory.scout_passages, candidates):
+        if goals:
+            path = bfs_path(
+                pos, goals, memory, danger, turn_no, max_dist=40,
+                danger_steps=speed, avoid_stop=avoid_stop, domain=memory.visited_positions,
+            )
+            if path:
+                memory.staging_targets[mid] = path[-1]
+                return path
+    return None
+
+
+def safe_move_prefix(
+    path: list[Point], speed: int, scout: bool, memory: WorldMemory,
+    danger: set[Point], turn_no: int,
+) -> list[Point]:
+    planned = []
+    for point in path[:speed]:
+        if point in danger or memory.is_trap_dangerous(point, turn_no):
+            break
+        planned.append(point)
+        if scout and point not in memory.visited_positions:
+            break
+    return planned
 
 
 def try_dash_attack(
@@ -287,18 +387,20 @@ class BotStrategy:
             (mouse for mouse in mice if is_available(mouse) and mouse["id"] not in retained),
             key=lambda mouse: (
                 mouse.get("speed", 5), mouse.get("hp", 100),
-                -dist(mouse["position"], center), mouse["id"],
+                -dist(mouse["position"], center), bool(mouse.get("equipment", {}).get("cap")), mouse["id"],
             ),
             reverse=True,
         )
         self.memory.scout_ids = tuple((retained + [mouse["id"] for mouse in candidates])[:scout_count])
 
         # Носильщик остаётся постоянным, пока жив. При замене приоритет у мыши с монетами.
-        if self.memory.carrier_id not in by_id:
+        carrier = by_id.get(self.memory.carrier_id)
+        if carrier is None or not carrier.get("pocket", {}).get("coins"):
             eligible = [mouse for mouse in mice if mouse["id"] not in self.memory.scout_ids]
             carrier = max(
                 eligible,
                 key=lambda mouse: (
+                    0 < mouse.get("pocket", {}).get("coins", 0) <= 2,
                     mouse.get("pocket", {}).get("coins", 0),
                     mouse.get("hp", 100),
                     -dist(mouse["position"], center),
@@ -319,6 +421,7 @@ class BotStrategy:
 
         danger_cells = predict_ball_danger_cells(traps, self.memory.y_up_sign, self.memory.walls)
         danger_cells.update(hidden_ball_danger_cells(traps, self.memory, turn_no))
+        next_ball_cells = predict_ball_danger_cells(traps, self.memory.y_up_sign, self.memory.walls, next_turn=True)
         center = self.memory.get_estimated_center()
         exact_exit = config.EXIT_OVERRIDE or self.memory.confirmed_exit
         has_center_hint = exact_exit is not None or self.memory.spawn_based_center is not None or config.CENTER_HINT is not None
@@ -329,12 +432,14 @@ class BotStrategy:
         claimed_targets: set[Point] = set()
         reserved_end_cells: set[Point] = set()
         scout_targets: set[Point] = set()
+        scout_passage_plan: set[Point] = set()
 
         ordered_mice = sorted(
             mice,
             key=lambda mouse: (
                 mouse["id"] == self.memory.carrier_id and bool(mouse.get("pocket", {}).get("coins")),
                 mouse["id"] in self.memory.scout_ids,
+                mouse["id"] in self.memory.scout_ids and bool(mouse.get("equipment", {}).get("cap")),
             ),
             reverse=True,
         )
@@ -348,27 +453,49 @@ class BotStrategy:
             hp = mouse.get("hp", 100)
             pocket = mouse.get("pocket", {})
             coins = pocket.get("coins", 0)
+            loaded_carrier = carrier and coins > 0
             cheese = pocket.get("cheese", 0)
             equip = mouse.get("equipment", {})
 
             coins_cap = config.BASE_COINS_CAP + (config.BELT_BONUS if equip.get("belt", 0) else 0)
             cheese_cap = config.BASE_CHEESE_CAP + (config.BELT_BONUS if equip.get("belt", 0) else 0)
 
-            # 1. Экстренное лечение, если HP <= 50 и есть сыр
-            if hp <= 50 and cheese > 0:
+            start_safe = pos not in danger_cells and not self.memory.is_trap_dangerous(pos, turn_no)
+            max_hp = mouse.get("maxHp") or 100
+            if not start_safe:
+                domain = self.memory.visited_positions if loaded_carrier else self.memory.walkable
+                adjacent = {
+                    cell for cell in domain if cell != pos
+                    and manhattan(pos, cell) <= speed and cell not in danger_cells
+                }
+                escape = bfs_path(
+                    pos, adjacent, self.memory, danger_cells, turn_no, max_dist=speed,
+                    danger_steps=speed, avoid_stop=avoid_stop, domain=domain,
+                )
+                if escape:
+                    escape = safe_move_prefix(escape, speed, scout, self.memory, danger_cells, turn_no)
+                    while escape and escape[-1] in reserved_end_cells:
+                        escape.pop()
+                    if escape:
+                        commands.append({"id": mid, "path": [list(cell) for cell in escape]})
+                        reserved_end_cells.add(escape[-1])
+                        continue
+
+            # Лечение на безопасной клетке, в том числе перед следующим проходом шара.
+            if start_safe and cheese > 0 and (hp * 2 <= max_hp or (hp * 4 <= 3 * max_hp and pos in next_ball_cells)):
                 commands.append({"id": mid, "heal": 1})
                 reserved_end_cells.add(pos)
                 continue
 
             # 2. Атакующий рывок по выгодному врагу
-            if not scout and not (carrier and coins):
+            if start_safe and not scout and not loaded_carrier:
                 dash_cmd = try_dash_attack(mouse, enemies, self.memory, danger_cells, turn_no)
                 if dash_cmd is not None:
                     commands.append(dash_cmd)
                     continue
 
             # 3. Если рядом опасный враг с готовым рывком — повернуться к нему лицом (защита от 50 HP в спину)
-            if coins >= 3 and not carrier and not scout:
+            if start_safe and coins >= 3 and not carrier and not scout:
                 near_threat = None
                 for en in enemies:
                     if en.get("dashCooldown", 0) == 0 and manhattan(pos, tuple(en["position"])) <= 3:
@@ -397,7 +524,26 @@ class BotStrategy:
             )
 
             path: list[Point] | None = None
-            if must_evacuate and exact_exit is not None and 0 < dist_to_center <= 150:
+            if not loaded_carrier and not scout and (
+                self.memory.is_looping(mid) or mid in self.memory.staging_targets
+            ):
+                path = staging_route(mid, pos, self.memory, danger_cells, turn_no, speed, avoid_stop)
+                if not path and start_safe:
+                    look = self.memory.inspect_new_direction(mid, pos, mouse["facing"])
+                    if look:
+                        commands.append({"id": mid, "facing": look})
+                        reserved_end_cells.add(pos)
+                        continue
+            if loaded_carrier:
+                path = verified_carrier_route(
+                    pos, center, exact_exit, has_center_hint, self.memory, danger_cells, turn_no, speed, avoid_stop,
+                )
+                if not path:
+                    path = staging_route(mid, pos, self.memory, danger_cells, turn_no, speed, avoid_stop)
+                if not path:
+                    reserved_end_cells.add(pos)
+                    continue
+            elif path is None and must_evacuate and exact_exit is not None and 0 < dist_to_center <= 150:
                 path = bfs_path(
                     pos, {center}, self.memory, danger_cells, turn_no,
                     max_dist=150, danger_steps=speed, avoid_stop=avoid_stop,
@@ -457,7 +603,10 @@ class BotStrategy:
                         and point not in claimed_targets
                         and (avoid_area is None or manhattan(point, avoid_area) > 2)
                     }
-                    path = scout_route(pos, probes, center, self.memory, danger_cells, turn_no, speed, avoid_stop)
+                    path = scout_route(
+                        pos, probes, center, self.memory, danger_cells, turn_no, speed, avoid_stop,
+                        other_route=scout_passage_plan if scout else None,
+                    )
 
                 if path is None and scout:
                     separated = {
@@ -467,10 +616,12 @@ class BotStrategy:
                     if scout_targets and separated:
                         path = scout_route(
                             pos, separated, scout_center, self.memory, danger_cells, turn_no, speed, avoid_stop,
+                            other_route=scout_passage_plan,
                         )
                     if path is None and frontier:
                         path = scout_route(
                             pos, frontier, scout_center, self.memory, danger_cells, turn_no, speed, avoid_stop,
+                            other_route=scout_passage_plan,
                         )
                 if path is None and must_evacuate and has_center_hint:
                     path = scout_route(pos, frontier, center, self.memory, danger_cells, turn_no, speed, avoid_stop)
@@ -492,12 +643,21 @@ class BotStrategy:
                     if scout:
                         scout_targets.add(path[-1])
                         self.memory.scout_targets[mid] = path[-1]
+                        scout_passage_plan.update(path[:16])
+
+            if not path and not loaded_carrier:
+                path = staging_route(mid, pos, self.memory, danger_cells, turn_no, speed, avoid_stop)
 
             if path:
-                step_path = path[:speed]
+                step_path = safe_move_prefix(path, speed, scout, self.memory, danger_cells, turn_no)
                 # Избегаем коллизий конечных клеток между своими мышами
                 while step_path and (step_path[-1] in reserved_end_cells or step_path[-1] == avoid_stop):
                     step_path.pop()
+                if (start_safe and cheese > 0 and hp * 4 <= 3 * max_hp
+                    and step_path and step_path[-1] in next_ball_cells):
+                    commands.append({"id": mid, "heal": 1})
+                    reserved_end_cells.add(pos)
+                    continue
                 if step_path:
                     reserved_end_cells.add(step_path[-1])
                     commands.append({"id": mid, "path": [list(p) for p in step_path]})

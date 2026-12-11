@@ -64,6 +64,35 @@
       <a class="leader-link" href="#ranking">Рейтинг ↓</a>
     </header>
 
+    <div class="quick-summary">
+      <section class="summary-team" aria-labelledby="summary-team-heading">
+        <div class="summary-source">
+          <h2 id="summary-team-heading">Щибальки в рейтинге</h2>
+          <select id="stats-round" aria-label="Раунд рейтинга" disabled><option value="">—</option></select>
+          <small id="summary-stats-status" role="status">Запрашиваю рейтинг…</small>
+        </div>
+        <dl class="summary-values">
+          <div><dt>Место</dt><dd id="summary-rank">—</dd></div>
+          <div><dt>Игровые очки</dt><dd id="summary-points">—</dd></div>
+          <div><dt>Турнирные баллы</dt><dd id="summary-score">—</dd></div>
+        </dl>
+      </section>
+      <section class="summary-squad" aria-labelledby="summary-squad-heading">
+        <div class="summary-source">
+          <h2 id="summary-squad-heading">Отряд</h2>
+          <select id="summary-mouse" aria-label="Выбранная мышь" disabled><option value="">—</option></select>
+          <small id="summary-mouse-status"></small>
+        </div>
+        <dl class="summary-values">
+          <div><dt>Клетка</dt><dd id="summary-position">—</dd></div>
+          <div><dt>HP</dt><dd id="summary-hp">—</dd></div>
+          <div><dt><svg class="hud-icon" aria-hidden="true"><use href="#icon-cheese"/></svg>Сыр</dt><dd id="summary-cheese">—</dd></div>
+          <div><dt><svg class="hud-icon" aria-hidden="true"><use href="#icon-coin"/></svg>Монеты</dt><dd id="summary-coins">—</dd></div>
+          <div><dt>В строю</dt><dd id="summary-alive">—</dd></div>
+        </dl>
+      </section>
+    </div>
+
     <div class="cockpit">
       <aside class="panel squad" aria-labelledby="mouse-heading">
         <h2>Сводка записи</h2>
@@ -135,6 +164,12 @@
           <p>Обновлена <strong id="map-time">—</strong></p>
         </section>
         <section><div class="slide-heading"><h2>События</h2><span id="event-count"></span></div>
+          <div id="event-filters" class="event-filters" role="group" aria-label="Фильтр событий">
+            <button type="button" data-events="important" aria-pressed="true">Важное</button>
+            <button type="button" data-events="all" aria-pressed="false">Все</button>
+            <button type="button" data-events="mouse" aria-pressed="false">Выбранная</button>
+          </div>
+          <p id="event-jump" class="event-jump" role="status" hidden></p>
           <ul id="events" class="events"></ul>
         </section>
         <section><div class="slide-heading"><h2>Противники</h2><span id="enemy-count"></span></div>
@@ -160,7 +195,7 @@
     <section id="ranking" class="standings" aria-labelledby="standings-heading">
       <header class="standings-head">
         <div><h2 id="standings-heading">Рейтинг команд</h2><p>Рейтинг обновлён <time id="stats-time">—</time></p></div>
-        <label for="stats-round">Раунд рейтинга <select id="stats-round" disabled></select></label>
+        <span id="standings-round-label">—</span>
       </header>
       <p id="stats-status" role="status" class="stats-status">Запрашиваю рейтинг…</p>
       <div class="table-wrap"><table>

@@ -1,6 +1,15 @@
 function createArenaArt(ctx, onReady) {
   const sprite = new Image();
-  sprite.addEventListener("load", onReady, {once: true});
+  const texture = document.createElement("canvas");
+  texture.width = texture.height = 256;
+  let spriteReady = false;
+  sprite.addEventListener("load", () => {
+    const buffer = texture.getContext("2d");
+    buffer.imageSmoothingQuality = "high";
+    buffer.drawImage(sprite, 0, 0, texture.width, texture.height);
+    spriteReady = true;
+    onReady();
+  }, {once: true});
   sprite.src = "/mouse-overhead.png";
   const angles = {up: 0, right: Math.PI / 2, down: Math.PI, left: -Math.PI / 2};
 
@@ -142,7 +151,7 @@ function createArenaArt(ctx, onReady) {
     ctx.restore();
   }
 
-  function mouse(item, x, y, cell, team, selected) {
+  function mouse(item, x, y, cell, team, selected, facing = angles[item.facing] ?? 0) {
     const color = team === "enemy" ? "#ff839e" : "#82c7ff";
     const size = Math.min(102, Math.max(20, cell * 1.86));
     const marker = Math.max(3, Math.min(size * .27, 23));
@@ -155,16 +164,16 @@ function createArenaArt(ctx, onReady) {
       ctx.lineWidth = selected ? 1.75 : 1.15;
       ctx.stroke();
     }
-    if (cell < 8 || !sprite.naturalWidth) {
+    if (cell < 8 || !spriteReady) {
       ellipse(x, y, 3.5, 3.5, alive ? color : "#87969a");
       return;
     }
     ctx.save();
     ctx.translate(x, y);
-    ctx.rotate(angles[item.facing] ?? 0);
+    ctx.rotate(facing);
     ground(0, 0, size * .22);
     if (!alive) ctx.globalAlpha = .42;
-    ctx.drawImage(sprite, -size * .5, -size * .36, size, size);
+    ctx.drawImage(texture, -size * .5, -size * .36, size, size);
     ctx.restore();
   }
 

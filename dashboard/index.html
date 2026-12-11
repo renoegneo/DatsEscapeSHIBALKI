@@ -9,6 +9,44 @@
   <script src="/app.js" defer></script>
 </head>
 <body>
+  <svg class="icon-defs" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-coin" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="13.5" rx="10" ry="7.4" fill="#93601e"/>
+      <ellipse cx="12" cy="11.2" rx="10" ry="7.3" fill="#efbc56"/>
+      <ellipse cx="12" cy="11.2" rx="7.1" ry="4.9" fill="#ffd978" stroke="#b67a2b"/>
+      <path d="M10.8 8h3.5l-1.5 6.2H9.3z" fill="#a46a24"/>
+      <path d="M5 8c1.8-1.8 4-2.7 7.1-2.9" fill="none" stroke="#fff0ad" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-cheese" viewBox="0 0 24 24">
+      <path d="m2 9 12-6 8 5v8L7 21l-5-4Z" fill="#b76e26"/>
+      <path d="m2 9 12-6 8 5-15 5Z" fill="#ffce67"/>
+      <path d="m7 13 15-5v8L7 21Z" fill="#e9a83e"/>
+      <path d="M4.5 9 14 4.3l5.2 3.1" fill="none" stroke="#ffeda2" stroke-linecap="round"/>
+      <g fill="#9f5824"><ellipse cx="11" cy="9" rx="1.8" ry="1"/><ellipse cx="16.6" cy="7.4" rx="1.2" ry=".75"/>
+        <ellipse cx="16.5" cy="13.8" rx="1.55" ry="1.3"/><circle cx="11.5" cy="16.8" r="1"/></g>
+    </symbol>
+    <symbol id="icon-bag" viewBox="0 0 24 24">
+      <path d="m8 7-2-4 4 .4 2-1.1 2 1.1 4-.4-2 4Z" fill="#a87445"/>
+      <path d="M8 8c-2.8 1.9-5.2 5.4-5.2 9.1 0 3 1.5 4.2 4.5 4.2h9.4c3 0 4.5-1.2 4.5-4.2 0-3.7-2.4-7.2-5.2-9.1Z" fill="#a27148" stroke="#5e3c2a"/>
+      <path d="M7.7 8h8.6" stroke="#e8b771" stroke-width="2" stroke-linecap="round"/>
+      <path d="M7.5 11.5c-1.4 1.6-2.5 3.6-2.5 5.4" fill="none" stroke="#d6a474" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-portal" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" fill="#31224e" stroke="#c392fb" stroke-width="1.7"/>
+      <path d="M16.9 11.6a5.2 5.2 0 0 1-8.4 4.2M7.2 13.6a5.2 5.2 0 0 1 8.2-5.8" fill="none" stroke="#d0a2ff" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-ball" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.5" fill="#667992" stroke="#a9b9cd" stroke-width="1.3"/>
+      <path d="M6.5 10c0-2.3 1.9-4.1 4.6-4.6" fill="none" stroke="#e5edf8" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M9.5 19c4.4 1.5 8.4-1 9.4-4.3" fill="none" stroke="#37445a" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-dash" viewBox="0 0 24 24">
+      <path d="M14.5 2 4.8 14h6.4l-1.7 8 9.7-12h-6.4z" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-speed" viewBox="0 0 24 24">
+      <path d="M3 12h17m-7-6 7 6-7 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
   <main class="shell">
     <header class="commandbar">
       <div class="brand"><span class="mark" aria-hidden="true">D</span><div><h1>DatsEscape</h1><p>ЩИБАЛЬКИ</p></div></div>
@@ -33,7 +71,7 @@
           <div><dt>Кадров</dt><dd id="recorded-turns">—</dd></div>
           <div><dt>В строю</dt><dd id="alive">—</dd></div>
           <div><dt>Разведано</dt><dd id="explored">—</dd></div>
-          <div><dt>Монет при себе</dt><dd id="total-coins">—</dd></div>
+          <div><dt><svg class="hud-icon" aria-hidden="true"><use href="#icon-coin"/></svg>Монет при себе</dt><dd id="total-coins">—</dd></div>
         </dl>
         <div class="slide-heading"><h2 id="mouse-heading">Отряд</h2><p id="mouse-count">—</p></div>
         <div id="mice" class="mice" aria-label="Выбор мыши"></div>
@@ -41,7 +79,8 @@
           <h2 id="inspection-heading">Выбранная мышь</h2>
           <dl class="mouse-details">
             <div><dt>Позиция</dt><dd id="position">—</dd></div><div><dt>HP</dt><dd id="hp">—</dd></div>
-            <div><dt>Сыр</dt><dd id="cheese">—</dd></div><div><dt>Монеты</dt><dd id="coins">—</dd></div>
+            <div><dt><svg class="hud-icon" aria-hidden="true"><use href="#icon-cheese"/></svg>Сыр</dt><dd id="cheese">—</dd></div>
+            <div><dt><svg class="hud-icon" aria-hidden="true"><use href="#icon-coin"/></svg>Монеты</dt><dd id="coins">—</dd></div>
           </dl>
           <dl class="outcome">
             <div><dt>Команда</dt><dd id="order">—</dd></div><div><dt>Результат</dt><dd id="outcome">—</dd></div>
@@ -71,11 +110,16 @@
           </div>
           <div id="map-empty" class="map-empty" hidden>Нет доступных кадров карты</div>
           <canvas id="minimap" aria-label="Мини-карта. Нажмите, чтобы переместить камеру"></canvas>
+          <div id="map-item" class="map-item" hidden></div>
           <div class="map-bottom">
             <div class="legend" aria-label="Легенда карты">
               <span><i class="floor"></i>Клетка</span><span><i class="wall"></i>Стена</span>
               <span><i class="mouse"></i>Мышь</span><span><i class="enemy"></i>Враг</span>
-              <span><i class="trap"></i>Ловушка</span><span><i class="loot"></i>Добыча</span>
+              <span><svg class="hud-icon" aria-hidden="true"><use href="#icon-portal"/></svg>Ловушка</span>
+              <span><svg class="hud-icon" aria-hidden="true"><use href="#icon-ball"/></svg>Шар</span>
+              <span><svg class="hud-icon" aria-hidden="true"><use href="#icon-coin"/></svg>Монета</span>
+              <span><svg class="hud-icon" aria-hidden="true"><use href="#icon-cheese"/></svg>Сыр</span>
+              <span><svg class="hud-icon" aria-hidden="true"><use href="#icon-bag"/></svg>Мешок</span>
               <span><i class="route"></i>План</span>
               <span><i class="result"></i>Итог</span>
             </div>

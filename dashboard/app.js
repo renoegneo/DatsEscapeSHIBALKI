@@ -27,6 +27,10 @@ const names = new Map();
 const view = {width: 0, height: 0, x: 0, y: 0, scale: followScale, mode: "follow"};
 let miniProjection;
 let wallCells = new Set();
+let mapItems = new Map();
+const svgNamespace = "http://www.w3.org/2000/svg";
+const lootTypes = {coins: ["coin", "Монета"], cheese: ["cheese", "Сыр"], bags: ["bag", "Мешок"]};
+const trapTypes = {ball: ["ball", "Катящийся шар"], hatch: ["portal", "Люк"], teleport: ["portal", "Телепорт"]};
 
 async function get(url) {
   const response = await fetch(url, {cache: "no-store"});
@@ -215,6 +219,35 @@ function camera(mode) {
   element("fit").setAttribute("aria-pressed", String(mode === "overview"));
 }
 
+function iconNode(name) {
+  const svg = document.createElementNS(svgNamespace, "svg");
+  const use = document.createElementNS(svgNamespace, "use");
+  svg.setAttribute("class", "hud-icon");
+  svg.setAttribute("aria-hidden", "true");
+  use.setAttribute("href", "#icon-" + name);
+  svg.append(use);
+  return svg;
+}
+
+function statChip(icon, label, value, tone = "") {
+  const chip = document.createElement("span");
+  const name = document.createElement("span");
+  chip.className = "stat-chip " + tone;
+  chip.title = label;
+  name.className = "sr-only";
+  name.textContent = label + " ";
+  chip.append(iconNode(icon), name, String(value));
+  return chip;
+}
+
+function cargoValue(mouse, kind) {
+  const amount = mouse?.pocket?.[kind];
+  if (amount == null) return "—";
+  if (typeof mouse.equipment?.belt !== "number") return String(amount);
+  const base = kind === "coins" ? 5 : 2;
+  return amount + "/" + (base + (mouse.equipment.belt > 0 ? 2 : 0));
+}
+
 function renderMouse() {
   const list = element("mice");
   const ids = new Set([
@@ -248,9 +281,20 @@ function renderMouse() {
     health.append(bar);
     const detail = document.createElement("small");
     detail.className = "mouse-foot";
-    detail.textContent = present ? position(present.position) + " · монет " + (present.pocket?.coins ?? "—")
+    detail.textContent = present ? position(present.position)
       : member ? "Последний кадр · ход " + member.seenTurn : "Команда в журнале";
-    button.append(label, hint, health, detail);
+    const chips = document.createElement("span");
+    chips.className = "mouse-chips";
+    if (member) {
+      chips.append(statChip("coin", "Монеты", cargoValue(member, "coins"), "gold"),
+        statChip("cheese", "Сыр", cargoValue(member, "cheese"), "gold"));
+      if (member.dashCooldown != null) {
+        chips.append(statChip("dash", member.dashCooldown === 0 ? "Рывок готов" : "Ходов до рывка",
+          member.dashCooldown === 0 ? "✓" : member.dashCooldown, member.dashCooldown === 0 ? "ready" : ""));
+      }
+      if (member.speed != null) chips.append(statChip("speed", "Скорость, клеток за ход", member.speed));
+    }
+    button.append(label, hint, health, detail, chips);
     button.addEventListener("click", () => {
       mouse = id;
       renderMouse();
@@ -265,8 +309,8 @@ function renderMouse() {
   const result = frame?.results[mouse];
   set("position", position(member?.position));
   set("hp", member?.hp);
-  set("cheese", member?.pocket?.cheese);
-  set("coins", member?.pocket?.coins);
+  set("cheese", cargoValue(member, "cheese"));
+  set("coins", cargoValue(member, "coins"));
   set("order", order ? [
     order.path?.length ? "Шагов " + order.path.length : "",
     ...Object.keys(order).filter(key => !["id", "mouseId", "path"].includes(key)),
@@ -365,6 +409,49 @@ function updateTransport() {
   element("speed").disabled = !replay;
 }
 
+function indexMapItems(data) {
+  const items = new Map();
+  function add(point, type, layer) {
+    if (!Array.isArray(point)) return;
+    const key = point.join(",");
+    if (!items.has(key)) items.set(key, []);
+    items.get(key).push({type, layer});
+  }
+  for (const [kind, entries] of Object.entries(data.loot)) {
+    if (lootTypes[kind]) for (const entry of entries) add(entry.position ?? entry, lootTypes[kind], "loot");
+  }
+  for (const trap of data.traps) {
+    const type = trapTypes[trap.type] ?? ["portal", "Ловушка"];
+    add(trap.position, type, "traps");
+  }
+  return items;
+}
+
+function showMapItem(event) {
+  const tip = element("map-item");
+  const box = canvas.getBoundingClientRect();
+  const x = event.clientX - box.left, y = event.clientY - box.top;
+  const gridX = Math.round(view.x + (x - view.width / 2) / view.scale);
+  const gridY = Math.round(view.y + (y - view.height / 2) / view.scale);
+  const key = [gridX, gridY].join(",");
+  const hits = (mapItems.get(key) ?? []).filter(item => layers[item.layer]);
+  if (!hits.length) {
+    tip.hidden = true;
+    return;
+  }
+  if (tip.hidden || tip.dataset.position !== key) {
+    tip.replaceChildren(...hits.map(({type: [icon, name]}) => {
+      const row = document.createElement("div");
+      row.append(iconNode(icon), name);
+      return row;
+    }));
+    tip.dataset.position = key;
+  }
+  tip.hidden = false;
+  tip.style.left = Math.max(4, Math.min(x + 13, view.width - tip.offsetWidth - 4)) + "px";
+  tip.style.top = Math.max(4, Math.min(y + 13, view.height - tip.offsetHeight - 4)) + "px";
+}
+
 function display(data) {
   if (frame?.recording !== data.recording || frame?.round !== data.round) {
     view.scale = followScale;
@@ -372,6 +459,8 @@ function display(data) {
     camera("follow");
   }
   frame = data;
+  mapItems = indexMapItems(data);
+  element("map-item").hidden = true;
   wallCells = new Set(data.terrain.filter(([, , kind]) => kind === "wall")
     .map(([x, y]) => [x, y].join(",")));
   set("round", data.round);
@@ -538,7 +627,11 @@ canvas.addEventListener("pointerdown", event => {
   canvas.setPointerCapture(event.pointerId);
 });
 canvas.addEventListener("pointermove", event => {
-  if (!drag || drag.id !== event.pointerId) return;
+  if (!drag || drag.id !== event.pointerId) {
+    if (event.pointerType !== "touch") showMapItem(event);
+    return;
+  }
+  element("map-item").hidden = true;
   const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
   if (!drag.moved && Math.hypot(dx, dy) < 4) return;
   view.x -= dx / view.scale;
@@ -547,6 +640,7 @@ canvas.addEventListener("pointermove", event => {
   drag = {id: event.pointerId, x: event.clientX, y: event.clientY, moved: true};
   draw();
 });
+canvas.addEventListener("pointerleave", () => { element("map-item").hidden = true; });
 canvas.addEventListener("pointerup", event => {
   if (drag?.id === event.pointerId && !drag.moved) {
     const box = canvas.getBoundingClientRect();
@@ -599,6 +693,7 @@ for (const button of document.querySelectorAll("[data-layer]")) {
     const layer = button.dataset.layer;
     layers[layer] = !layers[layer];
     button.setAttribute("aria-pressed", String(layers[layer]));
+    element("map-item").hidden = true;
     draw();
   };
 }

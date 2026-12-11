@@ -76,8 +76,15 @@ function createArenaArt(ctx, onReady) {
       shape([[-.12, -.19], [.26, -.19], [.16, .16], [-.23, .16]], "#bd782b");
     } else if (kind === "cheese") {
       shape([[-1, -.2], [.94, -.48], [.9, .43], [-.7, .71], [-1, .46]], "#ae6022");
-      shape([[-1, -.2], [.24, -.9], [.94, -.48], [-.7, .26]], "#ffd778");
+      shape([[-1, -.2], [.24, -.9], [.94, -.48], [-.7, .26]], "#ffc65f");
       shape([[-1, -.2], [-.7, .26], [-.7, .71], [-1, .46]], "#ee9f3d");
+      ctx.beginPath();
+      ctx.moveTo(-.87, -.22);
+      ctx.lineTo(.24, -.84);
+      ctx.lineTo(.77, -.51);
+      ctx.lineWidth = .1;
+      ctx.strokeStyle = "#ffeb9b";
+      ctx.stroke();
       ellipse(-.29, -.22, .18, .11, "#b27127");
       ellipse(.32, -.48, .15, .10, "#bb7a2a");
       ellipse(.1, .32, .13, .09, "#713b1b");

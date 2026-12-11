@@ -1,10 +1,14 @@
 from collections import deque
+from math import dist
 if __package__:
     from . import config
     from .world_state import Point, WorldMemory
 else:
     import config
     from world_state import Point, WorldMemory
+
+
+BALL_STEPS_PER_TURN = 6
 
 
 def manhattan(a: Point, b: Point) -> int:
@@ -39,7 +43,7 @@ def predict_ball_danger_cells(traps: list[dict], y_up_sign: int | None, walls: s
         x, y = t["position"]
         vx, vy = dirs.get(t.get("facing", ""), (0, 0))
         danger.add((x, y))
-        for _ in range(6):
+        for _ in range(BALL_STEPS_PER_TURN):
             nx, ny = x + vx, y + vy
             if (nx, ny) in walls:
                 vx, vy = -vx, -vy
@@ -48,6 +52,34 @@ def predict_ball_danger_cells(traps: list[dict], y_up_sign: int | None, walls: s
                     break
             x, y = nx, ny
             danger.add((x, y))
+    return danger
+
+
+def hidden_ball_danger_cells(traps: list[dict], memory: WorldMemory, turn_no: int) -> set[Point]:
+    """Учитывает коридор недавно видимого шара, пока его точное положение неизвестно."""
+    directions = get_dir_vectors(memory.y_up_sign)
+    visible_balls = [trap for trap in traps if trap.get("type") == "ball"]
+    danger: set[Point] = set()
+    for (position, facing), seen_at in memory.ball_sightings.items():
+        age = turn_no - seen_at
+        if age <= 0 or facing not in directions:
+            continue
+        vx, vy = directions[facing]
+        x, y = position
+        if any(
+            (other["position"][0] == x if vy else other["position"][1] == y)
+            and manhattan(position, tuple(other["position"])) <= BALL_STEPS_PER_TURN * age
+            and (other.get("facing") in ("up", "down")) == bool(vy)
+            for other in visible_balls
+        ):
+            continue
+        danger.add(position)
+        for sign in (-1, 1):
+            for step in range(1, BALL_STEPS_PER_TURN * (age + 1) + 1):
+                point = (x + sign * step * vx, y + sign * step * vy)
+                if point in memory.walls:
+                    break
+                danger.add(point)
     return danger
 
 
@@ -105,6 +137,46 @@ def bfs_path(
             queue.append(nxt)
 
     return None
+
+
+def scout_route(
+    start: Point, goals: set[Point], center: Point, memory: WorldMemory,
+    danger: set[Point], turn_no: int, speed: int, avoid_stop: Point | None,
+) -> list[Point] | None:
+    """Выбирает маршрут вглубь лабиринта по разведанным проходам."""
+    queue = deque([(start, 0)])
+    parent: dict[Point, Point | None] = {start: None}
+    best: Point | None = None
+    best_cost = float("inf")
+    while queue:
+        (x, y), steps = queue.popleft()
+        if steps >= 60:
+            continue
+        current = (x, y)
+        for point in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if point in parent or point in memory.walls or (current, point) in memory.blocked_spawn_entries:
+                continue
+            if memory.is_trap_dangerous(point, turn_no) or (steps < speed and point in danger):
+                continue
+            next_steps = steps + 1
+            if point == avoid_stop and next_steps == speed:
+                continue
+            if point not in memory.walkable and point not in goals:
+                continue
+            parent[point] = current
+            if point in goals and (point != avoid_stop or next_steps > speed):
+                cost = dist(point, center) + 0.25 * next_steps
+                if cost < best_cost:
+                    best, best_cost = point, cost
+            if point in memory.walkable:
+                queue.append((point, next_steps))
+    if best is None:
+        return None
+    path: list[Point] = []
+    while best is not None and best != start:
+        path.append(best)
+        best = parent[best]
+    return path[::-1]
 
 
 def try_dash_attack(
@@ -202,6 +274,40 @@ class BotStrategy:
     def __init__(self, memory: WorldMemory) -> None:
         self.memory = memory
 
+    def assign_roles(self, mice: list[dict], center: Point) -> None:
+        by_id = {mouse["id"]: mouse for mouse in mice}
+        scout_count = min(2, max(0, len(mice) - 1))
+        def is_available(mouse: dict) -> bool:
+            return mouse["id"] != self.memory.carrier_id and not mouse.get("pocket", {}).get("coins")
+
+        retained = [
+            mid for mid in self.memory.scout_ids if mid in by_id and is_available(by_id[mid])
+        ]
+        candidates = sorted(
+            (mouse for mouse in mice if is_available(mouse) and mouse["id"] not in retained),
+            key=lambda mouse: (
+                mouse.get("speed", 5), mouse.get("hp", 100),
+                -dist(mouse["position"], center), mouse["id"],
+            ),
+            reverse=True,
+        )
+        self.memory.scout_ids = tuple((retained + [mouse["id"] for mouse in candidates])[:scout_count])
+
+        # Носильщик остаётся постоянным, пока жив. При замене приоритет у мыши с монетами.
+        if self.memory.carrier_id not in by_id:
+            eligible = [mouse for mouse in mice if mouse["id"] not in self.memory.scout_ids]
+            carrier = max(
+                eligible,
+                key=lambda mouse: (
+                    mouse.get("pocket", {}).get("coins", 0),
+                    mouse.get("hp", 100),
+                    -dist(mouse["position"], center),
+                    mouse["id"],
+                ),
+                default=None,
+            )
+            self.memory.carrier_id = carrier["id"] if carrier else None
+
     def decide_turn(self, arena: dict) -> dict:
         self.memory.update(arena)
 
@@ -212,16 +318,30 @@ class BotStrategy:
         traps = arena.get("traps", [])
 
         danger_cells = predict_ball_danger_cells(traps, self.memory.y_up_sign, self.memory.walls)
+        danger_cells.update(hidden_ball_danger_cells(traps, self.memory, turn_no))
         center = self.memory.get_estimated_center()
-        center_is_credible = self.memory.spawn_based_center is not None or config.EXIT_OVERRIDE is not None
+        exact_exit = config.EXIT_OVERRIDE or self.memory.confirmed_exit
+        has_center_hint = exact_exit is not None or self.memory.spawn_based_center is not None or config.CENTER_HINT is not None
+        self.assign_roles(mice, center)
         turns_left = max(1, config.TOTAL_TURNS - turn_no)
 
         commands: list[dict] = []
         claimed_targets: set[Point] = set()
         reserved_end_cells: set[Point] = set()
+        scout_targets: set[Point] = set()
 
-        for mouse in mice:
+        ordered_mice = sorted(
+            mice,
+            key=lambda mouse: (
+                mouse["id"] == self.memory.carrier_id and bool(mouse.get("pocket", {}).get("coins")),
+                mouse["id"] in self.memory.scout_ids,
+            ),
+            reverse=True,
+        )
+        for mouse in ordered_mice:
             mid = mouse["id"]
+            scout = mid in self.memory.scout_ids
+            carrier = mid == self.memory.carrier_id
             pos = tuple(mouse["position"])
             speed = mouse.get("speed", 5)
             avoid_stop = self.memory.last_collision_destinations.get(mid)
@@ -241,13 +361,14 @@ class BotStrategy:
                 continue
 
             # 2. Атакующий рывок по выгодному врагу
-            dash_cmd = try_dash_attack(mouse, enemies, self.memory, danger_cells, turn_no)
-            if dash_cmd is not None:
-                commands.append(dash_cmd)
-                continue
+            if not scout and not (carrier and coins):
+                dash_cmd = try_dash_attack(mouse, enemies, self.memory, danger_cells, turn_no)
+                if dash_cmd is not None:
+                    commands.append(dash_cmd)
+                    continue
 
             # 3. Если рядом опасный враг с готовым рывком — повернуться к нему лицом (защита от 50 HP в спину)
-            if coins >= 3:
+            if coins >= 3 and not carrier and not scout:
                 near_threat = None
                 for en in enemies:
                     if en.get("dashCooldown", 0) == 0 and manhattan(pos, tuple(en["position"])) <= 3:
@@ -269,20 +390,21 @@ class BotStrategy:
             # 4. Выбор цели движения: эвакуация или сбор добычи
             dist_to_center = manhattan(pos, center)
             must_evacuate = (
-                coins >= coins_cap
-                or (center_is_credible and coins >= 3 and dist_to_center <= 25)
+                (carrier and coins >= 1)
+                or coins >= coins_cap
+                or (exact_exit is not None and coins >= 3 and dist_to_center <= 25)
                 or (coins > 0 and turns_left <= (dist_to_center // max(1, speed)) + 25)
             )
 
             path: list[Point] | None = None
-            if must_evacuate and center_is_credible and 0 < dist_to_center <= 150:
+            if must_evacuate and exact_exit is not None and 0 < dist_to_center <= 150:
                 path = bfs_path(
                     pos, {center}, self.memory, danger_cells, turn_no,
                     max_dist=150, danger_steps=speed, avoid_stop=avoid_stop,
                 )
 
-            if path is None and not must_evacuate:
-                # Формируем множество интересных целей
+            if path is None and not scout and not must_evacuate:
+                # Носильщик сперва ищет монету. Остальные мыши также собирают экипировку.
                 targets: set[Point] = set()
                 if coins < coins_cap:
                     targets.update(self.memory.known_coins.keys())
@@ -301,7 +423,8 @@ class BotStrategy:
                     targets.update(self.memory.known_cheese.keys())
 
                 # Исключаем уже занятые другими нашими мышами цели
-                available_targets = targets - claimed_targets
+                unclaimed_coins = self.memory.known_coins.keys() - claimed_targets
+                available_targets = (unclaimed_coins or targets - claimed_targets) if carrier else targets - claimed_targets
                 if available_targets:
                     path = bfs_path(pos, available_targets, self.memory, danger_cells, turn_no, max_dist=50, danger_steps=speed, avoid_stop=avoid_stop)
                     if path:
@@ -316,8 +439,43 @@ class BotStrategy:
                         if nxt not in self.memory.walkable and nxt not in self.memory.walls:
                             frontier.add(nxt)
                 frontier -= claimed_targets
-                if frontier:
-                    if center_is_credible or config.CENTER_HINT is not None:
+                avoid_area = self.memory.avoid_scout_area(mid, turn_no) if scout else None
+                if avoid_area is not None:
+                    for radius in (6, 2, 0):
+                        alternative = {cell for cell in frontier if manhattan(cell, avoid_area) > radius}
+                        if alternative:
+                            frontier = alternative
+                            break
+                    else:
+                        frontier.discard(avoid_area)
+
+                if (scout or must_evacuate) and has_center_hint and exact_exit is None and dist_to_center <= 16:
+                    probes = {
+                        point for point in self.memory.walkable | frontier
+                        if manhattan(point, center) <= 6
+                        and point not in self.memory.visited_positions
+                        and point not in claimed_targets
+                        and (avoid_area is None or manhattan(point, avoid_area) > 2)
+                    }
+                    path = scout_route(pos, probes, center, self.memory, danger_cells, turn_no, speed, avoid_stop)
+
+                if path is None and scout:
+                    separated = {
+                        cell for cell in frontier if all(manhattan(cell, target) >= 8 for target in scout_targets)
+                    }
+                    scout_center = center if has_center_hint else pos
+                    if scout_targets and separated:
+                        path = scout_route(
+                            pos, separated, scout_center, self.memory, danger_cells, turn_no, speed, avoid_stop,
+                        )
+                    if path is None and frontier:
+                        path = scout_route(
+                            pos, frontier, scout_center, self.memory, danger_cells, turn_no, speed, avoid_stop,
+                        )
+                if path is None and must_evacuate and has_center_hint:
+                    path = scout_route(pos, frontier, center, self.memory, danger_cells, turn_no, speed, avoid_stop)
+                if path is None and frontier:
+                    if has_center_hint:
                         inward = {point for point in frontier if manhattan(point, center) < dist_to_center}
                         if inward:
                             path = bfs_path(
@@ -329,14 +487,11 @@ class BotStrategy:
                             pos, frontier, self.memory, danger_cells, turn_no,
                             max_dist=40, danger_steps=speed, avoid_stop=avoid_stop,
                         )
-                    if path:
-                        claimed_targets.add(path[-1])
-
-            if path is None and center_is_credible:
-                path = bfs_path(
-                    pos, {center}, self.memory, danger_cells, turn_no,
-                    max_dist=80, danger_steps=speed, avoid_stop=avoid_stop,
-                )
+                if path:
+                    claimed_targets.add(path[-1])
+                    if scout:
+                        scout_targets.add(path[-1])
+                        self.memory.scout_targets[mid] = path[-1]
 
             if path:
                 step_path = path[:speed]

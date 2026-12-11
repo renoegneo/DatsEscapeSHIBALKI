@@ -1,5 +1,7 @@
+from collections import deque
 from itertools import combinations
 from math import hypot
+import re
 from typing import Iterable
 if __package__:
     from .config import CENTER_HINT, EXIT_OVERRIDE
@@ -7,6 +9,14 @@ else:
     from config import CENTER_HINT, EXIT_OVERRIDE
 
 Point = tuple[int, int]
+
+
+EVACUATION = re.compile(
+    r"\bmouse (?P<id>[\w-]+) (?:at \[(?P<x>-?\d+)[ ,]+(?P<y>-?\d+)\] )?"
+    r"(?:successfully )?(?:evacuated|escaped)\b",
+    re.IGNORECASE,
+)
+LOG_POSITION = re.compile(r"\bat \[(-?\d+)[ ,]+(-?\d+)\]")
 
 
 class WorldMemory:
@@ -22,6 +32,7 @@ class WorldMemory:
         self.last_collision_destinations: dict[str, Point] = {}
         # Ловушки: клетка -> ход, на котором она снова станет активной (turnNo + 6)
         self.traps_reactivate_at: dict[Point, int] = {}
+        self.ball_sightings: dict[tuple[Point, str], int] = {}
 
         self.known_coins: dict[Point, int] = {}
         self.known_cheese: dict[Point, int] = {}
@@ -39,11 +50,37 @@ class WorldMemory:
         self.max_y = -(10**9)
         self.spawn_centers: list[tuple[float, float]] = []
         self.spawn_based_center: Point | None = None
+        self.confirmed_exit: Point | None = None
+        self.pending_exit_positions: dict[str, Point] = {}
+        self.round_mouse_ids: set[str] = set()
+        self.visited_positions: set[Point] = set()
+        self.scout_ids: tuple[str, ...] = ()
+        self.recent_positions: dict[str, deque[Point]] = {}
+        self.scout_targets: dict[str, Point] = {}
+        self.scout_detours: dict[str, tuple[Point, int]] = {}
+        self.carrier_id: str | None = None
 
         # Авто-определение оси Y по факту первого движения (up = +Y или -Y)
         self.y_up_sign = -1
         self._y_up_confirmed = False
         self._last_positions: dict[str, Point] = {}
+
+    @property
+    def scout_id(self) -> str | None:
+        return self.scout_ids[0] if self.scout_ids else None
+
+    def avoid_scout_area(self, mouse_id: str, turn_no: int) -> Point | None:
+        detour = self.scout_detours.get(mouse_id)
+        if detour and turn_no <= detour[1]:
+            return detour[0]
+        history = self.recent_positions[mouse_id]
+        if len(history) == history.maxlen and len(set(history)) <= 3:
+            target = self.scout_targets.get(mouse_id, history[-1])
+            self.scout_detours[mouse_id] = (target, turn_no + 7)
+            history.clear()
+            return target
+        self.scout_detours.pop(mouse_id, None)
+        return None
 
     def reset(self, round_id: str) -> None:
         self.__init__()
@@ -112,7 +149,12 @@ class WorldMemory:
 
         # Сохраняем только подтверждённые препятствия с предыдущего хода.
         if self._last_turn is not None and turn_no == self._last_turn + 1:
+            alive_ids = {mouse["id"] for mouse in arena.get("mice", [])}
             for move in arena.get("moves", []):
+                if move.get("reason") in ("evacuated", "evacuation"):
+                    position = move.get("position")
+                    if isinstance(position, (list, tuple)) and len(position) == 2:
+                        self.confirmed_exit = tuple(position)
                 mouse_id = move.get("mouseId")
                 path = self._last_paths.get(mouse_id, [])
                 steps = move.get("steps")
@@ -123,6 +165,9 @@ class WorldMemory:
                 previous = path[steps - 1] if steps else self._last_positions.get(mouse_id)
                 if previous is None or tuple(move.get("position") or ()) != previous:
                     continue
+                if mouse_id not in alive_ids and move.get("completed") and steps == len(path):
+                    self.pending_exit_positions[mouse_id] = previous
+
                 facing = move.get("facing")
                 if steps and not self._y_up_confirmed and facing in ("up", "down"):
                     before = path[steps - 2] if steps > 1 else self._last_positions.get(mouse_id)
@@ -146,6 +191,26 @@ class WorldMemory:
         mice = arena.get("mice", [])
         self._observe_spawn(mice)
         self._last_positions = {m["id"]: tuple(m["position"]) for m in mice}
+        if self._last_turn is not None and turn_no != self._last_turn + 1:
+            self.recent_positions.clear()
+        self.recent_positions = {
+            mouse_id: self.recent_positions.get(mouse_id, deque(maxlen=6))
+            for mouse_id in self._last_positions
+        }
+        for mouse_id, position in self._last_positions.items():
+            self.recent_positions[mouse_id].append(position)
+        self.scout_targets = {mid: target for mid, target in self.scout_targets.items() if mid in self._last_positions}
+        self.scout_detours = {mid: detour for mid, detour in self.scout_detours.items() if mid in self._last_positions}
+        self.visited_positions.update(self._last_positions.values())
+        self.round_mouse_ids.update(self._last_positions)
+
+        self.ball_sightings = {
+            key: seen_at for key, seen_at in self.ball_sightings.items()
+            if turn_no - seen_at <= 3
+        }
+        for trap in arena.get("traps", []):
+            if trap.get("type") == "ball" and trap.get("active", True):
+                self.ball_sightings[(tuple(trap["position"]), trap["facing"])] = turn_no
 
         # Ловушки остаются в памяти и после повторного включения.
         for event in arena.get("trapEvents", []):
@@ -184,6 +249,23 @@ class WorldMemory:
             for pos in arena.get(api_key, []):
                 self.known_equip[kind].add(tuple(pos))
 
+    def observe_server_logs(self, records: list[dict] | dict) -> None:
+        events = records if isinstance(records, list) else records.get("logs", [])
+        for event in events:
+            message = event.get("message", "")
+            match = EVACUATION.search(message)
+            if match is None or match.group("id") not in self.round_mouse_ids:
+                continue
+            x, y = match.group("x", "y")
+            if x is not None and y is not None:
+                self.confirmed_exit = (int(x), int(y))
+                continue
+            location = LOG_POSITION.search(message, match.end())
+            if location:
+                self.confirmed_exit = tuple(map(int, location.groups()))
+            elif match.group("id") in self.pending_exit_positions:
+                self.confirmed_exit = self.pending_exit_positions[match.group("id")]
+
     def remember_paths(self, turn_no: int, commands: list[dict]) -> None:
         self._last_turn = turn_no
         self._last_paths = {
@@ -202,6 +284,8 @@ class WorldMemory:
     def get_estimated_center(self) -> Point:
         if EXIT_OVERRIDE is not None:
             return EXIT_OVERRIDE
+        if self.confirmed_exit is not None:
+            return self.confirmed_exit
         if self.spawn_based_center is not None:
             return self.spawn_based_center
         if CENTER_HINT is not None:

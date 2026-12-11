@@ -9,91 +9,118 @@
 </head>
 <body>
   <main class="shell">
-    <header class="hero">
-      <div class="brand">
-        <span class="mark" aria-hidden="true">◈</span>
-        <div><p class="eyebrow">КОМАНДА ЩИБАЛЬКИ</p><h1>DatsEscape</h1></div>
-      </div>
+    <header class="commandbar">
+      <div class="brand"><span class="mark" aria-hidden="true">D</span><div><h1>DatsEscape</h1><p>ЩИБАЛЬКИ</p></div></div>
       <div class="modes" role="group" aria-label="Режим просмотра">
         <button id="live" type="button" aria-pressed="true"><i></i> Live</button>
         <button id="replay" type="button" aria-pressed="false">Replay</button>
       </div>
+      <label id="replay-controls" class="recording-picker" hidden>Запись <select id="recording" aria-label="Запись"></select></label>
+      <div class="metrics" aria-label="Текущий кадр">
+        <div><span>Раунд</span><strong id="round">—</strong></div>
+        <div><span>Ход</span><strong id="turn">—</strong></div>
+        <div><span>До хода по логу</span><strong id="next-turn-in">—</strong></div>
+        <div><span>Ответ на команду</span><strong id="command-status">—</strong></div>
+      </div>
+      <a class="leader-link" href="#ranking">Рейтинг ↓</a>
     </header>
 
-    <section class="telemetry" aria-label="Текущий сеанс">
-      <div><span>Раунд</span><strong id="round">—</strong></div>
-      <div><span>Ход</span><strong id="turn">—</strong></div>
-      <div><span>Разведано клеток</span><strong id="explored">—</strong></div>
-      <div><span>Карта обновлена</span><strong id="map-time">—</strong></div>
-    </section>
-
-    <div class="layout">
-      <section class="card map-card" aria-labelledby="map-heading">
-        <header class="card-head">
-          <div><h2 id="map-heading">Карта арены</h2><p id="map-status" role="status">Читаю журналы…</p></div>
-          <div class="map-actions" role="group" aria-label="Масштаб карты">
-            <button id="zoom-out" type="button" aria-label="Уменьшить">−</button>
-            <button id="zoom-in" type="button" aria-label="Увеличить">+</button>
-            <button id="fit" type="button">Обзор</button>
-          </div>
-        </header>
-        <div id="replay-controls" class="replay-controls" hidden>
-          <label for="recording">Запись</label>
-          <select id="recording"></select>
-          <div class="transport">
-            <button id="previous" type="button" aria-label="Предыдущий кадр">‹</button>
-            <button id="play" type="button">Играть</button>
-            <button id="next" type="button" aria-label="Следующий кадр">›</button>
-            <input type="range" id="seek" min="0" max="0" value="0" aria-label="Кадр записи">
-            <output id="frame-counter" for="seek">—</output>
-          </div>
-        </div>
-        <div class="stage">
-          <canvas id="map" aria-label="Карта разведанных клеток" tabindex="0"></canvas>
-          <div id="coordinates" class="coordinates">X / Y</div>
-          <div id="map-empty" class="map-empty" hidden>Нет доступных кадров карты</div>
-        </div>
-        <div class="legend" aria-label="Легенда карты">
-          <span><i class="floor"></i>Клетка</span><span><i class="wall"></i>Стена</span>
-          <span><i class="mouse"></i>Мышь</span><span><i class="enemy"></i>Враг</span>
-          <span><i class="trap"></i>Ловушка</span><span><i class="route"></i>План</span>
-          <span><i class="result"></i>Итог хода</span>
-        </div>
-      </section>
-
-      <aside class="card mouse-card" aria-labelledby="mouse-heading">
-        <header class="card-head"><div><h2 id="mouse-heading">Отряд</h2><p id="mouse-count">—</p></div></header>
+    <div class="cockpit">
+      <aside class="panel squad" aria-labelledby="mouse-heading">
+        <h2>Сводка записи</h2>
+        <dl class="session">
+          <div><dt>Кадров</dt><dd id="recorded-turns">—</dd></div>
+          <div><dt>В строю</dt><dd id="alive">—</dd></div>
+          <div><dt>Разведано</dt><dd id="explored">—</dd></div>
+          <div><dt>Монет при себе</dt><dd id="total-coins">—</dd></div>
+        </dl>
+        <div class="slide-heading"><h2 id="mouse-heading">Отряд</h2><p id="mouse-count">—</p></div>
         <div id="mice" class="mice" aria-label="Выбор мыши"></div>
         <section class="inspection" aria-labelledby="inspection-heading">
-          <h3 id="inspection-heading">Данные мыши</h3>
+          <h2 id="inspection-heading">Выбранная мышь</h2>
           <dl class="mouse-details">
-            <div><dt>Факт на карте</dt><dd id="position">—</dd></div>
-            <div><dt>HP</dt><dd id="hp">—</dd></div>
-            <div><dt>Сыр</dt><dd id="cheese">—</dd></div>
-            <div><dt>Монеты</dt><dd id="coins">—</dd></div>
+            <div><dt>Позиция</dt><dd id="position">—</dd></div><div><dt>HP</dt><dd id="hp">—</dd></div>
+            <div><dt>Сыр</dt><dd id="cheese">—</dd></div><div><dt>Монеты</dt><dd id="coins">—</dd></div>
           </dl>
           <dl class="outcome">
-            <div><dt>Команда</dt><dd id="order">—</dd></div>
-            <div><dt>Результат</dt><dd id="outcome">—</dd></div>
-            <div><dt>Причина</dt><dd id="reason">—</dd></div>
-            <div><dt>Итоговая позиция</dt><dd id="destination">—</dd></div>
+            <div><dt>Команда</dt><dd id="order">—</dd></div><div><dt>Результат</dt><dd id="outcome">—</dd></div>
+            <div><dt>Причина</dt><dd id="reason">—</dd></div><div><dt>Итоговая позиция</dt><dd id="destination">—</dd></div>
           </dl>
         </section>
       </aside>
+
+      <section class="arena" aria-label="Карта арены">
+        <div class="stage">
+          <canvas id="map" aria-label="Карта разведанных клеток" tabindex="0"></canvas>
+          <div class="map-top">
+            <div class="layers" role="group" aria-label="Слои карты">
+              <button data-layer="fog" aria-pressed="true">Туман</button>
+              <button data-layer="grid" aria-pressed="true">Сетка</button>
+              <button data-layer="route" aria-pressed="true">Маршрут</button>
+              <button data-layer="traps" aria-pressed="true">Ловушки</button>
+              <button data-layer="loot" aria-pressed="true">Добыча</button>
+              <button data-layer="labels" aria-pressed="true">Подписи</button>
+            </div>
+            <div class="map-actions" role="group" aria-label="Управление камерой">
+              <button id="follow" aria-pressed="true">За мышью</button>
+              <button id="fit">Обзор</button>
+              <button id="zoom-out" aria-label="Уменьшить">−</button>
+              <button id="zoom-in" aria-label="Увеличить">+</button>
+            </div>
+          </div>
+          <div id="map-empty" class="map-empty" hidden>Нет доступных кадров карты</div>
+          <canvas id="minimap" aria-label="Мини-карта. Нажмите, чтобы переместить камеру"></canvas>
+          <div class="map-bottom">
+            <div class="legend" aria-label="Легенда карты">
+              <span><i class="floor"></i>Клетка</span><span><i class="wall"></i>Стена</span>
+              <span><i class="mouse"></i>Мышь</span><span><i class="enemy"></i>Враг</span>
+              <span><i class="trap"></i>Ловушка</span><span><i class="route"></i>План</span>
+              <span><i class="result"></i>Итог</span>
+            </div>
+            <span id="coordinates" class="coordinates">X / Y</span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel activity">
+        <section class="signal">
+          <h2>Карта</h2>
+          <p id="map-status" role="status">Читаю журналы…</p>
+          <p>Обновлена <strong id="map-time">—</strong></p>
+        </section>
+        <section><div class="slide-heading"><h2>События</h2><span id="event-count"></span></div>
+          <ul id="events" class="events"></ul>
+        </section>
+        <section><div class="slide-heading"><h2>Противники</h2><span id="enemy-count"></span></div>
+          <ul id="enemies" class="enemies"></ul>
+        </section>
+        <section><h2>Графики записи</h2><div id="charts" class="charts"></div></section>
+      </aside>
     </div>
 
-    <section class="card standings" aria-labelledby="standings-heading">
-      <header class="card-head standings-head">
+    <section id="transport" class="transport" aria-label="Перемотка записи">
+      <div class="transport-buttons">
+        <button id="previous" type="button" aria-label="Предыдущий кадр" title="Предыдущий кадр">‹</button>
+        <button id="play" type="button" aria-label="Воспроизвести" aria-pressed="false">▶</button>
+        <button id="next" type="button" aria-label="Следующий кадр" title="Следующий кадр">›</button>
+      </div>
+      <label class="speed">Скорость
+        <select id="speed"><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select>
+      </label>
+      <input type="range" id="seek" min="0" max="0" value="0" aria-label="Кадр записи">
+      <output id="frame-counter" for="seek">—</output>
+    </section>
+
+    <section id="ranking" class="standings" aria-labelledby="standings-heading">
+      <header class="standings-head">
         <div><h2 id="standings-heading">Рейтинг команд</h2><p>Рейтинг обновлён <time id="stats-time">—</time></p></div>
         <label for="stats-round">Раунд рейтинга <select id="stats-round" disabled></select></label>
       </header>
       <p id="stats-status" role="status" class="stats-status">Запрашиваю рейтинг…</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th scope="col">Место</th><th scope="col">Команда</th><th scope="col">Игровые очки</th><th scope="col">Турнирные баллы</th></tr></thead>
-          <tbody id="standings-rows"></tbody>
-        </table>
-      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Место</th><th scope="col">Команда</th><th scope="col">Игровые очки</th><th scope="col">Турнирные баллы</th></tr></thead>
+        <tbody id="standings-rows"></tbody>
+      </table></div>
     </section>
   </main>
 </body>

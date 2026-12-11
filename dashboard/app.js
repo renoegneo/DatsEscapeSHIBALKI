@@ -9,6 +9,9 @@ const date = Intl.DateTimeFormat("ru", {dateStyle: "short", timeStyle: "medium"}
 const position = point => point ? point.join(" / ") : "—";
 const canvas = element("map");
 const ctx = canvas.getContext("2d");
+const minimap = element("minimap");
+const overview = minimap.getContext("2d");
+const layers = {fog: true, grid: true, route: true, traps: true, loot: true, labels: true};
 
 let mode = "live";
 let frame;
@@ -19,7 +22,8 @@ let requestVersion = 0;
 let livePending = false;
 let standings;
 const names = new Map();
-const view = {width: 0, height: 0, x: 0, y: 0, scale: 1, manual: false};
+const view = {width: 0, height: 0, x: 0, y: 0, scale: 22, mode: "follow"};
+let miniProjection;
 
 async function get(url) {
   const response = await fetch(url, {cache: "no-store"});
@@ -71,7 +75,14 @@ function dot(point, radius, color, outline = false) {
 }
 
 function draw() {
-  if (!view.manual) fit();
+  const selected = frame?.mice.find(item => item.id === mouse);
+  if (view.mode === "overview") fit();
+  if (view.mode === "follow") {
+    const target = selected?.position ?? frame?.roster.find(item => item.id === mouse)?.position
+      ?? frame?.mice[0]?.position;
+    if (target) [view.x, view.y] = target;
+    else fit();
+  }
   const {width, height, scale} = view;
   ctx.clearRect(0, 0, width, height);
   const [originX, originY] = project([0, 0]);
@@ -87,7 +98,7 @@ function draw() {
     ctx.moveTo(0, y);
     ctx.lineTo(width, y);
   }
-  ctx.stroke();
+  if (layers.grid) ctx.stroke();
   set("coordinates", frame ? position([Math.round(view.x), Math.round(view.y)]) : "X / Y");
   if (!frame) return;
   const visible = new Set(frame.visible.map(point => point.join(",")));
@@ -95,11 +106,11 @@ function draw() {
   for (const [x, y, kind] of frame.terrain) {
     const [px, py] = project([x, y]);
     if (px < -scale || py < -scale || px > width + scale || py > height + scale) continue;
-    const active = visible.has([x, y].join(","));
-    ctx.fillStyle = kind === "wall" ? (active ? "#6b777d" : "#4c5a60") : (active ? "#384b50" : "#253438");
+    const active = !layers.fog || visible.has([x, y].join(","));
+    ctx.fillStyle = kind === "wall" ? (active ? "#60758e" : "#35455a") : (active ? "#2e445d" : "#1a2839");
     ctx.fillRect(px - size / 2, py - size / 2, size, size);
   }
-  for (const trap of frame.traps) {
+  for (const trap of layers.traps ? frame.traps : []) {
     if (!trap.position) continue;
     const [x, y] = project(trap.position);
     const r = Math.max(4, Math.min(scale * 0.42, 8));
@@ -112,31 +123,88 @@ function draw() {
     ctx.fillStyle = trap.lastTriggeredTurn != null || trap.active === false ? "#8d6c94" : "#e393e7";
     ctx.fill();
   }
-  const selected = frame.mice.find(item => item.id === mouse);
+  if (layers.loot) {
+    for (const [kind, items] of Object.entries(frame.loot)) {
+      const color = {coins: "#f8c76f", cheese: "#f59a5c", bags: "#c38c69"}[kind];
+      for (const item of items) dot(item.position ?? item, Math.max(3, Math.min(7, scale * .22)), color);
+    }
+  }
   const path = frame.orders[mouse]?.path ?? [];
-  if (selected?.position && path.length) {
+  if (layers.route && selected?.position && path.length) {
     ctx.beginPath();
     ctx.moveTo(...project(selected.position));
     for (const point of path) ctx.lineTo(...project(point));
-    ctx.strokeStyle = "#f5ab71";
-    ctx.lineWidth = 2.5;
-    ctx.setLineDash([4, 3]);
+    ctx.strokeStyle = "#79b9ff";
+    ctx.lineWidth = 3;
+    ctx.setLineDash([8, 5]);
     ctx.stroke();
     ctx.setLineDash([]);
-    dot(path.at(-1), 3, "#f5ab71");
+    dot(path.at(-1), 4, "#79b9ff");
   }
-  for (const enemy of frame.enemy) dot(enemy.position, 4, "#ff788c");
+  for (const enemy of frame.enemy) dot(enemy.position, Math.max(4, Math.min(8, scale / 3)), "#ff859e");
   for (const member of frame.mice) {
-    dot(member.position, member.id === mouse ? 5 : 3.5, member.hp <= 0 ? "#87969a" : "#7de2c4");
+    const radius = Math.max(4, Math.min(10, scale / 2.5));
+    dot(member.position, radius, member.hp <= 0 ? "#87969a" : "#7de5bc");
+    if (!member.position || !layers.labels || scale < 8) continue;
+    const [x, y] = project(member.position);
+    ctx.font = "600 11px Consolas, monospace";
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#dceeff";
+    ctx.fillText(names.get(member.id) ?? "", x, y - radius - 6);
+    ctx.fillStyle = "#26384d";
+    ctx.fillRect(x - 10, y + radius + 2, 20, 2);
+    ctx.fillStyle = "#7de5bc";
+    ctx.fillRect(x - 10, y + radius + 2, 20 * Math.max(0, Math.min(1, (member.hp ?? 0) / 100)), 2);
   }
-  if (selected) dot(selected.position, 8, "#7de2c4", true);
-  dot(frame.results[mouse]?.position, 11, "#ffec91", true);
+  if (selected) dot(selected.position, Math.max(8, Math.min(13, scale / 2)), "#c7fff0", true);
+  if (layers.route) dot(frame.results[mouse]?.position, 14, "#ffda80", true);
+  drawMinimap();
+}
+
+function drawMinimap() {
+  const width = minimap.clientWidth, height = minimap.clientHeight;
+  const ratio = window.devicePixelRatio || 1;
+  if (minimap.width !== Math.round(width * ratio) || minimap.height !== Math.round(height * ratio)) {
+    minimap.width = Math.round(width * ratio);
+    minimap.height = Math.round(height * ratio);
+  }
+  overview.setTransform(ratio, 0, 0, ratio, 0, 0);
+  overview.clearRect(0, 0, width, height);
+  if (!frame?.terrain.length) return;
+  let [minX, minY] = frame.terrain[0];
+  let maxX = minX, maxY = minY;
+  for (const [x, y] of frame.terrain) {
+    minX = Math.min(minX, x);
+    minY = Math.min(minY, y);
+    maxX = Math.max(maxX, x);
+    maxY = Math.max(maxY, y);
+  }
+  const scale = Math.max(.01, Math.min((width - 12) / (maxX - minX + 2), (height - 12) / (maxY - minY + 2)));
+  const x0 = (width - (minX + maxX) * scale) / 2;
+  const y0 = (height - (minY + maxY) * scale) / 2;
+  miniProjection = {scale, x0, y0};
+  for (const [x, y, kind] of frame.terrain) {
+    overview.fillStyle = kind === "wall" ? "#3c5571" : "#263b50";
+    overview.fillRect(x0 + x * scale, y0 + y * scale, Math.max(1, scale), Math.max(1, scale));
+  }
+  const boundsWidth = Math.max(4, view.width * scale / view.scale);
+  const boundsHeight = Math.max(4, view.height * scale / view.scale);
+  overview.strokeStyle = "#a5d5ff";
+  overview.strokeRect(x0 + view.x * scale - boundsWidth / 2, y0 + view.y * scale - boundsHeight / 2,
+    boundsWidth, boundsHeight);
+}
+
+function camera(mode) {
+  view.mode = mode;
+  element("follow").setAttribute("aria-pressed", String(mode === "follow"));
+  element("fit").setAttribute("aria-pressed", String(mode === "overview"));
 }
 
 function renderMouse() {
   const list = element("mice");
   const ids = new Set([
     ...(frame?.mice.map(item => item.id) ?? []),
+    ...(frame?.roster.map(item => item.id) ?? []),
     ...Object.keys(frame?.orders ?? {}),
   ]);
   if (!ids.has(mouse)) mouse = ids.values().next().value;
@@ -146,17 +214,28 @@ function renderMouse() {
   const buttons = [];
   for (const id of ids) {
     if (!names.has(id)) names.set(id, "Мышь " + (names.size + 1));
-    const member = liveMice.find(item => item.id === id);
+    const present = liveMice.find(item => item.id === id);
+    const member = present ?? frame.roster.find(item => item.id === id);
     const button = document.createElement("button");
     button.type = "button";
     button.dataset.mouse = id;
     button.title = id;
+    button.classList.toggle("absent", !present || present.hp <= 0);
     button.setAttribute("aria-pressed", String(mouse === id));
     const label = document.createElement("span");
     label.textContent = names.get(id);
     const hint = document.createElement("small");
     hint.textContent = member?.hp == null ? id.slice(0, 8) : member.hp + " HP";
-    button.append(label, hint);
+    const health = document.createElement("span");
+    const bar = document.createElement("i");
+    health.className = "hp-track";
+    bar.style.width = Math.max(0, Math.min(100, member?.hp ?? 0)) + "%";
+    health.append(bar);
+    const detail = document.createElement("small");
+    detail.className = "mouse-foot";
+    detail.textContent = present ? position(present.position) + " · монет " + (present.pocket?.coins ?? "—")
+      : member ? "Последний кадр · ход " + member.seenTurn : "Команда в журнале";
+    button.append(label, hint, health, detail);
     button.addEventListener("click", () => {
       mouse = id;
       renderMouse();
@@ -185,22 +264,118 @@ function renderMouse() {
   set("destination", result?.position ? position(result.position) + " · ход " + result.observedTurn : null);
 }
 
+function listDetails(id, values, empty) {
+  element(id).replaceChildren(...(values.length ? values : [empty]).map(value => {
+    const li = document.createElement("li");
+    if (value instanceof Node) li.append(value);
+    else li.textContent = value;
+    return li;
+  }));
+}
+
+const eventNames = {
+  wall: "Стена", collision: "Столкновение", spawn: "Граница спавна",
+  hatch: "Люк", teleport: "Телепорт", ball: "Шар",
+};
+
+function renderActivity(data) {
+  set("event-count", data.events.length === 45 ? "45 последних" : data.events.length);
+  set("enemy-count", data.enemy.length + " видно");
+  listDetails("events", data.events.map(event => {
+    const wrapper = document.createElement("span");
+    const turn = document.createElement("strong");
+    turn.className = "event-turn";
+    turn.textContent = event.turn;
+    if (event.kind === "trap") wrapper.className = "trap-event";
+    wrapper.append(turn, [eventNames[event.type] ?? event.type,
+      names.get(event.mouse) ?? event.mouse?.slice(0, 8),
+      event.position && position(event.position)].filter(Boolean).join(" · "));
+    return wrapper;
+  }), "Событий за просмотренные ходы нет");
+  listDetails("enemies", data.enemy.map(enemy => [
+    enemy.id?.slice(0, 8), position(enemy.position), enemy.hp == null ? "" : enemy.hp + " HP",
+  ].filter(Boolean).join(" · ")), "Противников не видно");
+
+  const graphs = [
+    ["points", "Игровые очки", "#79b9ff"], ["mice", "Мышей в строю", "#7de5bc"],
+    ["coins", "Монет при себе", "#f8c76f"], ["cells", "Разведано клеток", "#cd98ff"],
+    ["arenaMs", "Ответ арены, мс", "#f6a183"],
+  ];
+  element("charts").replaceChildren(...graphs.flatMap(([key, label, color]) => {
+    const series = data.history.filter(sample => Number.isFinite(sample[key]));
+    if (!series.length) return [];
+    const chart = document.createElement("div");
+    chart.className = "chart";
+    const heading = document.createElement("span");
+    heading.textContent = label;
+    const current = document.createElement("strong");
+    current.textContent = number.format(series.at(-1)[key]);
+    const plot = document.createElement("canvas");
+    plot.width = 260;
+    plot.height = 32;
+    plot.setAttribute("aria-hidden", "true");
+    chart.append(heading, current, plot);
+    const brush = plot.getContext("2d");
+    brush.strokeStyle = "#304158";
+    brush.beginPath();
+    brush.moveTo(3, 29);
+    brush.lineTo(257, 29);
+    brush.stroke();
+    const max = Math.max(1, ...series.map(sample => sample[key]));
+    const start = series[0].turn, duration = Math.max(1, series.at(-1).turn - start);
+    brush.strokeStyle = color;
+    brush.fillStyle = color;
+    brush.beginPath();
+    let x = 3, y = 29;
+    for (const [index, sample] of series.entries()) {
+      x = 3 + (sample.turn - start) * 254 / duration;
+      y = 28 - 25 * sample[key] / max;
+      if (index) brush.lineTo(x, y);
+      else brush.moveTo(x, y);
+    }
+    brush.stroke();
+    brush.beginPath();
+    brush.arc(x, y, 2.5, 0, Math.PI * 2);
+    brush.fill();
+    return [chart];
+  }));
+}
+
+function updateTransport() {
+  const replay = mode === "replay" && frame?.recording === replayRecording;
+  element("previous").disabled = !replay || frame.index === 0;
+  element("next").disabled = !replay || frame.index === frame.count - 1;
+  element("seek").disabled = !replay;
+  element("play").disabled = !replay || frame.count < 2;
+  element("speed").disabled = !replay;
+}
+
 function display(data) {
-  if (frame?.recording !== data.recording || frame?.round !== data.round) view.manual = false;
+  if (frame?.recording !== data.recording || frame?.round !== data.round) {
+    view.scale = 22;
+    names.clear();
+    camera("follow");
+  }
   frame = data;
   set("round", data.round);
   set("turn", data.turn);
   set("explored", number.format(data.terrain.length));
+  const current = data.history.at(-1);
+  set("recorded-turns", data.count);
+  set("alive", current?.mice);
+  set("total-coins", current?.coins);
+  set("next-turn-in", data.nextTurnIn == null ? null : number.format(data.nextTurnIn) + " с");
+  set("command-status", data.status == null ? null : "HTTP " + data.status);
   set("map-time", date.format(new Date(data.updatedAt)));
   element("map-time").title = "Время изменения raw.jsonl.gz";
   set("map-status", mode === "live" ? "Последний доступный кадр · автообновление" : data.recording);
   element("map-empty").hidden = true;
   element("seek").max = data.count - 1;
   element("seek").value = data.index;
-  element("previous").disabled = data.index === 0;
-  element("next").disabled = data.index === data.count - 1;
+  updateTransport();
   set("frame-counter", (data.index + 1) + " / " + data.count);
   renderMouse();
+  renderActivity(data);
   draw();
   renderStats();
 }
@@ -250,6 +425,7 @@ async function setMode(next) {
   element("live").setAttribute("aria-pressed", String(next === "live"));
   element("replay").setAttribute("aria-pressed", String(next === "replay"));
   element("replay-controls").hidden = next !== "replay";
+  updateTransport();
   if (next === "live") {
     await loadFrame();
     return;
@@ -270,7 +446,8 @@ async function setMode(next) {
 function stopPlayback() {
   clearTimeout(playTimer);
   playTimer = undefined;
-  set("play", "Играть");
+  set("play", "▶");
+  element("play").setAttribute("aria-label", "Воспроизвести");
   element("play").setAttribute("aria-pressed", "false");
 }
 
@@ -283,7 +460,7 @@ function schedulePlayback() {
     }
     await loadFrame(replayRecording, frame.index + 1);
     if (playTimer === timer) schedulePlayback();
-  }, 450);
+  }, 500 / Number(element("speed").value));
 }
 
 function renderStats() {
@@ -333,7 +510,7 @@ function zoom(factor, x = view.width / 2, y = view.height / 2) {
   view.scale = Math.max(0.15, Math.min(80, before * factor));
   view.x += (x - view.width / 2) * (1 / before - 1 / view.scale);
   view.y += (y - view.height / 2) * (1 / before - 1 / view.scale);
-  view.manual = true;
+  camera("free");
   draw();
 }
 
@@ -349,7 +526,7 @@ canvas.addEventListener("pointermove", event => {
   if (!drag.moved && Math.hypot(dx, dy) < 4) return;
   view.x -= dx / view.scale;
   view.y -= dy / view.scale;
-  view.manual = true;
+  camera("free");
   drag = {id: event.pointerId, x: event.clientX, y: event.clientY, moved: true};
   draw();
 });
@@ -380,18 +557,40 @@ canvas.addEventListener("keydown", event => {
   const [x, y] = directions[event.key];
   view.x += x * 32 / view.scale;
   view.y += y * 32 / view.scale;
-  view.manual = true;
+  camera("free");
   draw();
 });
 
 element("zoom-in").onclick = () => zoom(1.4);
 element("zoom-out").onclick = () => zoom(1 / 1.4);
-element("fit").onclick = () => { view.manual = false; draw(); };
+element("fit").onclick = () => { camera("overview"); draw(); };
+element("follow").onclick = () => {
+  if (view.mode !== "follow") view.scale = 22;
+  camera(view.mode === "follow" ? "free" : "follow");
+  draw();
+};
+minimap.onclick = event => {
+  if (!miniProjection) return;
+  const {x0, y0, scale} = miniProjection;
+  view.x = (event.offsetX - x0) / scale;
+  view.y = (event.offsetY - y0) / scale;
+  camera("free");
+  draw();
+};
+for (const button of document.querySelectorAll("[data-layer]")) {
+  button.onclick = () => {
+    const layer = button.dataset.layer;
+    layers[layer] = !layers[layer];
+    button.setAttribute("aria-pressed", String(layers[layer]));
+    draw();
+  };
+}
 element("live").onclick = () => setMode("live");
 element("replay").onclick = () => setMode("replay");
 element("recording").onchange = event => {
   stopPlayback();
   replayRecording = event.target.value;
+  updateTransport();
   loadFrame(replayRecording, 0);
 };
 element("seek").oninput = event => {
@@ -414,7 +613,8 @@ element("play").onclick = async () => {
     return;
   }
   if (!frame || !replayRecording) return;
-  set("play", "Пауза");
+  set("play", "Ⅱ");
+  element("play").setAttribute("aria-label", "Пауза");
   element("play").setAttribute("aria-pressed", "true");
   schedulePlayback();
   if (frame.index === frame.count - 1) await loadFrame(replayRecording, 0);
@@ -430,6 +630,7 @@ new ResizeObserver(([entry]) => {
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   draw();
 }).observe(canvas);
+updateTransport();
 tickLive();
 setInterval(tickLive, 1500);
 tickStats();

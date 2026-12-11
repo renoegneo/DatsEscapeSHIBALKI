@@ -1,0 +1,3 @@
+2026-12-11 23:30:04,410 INFO turn=1 Начат раунд 18514-3dbb93
+2026-12-11 23:31:29,652 ERROR turn=53 Ошибка цикла: ReadTimeout: HTTPSConnectionPool(host='games-test.datsteam.dev', port=443): Read timed out. (read timeout=5.0)
+2026-12-11 23:31:30,874 ERROR turn=53 Ошибка цикла: HTTPError: 404 Client Error: Not Found for url: https://games-test.datsteam.dev/api/arena

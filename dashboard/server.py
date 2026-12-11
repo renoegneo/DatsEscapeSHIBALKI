@@ -73,11 +73,14 @@ class Recording:
                        if isinstance(turn_key(row)[0], str) and type(turn_key(row)[1]) is int}
         self.keys = sorted(self.frames)
         self.orders = {}
+        self.turn_rows = {}
         for row in turns:
             key = turn_key(row)
             if isinstance(key[0], str) and type(key[1]) is int:
+                self.turn_rows[key] = row
                 self.orders[key] = {mouse_id(order): order for order in row.get("orders") or []}
         self.results = {}
+        self.stops = {}
         dispatches = {}
         for round_id, turn in sorted(self.orders):
             dispatches.setdefault(round_id, []).append(turn)
@@ -105,18 +108,37 @@ class Recording:
                     **{key: diff.get(key) for key in ("requested", "steps", "completed", "reason", "position")},
                     "observedTurn": receipt,
                 }
+                if diff.get("reason") and diff["reason"] != "missing_from_moves":
+                    self.stops.setdefault((result_round, receipt), []).append({
+                        "turn": receipt, "kind": "stop", "type": diff["reason"],
+                        "mouse": mouse, "position": diff.get("position"),
+                    })
 
     def frame(self, index):
         round_id, turn = self.keys[index]
         raw = self.frames[round_id, turn]
         terrain = {}
         discovered_traps = {}
+        roster = {}
+        history = []
+        events = []
         for key in self.keys[:index + 1]:
             if key[0] == round_id:
                 state = self.frames[key]
+                mice = state.get("mice") or []
+                record = self.turn_rows.get(key, {})
                 terrain.update((tuple(p), "floor") for p in state.get("cells") or [])
                 terrain.update((tuple(p), "wall") for p in state.get("walls") or [])
+                for member in mice:
+                    roster[member["id"]] = {**member, "seenTurn": key[1]}
+                history.append({"turn": key[1], "mice": sum(m.get("hp", 0) > 0 for m in mice),
+                                "coins": sum((m.get("pocket") or {}).get("coins", 0) for m in mice),
+                                "cells": len(terrain), "arenaMs": record.get("arenaResponseMs"),
+                                "points": (state.get("counters") or {}).get("points")})
+                events.extend(self.stops.get(key, []))
                 for event in state.get("trapEvents") or []:
+                    events.append({"turn": key[1], "kind": "trap", "type": event.get("type"),
+                                   "mouse": event.get("mouseId"), "position": event.get("position")})
                     if event.get("type") in {"hatch", "teleport"} and event.get("position"):
                         discovered_traps[tuple(event["position"])] = {
                             "position": event["position"], "type": event["type"],
@@ -129,11 +151,17 @@ class Recording:
             "index": index,
             "count": len(self.keys),
             "updatedAt": self.updated,
+            "nextTurnIn": raw.get("nextTurnIn"),
+            "status": self.turn_rows.get((round_id, turn), {}).get("moveHttpStatus"),
             "terrain": [[*point, kind] for point, kind in terrain.items()],
             "visible": (raw.get("cells") or []) + (raw.get("walls") or []),
             "mice": raw.get("mice") or [],
+            "roster": list(roster.values()),
             "enemy": raw.get("enemy") or [],
             "traps": [*discovered_traps.values(), *(raw.get("traps") or [])],
+            "loot": {kind: raw.get(kind) or [] for kind in ("coins", "cheese", "bags")},
+            "history": [*history[:-1:max(1, len(history) // 120)], history[-1]],
+            "events": list(reversed(events[-45:])),
             "orders": orders,
             "results": {mouse: self.results[round_id, turn, mouse] for mouse in orders
                         if (round_id, turn, mouse) in self.results},
@@ -275,7 +303,7 @@ def handler(logs, stats):
 
 def main():
     parser = argparse.ArgumentParser(description="Локальный дашборд команды «Щибальки».")
-    parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--port", type=int, default=8766)
     args = parser.parse_args()
     logs = Logs(HERE.parent / "maxut" / "game_logs")
     with ThreadingHTTPServer(("127.0.0.1", args.port), handler(logs, Stats())) as server:

@@ -1,16 +1,18 @@
 {
   "schema": 1,
   "roundId": "18513-cb8b3a",
-  "turnsPlayed": 40,
+  "turnsPlayed": 140,
   "errorsByType": {},
   "invalidOrders": 0,
   "truncatedByReason": {
-    "wall": 16,
-    "collision": 1,
-    "trap": 2
+    "wall": 91,
+    "collision": 11,
+    "trap": 7,
+    "spawn": 4,
+    "teleport": 1
   },
   "mouseDeaths": [],
-  "requestLatencyMsAverage": 212.03,
+  "requestLatencyMsAverage": 202.75,
   "requestLatencyMsMax": 672.0,
   "skippedTurns": 0
 }

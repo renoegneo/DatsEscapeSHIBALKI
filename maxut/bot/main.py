@@ -53,6 +53,11 @@ def run():
             summary_file.write(scrub(json.dumps(payload, ensure_ascii=False, indent=2)) + "\n")
             summary_file.flush()
 
+    def read_server_logs():
+        events = api.get_logs()
+        memory.observe_server_logs(events)
+        logger.write_server_logs(events)
+
     try:
         while True:
             started = time.monotonic()
@@ -146,14 +151,15 @@ def run():
                                         "lastOrders": good, "state": arena})
                     if played % config.SERVER_LOGS_EVERY_TURNS == 0:
                         try:
-                            logger.write_server_logs(api.get_logs())
+                            read_server_logs()
                         except Exception as exc:
                             logger.write_error({"type": type(exc).__name__, "message": str(exc), "traceback": traceback.format_exc(), "turnNo": turn_no, "lastOrders": good})
                     logger.write_turn({"schema": 1, "roundId": round_id, "turnNo": turn_no,
                                        "arenaResponseMs": received_ms, "moveResponseMs": move_ms,
                                        "requests": api.reset_turn_count(),
                                        "mice": [{"id": m.get("id"), "position": m.get("position"), "hp": m.get("hp"), "pocket": m.get("pocket")} for m in mice],
-                                       "orders": good, "moveHttpStatus": failed_status, "moveResponse": failed_body})
+                                       "orders": good, "roles": {"scout": memory.scout_id, "carrier": memory.carrier_id},
+                                       "confirmedExit": memory.confirmed_exit, "moveHttpStatus": failed_status, "moveResponse": failed_body})
                     previous_orders = good
                     last_turn = turn_no
                     errors_in_row += 1
@@ -168,14 +174,15 @@ def run():
                 played += 1
                 if played % config.SERVER_LOGS_EVERY_TURNS == 0:
                     try:
-                        logger.write_server_logs(api.get_logs())
+                        read_server_logs()
                     except Exception as exc:
                         logger.write_error({"type": type(exc).__name__, "message": str(exc), "traceback": traceback.format_exc(), "turnNo": turn_no, "lastOrders": previous_orders})
                 logger.write_turn({"schema": 1, "roundId": round_id, "turnNo": turn_no,
                                    "arenaResponseMs": received_ms, "moveResponseMs": move_ms,
                                    "requests": api.reset_turn_count(),
                                    "mice": [{"id": m.get("id"), "position": m.get("position"), "hp": m.get("hp"), "pocket": m.get("pocket")} for m in mice],
-                                   "orders": good, "moveHttpStatus": response.status_code,
+                                   "orders": good, "roles": {"scout": memory.scout_id, "carrier": memory.carrier_id},
+                                       "confirmedExit": memory.confirmed_exit, "moveHttpStatus": response.status_code,
                                    "moveResponse": response.json() if hasattr(response, "json") else response})
                 previous_orders = good
                 last_turn = turn_no

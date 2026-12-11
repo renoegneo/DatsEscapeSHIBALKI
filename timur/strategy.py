@@ -1,13 +1,10 @@
 from collections import deque
-from config import (
-    BASE_CHEESE_CAP,
-    BASE_COINS_CAP,
-    BELT_BONUS,
-    DASH_BOOST_RANGE,
-    DASH_RANGE,
-    TOTAL_TURNS,
-)
-from world_state import Point, WorldMemory
+if __package__:
+    from . import config
+    from .world_state import Point, WorldMemory
+else:
+    import config
+    from world_state import Point, WorldMemory
 
 
 def manhattan(a: Point, b: Point) -> int:
@@ -152,7 +149,7 @@ def try_dash_attack(
                 best_cmd = {"id": mid, "target": en["id"], "path": [list(epos)]}
             continue
 
-        max_range = DASH_BOOST_RANGE if cheese_count > 0 else DASH_RANGE
+        max_range = config.DASH_BOOST_RANGE if cheese_count > 0 else config.DASH_RANGE
         if manhattan(mpos, stop_cell) > max_range:
             continue
 
@@ -168,7 +165,7 @@ def try_dash_attack(
         if path is None or len(path) > max_range:
             continue
 
-        need_boost = len(path) > DASH_RANGE
+        need_boost = len(path) > config.DASH_RANGE
         if need_boost and cheese_count <= 0:
             continue
 
@@ -211,7 +208,7 @@ class BotStrategy:
 
         danger_cells = predict_ball_danger_cells(traps, self.memory.y_up_sign, self.memory.walls)
         center = self.memory.get_estimated_center()
-        turns_left = max(1, TOTAL_TURNS - turn_no)
+        turns_left = max(1, config.TOTAL_TURNS - turn_no)
 
         commands: list[dict] = []
         claimed_targets: set[Point] = set()
@@ -227,8 +224,8 @@ class BotStrategy:
             cheese = pocket.get("cheese", 0)
             equip = mouse.get("equipment", {})
 
-            coins_cap = BASE_COINS_CAP + (BELT_BONUS if equip.get("belt", 0) else 0)
-            cheese_cap = BASE_CHEESE_CAP + (BELT_BONUS if equip.get("belt", 0) else 0)
+            coins_cap = config.BASE_COINS_CAP + (config.BELT_BONUS if equip.get("belt", 0) else 0)
+            cheese_cap = config.BASE_CHEESE_CAP + (config.BELT_BONUS if equip.get("belt", 0) else 0)
 
             # 1. Экстренное лечение, если HP <= 50 и есть сыр
             if hp <= 50 and cheese > 0:

@@ -1,5 +1,8 @@
 from typing import Iterable
-from config import EXIT_OVERRIDE
+if __package__:
+    from .config import EXIT_OVERRIDE
+else:
+    from config import EXIT_OVERRIDE
 
 Point = tuple[int, int]
 

@@ -1,4 +1,4 @@
-def validate_order(order: dict, mice_by_id: dict, enemies: list[dict] | None = None) -> str | None:
+def validate_order(order: dict, mice_by_id: dict, enemies: list[dict] | None = None, *, y_up_sign: int = -1) -> str | None:
     """Проверяет локальные условия команды до отправки на сервер."""
     mouse_id = order.get("id", order.get("mouseId"))
     mouse = mice_by_id.get(mouse_id)
@@ -62,33 +62,23 @@ def validate_order(order: dict, mice_by_id: dict, enemies: list[dict] | None = N
             return f"длина рывка {walked_steps} больше допустимой дальности {max_dash}"
         if order.get("boost") not in (None, True, False):
             return "boost должен быть логическим значением"
-        if len(path) > 1:
-            before_last_step = path[-3] if len(path) >= 3 else mouse.get("position", mouse.get("pos"))
-            last_step = path[-2]
-            dx, dy = last_step[0] - before_last_step[0], last_step[1] - before_last_step[1]
-            direction = {(0, -1): "up", (0, 1): "down", (-1, 0): "left", (1, 0): "right"}.get((dx, dy))
-            if direction != mouse.get("facing"):
-                return "последний шаг рывка должен совпадать с направлением головы"
-        elif target_enemy:
-            position = mouse.get("position", mouse.get("pos"))
-            target_position = target_enemy.get("position")
-            if not position or not target_position:
-                return "не удалось проверить направление удара"
-            dx, dy = target_position[0] - position[0], target_position[1] - position[1]
-            direction = {(0, -1): "up", (0, 1): "down", (-1, 0): "left", (1, 0): "right"}.get((dx, dy))
-            if direction != mouse.get("facing"):
-                return "цель прямо перед мышью должна совпадать с направлением головы"
+        # Направление головы должно совпасть с ударом из конечной клетки.
+        stop = path[-2] if len(path) > 1 else mouse.get("position", mouse.get("pos"))
+        dx, dy = path[-1][0] - stop[0], path[-1][1] - stop[1]
+        direction = {(0, y_up_sign): "up", (0, -y_up_sign): "down", (-1, 0): "left", (1, 0): "right"}.get((dx, dy))
+        if direction != mouse.get("facing"):
+            return "направление удара должно совпадать с направлением головы"
     elif len(path) > speed:
         return f"длина path {len(path)} больше speed {speed}"
     return None
 
 
-def validate_orders(orders: list[dict], mice: list[dict], enemies: list[dict] | None = None) -> tuple[list[dict], list[tuple[dict, str]]]:
+def validate_orders(orders: list[dict], mice: list[dict], enemies: list[dict] | None = None, *, y_up_sign: int = -1) -> tuple[list[dict], list[tuple[dict, str]]]:
     mice_by_id = {mouse.get("id"): mouse for mouse in mice}
     valid, invalid, seen = [], [], set()
     for order in orders:
         mouse_id = order.get("id", order.get("mouseId"))
-        reason = "больше одного приказа одной мыши" if mouse_id in seen else validate_order(order, mice_by_id, enemies)
+        reason = "больше одного приказа одной мыши" if mouse_id in seen else validate_order(order, mice_by_id, enemies, y_up_sign=y_up_sign)
         seen.add(mouse_id)
         (invalid if reason else valid).append((order, reason) if reason else order)
     return valid, invalid

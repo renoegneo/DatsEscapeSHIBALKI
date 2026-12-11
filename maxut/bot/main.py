@@ -1,4 +1,4 @@
-"""Игровой цикл. Стратегия намеренно остаётся пустой в decide.py."""
+"""Игровой цикл со стратегией Тимура и журналами Максима."""
 import json
 import logging
 import time
@@ -7,7 +7,7 @@ from collections import Counter
 
 from . import config
 from .api import GameAPI
-from .decide import decide
+from .decide import WorldMemory, decide
 from .logger_setup import RoundLogger
 from .validate import validate_orders
 
@@ -25,7 +25,7 @@ def arena_mice(arena):
 
 def run():
     api = GameAPI()
-    memory = {}
+    memory = WorldMemory()
     logger = None
     errors_in_row = 0
     played = skipped = invalid_count = 0
@@ -70,7 +70,6 @@ def run():
                         summary()
                         logger.close()
                     previous_round = round_id
-                    memory = {}
                     last_turn = None
                     previous_orders = []
                     played = skipped = invalid_count = 0
@@ -117,11 +116,11 @@ def run():
                                                     "requested": None, "command": order, "steps": None, "completed": False,
                                                     "reason": "missing_from_moves", "position": None})
                             reason_counts["missing_from_moves"] += 1
-                try:
-                    orders = decide(arena, memory)
-                except Exception:
-                    raise
-                good, bad = validate_orders(orders, mice, value(arena, "enemy", default=[]))
+                orders = decide({**arena, "roundId": round_id, "turnNo": turn_no}, memory)
+                good, bad = validate_orders(
+                    orders, mice, value(arena, "enemy", default=[]),
+                    y_up_sign=memory.y_up_sign if memory.y_up_sign is not None else 1,
+                )
                 invalid_count += len(bad)
                 for order, why in bad:
                     logger.write_error({"type": "InvalidOrder", "message": why, "turnNo": turn_no, "order": order, "lastOrders": previous_orders})

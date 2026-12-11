@@ -1,0 +1,19 @@
+"""Настройки бота. Значения можно менять здесь или через переменные среды."""
+import os
+import getpass
+
+# Ручка настройки: адреса серверов; по умолчанию используем тестовый сервер.
+BASE_URL = os.getenv("BASE_URL", "http://games-test.datsteam.dev").rstrip("/")
+# Ручка настройки: таймаут одного HTTP-запроса, секунды.
+REQUEST_TIMEOUT = float(os.getenv("REQUEST_TIMEOUT", "5"))
+# Ручка настройки: максимум времени между началом запросов (не чаще 3/сек).
+MIN_REQUEST_INTERVAL = 1 / 3
+# Ручка настройки: число ошибок подряд до остановки цикла.
+MAX_CONSECUTIVE_ERRORS = int(os.getenv("MAX_CONSECUTIVE_ERRORS", "5"))
+# Ручка настройки: раз в сколько ходов сохранять сводку и читать серверные логи.
+SUMMARY_EVERY_TURNS = int(os.getenv("SUMMARY_EVERY_TURNS", "20"))
+SERVER_LOGS_EVERY_TURNS = int(os.getenv("SERVER_LOGS_EVERY_TURNS", "5"))
+# Ручка настройки: писать ли полные ответы arena в raw.jsonl.gz.
+SAVE_RAW = os.getenv("SAVE_RAW", "true").lower() not in {"0", "false", "no"}
+LOGS_DIR = os.getenv("LOGS_DIR", "game_logs")
+RUN_LABEL = os.getenv("RUN_LABEL", getpass.getuser())

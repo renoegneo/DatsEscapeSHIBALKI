@@ -1,0 +1,44 @@
+{"message": "mouse 0132d9b3-0d02-4934-a669-fe73a3014b0c move truncated at [638 86]: wall (0/1 steps)", "time": "2026-12-11T19:00:05.499794263Z"}
+{"message": "mouse 67f4cb92-7b02-442f-872a-b11fb78a2519 move truncated at [640 86]: wall (2/3 steps)", "time": "2026-12-11T19:00:05.499799988Z"}
+{"message": "mouse 67f4cb92-7b02-442f-872a-b11fb78a2519 path limited to 1/2 steps: cell [640 85] is taken by another mouse", "time": "2026-12-11T19:00:05.504818996Z"}
+{"message": "mouse 0132d9b3-0d02-4934-a669-fe73a3014b0c took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-11T19:00:18.993614129Z"}
+{"message": "mouse b68ff8b9-eec4-4434-829a-eab7a61dde01 took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-11T19:00:18.993617232Z"}
+{"message": "mouse 0132d9b3-0d02-4934-a669-fe73a3014b0c took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-11T19:00:20.493450634Z"}
+{"message": "mouse b68ff8b9-eec4-4434-829a-eab7a61dde01 took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-11T19:00:20.493453519Z"}
+{"message": "mouse 0132d9b3-0d02-4934-a669-fe73a3014b0c took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-11T19:00:21.995127371Z"}
+{"message": "mouse b68ff8b9-eec4-4434-829a-eab7a61dde01 took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-11T19:00:21.995129609Z"}
+{"message": "mouse 0132d9b3-0d02-4934-a669-fe73a3014b0c took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-11T19:00:23.493997836Z"}
+{"message": "mouse b68ff8b9-eec4-4434-829a-eab7a61dde01 took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-11T19:00:23.494000208Z"}
+{"message": "mouse 0132d9b3-0d02-4934-a669-fe73a3014b0c took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-11T19:00:24.993074709Z"}
+{"message": "mouse b68ff8b9-eec4-4434-829a-eab7a61dde01 took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-11T19:00:24.993077979Z"}
+{"message": "mouse 0132d9b3-0d02-4934-a669-fe73a3014b0c took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-11T19:00:26.493638744Z"}
+{"message": "mouse b68ff8b9-eec4-4434-829a-eab7a61dde01 took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-11T19:00:26.493652845Z"}
+{"message": "mouse 0132d9b3-0d02-4934-a669-fe73a3014b0c took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-11T19:00:27.994670745Z"}
+{"message": "mouse b68ff8b9-eec4-4434-829a-eab7a61dde01 took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-11T19:00:27.994673791Z"}
+{"message": "mouse 0132d9b3-0d02-4934-a669-fe73a3014b0c took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-11T19:00:29.493528691Z"}
+{"message": "mouse b68ff8b9-eec4-4434-829a-eab7a61dde01 took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-11T19:00:29.493530908Z"}
+{"message": "mouse 0132d9b3-0d02-4934-a669-fe73a3014b0c took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-11T19:00:30.992926169Z"}
+{"message": "mouse b68ff8b9-eec4-4434-829a-eab7a61dde01 took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-11T19:00:30.992928513Z"}
+{"message": "mouse 0132d9b3-0d02-4934-a669-fe73a3014b0c died from overstaying in the spawn", "time": "2026-12-11T19:00:32.49336016Z"}
+{"message": "mouse 0132d9b3-0d02-4934-a669-fe73a3014b0c died at [639 87]", "time": "2026-12-11T19:00:32.493361628Z"}
+{"message": "mouse b68ff8b9-eec4-4434-829a-eab7a61dde01 died from overstaying in the spawn", "time": "2026-12-11T19:00:32.493363536Z"}
+{"message": "mouse b68ff8b9-eec4-4434-829a-eab7a61dde01 died at [639 86]", "time": "2026-12-11T19:00:32.49336433Z"}
+{"message": "mouse 0c46f2d1-8d36-4088-a250-503f49424711 move truncated at [639 87]: cannot enter respawn room 339 from the maze (1/4 steps)", "time": "2026-12-11T19:00:34.007207581Z"}
+{"message": "mouse 67f4cb92-7b02-442f-872a-b11fb78a2519 hit enemy 79f5b7fb11cb4143cc64874b6e62a910 in the front for 20 (enemy HP 80)", "time": "2026-12-11T19:00:34.009850363Z"}
+{"message": "mouse 0c46f2d1-8d36-4088-a250-503f49424711 move truncated at [639 87]: cannot enter respawn room 339 from the maze (0/3 steps)", "time": "2026-12-11T19:00:36.999978649Z"}
+{"message": "mouse 67f4cb92-7b02-442f-872a-b11fb78a2519 move truncated at [638 94]: wall (2/3 steps)", "time": "2026-12-11T19:00:41.500601529Z"}
+{"message": "mouse 67f4cb92-7b02-442f-872a-b11fb78a2519 move truncated at [636 94]: wall (2/3 steps)", "time": "2026-12-11T19:00:43.003775848Z"}
+{"message": "mouse 67f4cb92-7b02-442f-872a-b11fb78a2519 move truncated at [633 98]: wall (3/4 steps)", "time": "2026-12-11T19:00:53.503705417Z"}
+{"message": "mouse 67f4cb92-7b02-442f-872a-b11fb78a2519 move truncated at [638 102]: wall (4/5 steps)", "time": "2026-12-11T19:01:11.500922067Z"}
+{"message": "mouse 67f4cb92-7b02-442f-872a-b11fb78a2519 move truncated at [633 102]: wall (2/3 steps)", "time": "2026-12-11T19:01:14.500003912Z"}
+{"message": "mouse 67f4cb92-7b02-442f-872a-b11fb78a2519 fell into a hatch at [633 103] and took damage 50 (HP 50/100)", "time": "2026-12-11T19:01:14.505544153Z"}
+{"message": "mouse 67f4cb92-7b02-442f-872a-b11fb78a2519 died at [633 103]", "time": "2026-12-11T19:01:21.993545029Z"}
+{"message": "mouse 67f4cb92-7b02-442f-872a-b11fb78a2519 fell into a hatch at [633 103] and died (HP 50 of 100, at or below half max)", "time": "2026-12-11T19:01:21.993548596Z"}
+{"message": "mouse 1bc9ce65-654a-4681-b461-37b73348e90c move truncated at [625 84]: wall (3/4 steps)", "time": "2026-12-11T19:01:23.499555662Z"}
+{"message": "mouse 0c46f2d1-8d36-4088-a250-503f49424711 fell into a hatch at [633 103] and took damage 50 (HP 50/100)", "time": "2026-12-11T19:01:40.007077764Z"}
+{"message": "mouse 1bc9ce65-654a-4681-b461-37b73348e90c move truncated at [619 80]: wall (2/3 steps)", "time": "2026-12-11T19:01:41.501763796Z"}
+{"message": "mouse 1bc9ce65-654a-4681-b461-37b73348e90c move truncated at [616 78]: wall (2/3 steps)", "time": "2026-12-11T19:02:11.500577847Z"}
+{"message": "mouse 1bc9ce65-654a-4681-b461-37b73348e90c move truncated at [611 75]: wall (2/3 steps)", "time": "2026-12-11T19:02:16.000510534Z"}
+{"message": "mouse 1bc9ce65-654a-4681-b461-37b73348e90c move truncated at [609 76]: wall (3/4 steps)", "time": "2026-12-11T19:02:27.999249753Z"}
+{"message": "mouse 1bc9ce65-654a-4681-b461-37b73348e90c move truncated at [609 78]: wall (2/3 steps)", "time": "2026-12-11T19:02:37.005098622Z"}
+{"message": "mouse 1bc9ce65-654a-4681-b461-37b73348e90c move truncated at [605 79]: wall (4/5 steps)", "time": "2026-12-11T19:02:40.008490272Z"}

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "roundId": "18517-ed7bbc",
-  "turnsPlayed": 260,
+  "turnsPlayed": 770,
   "errorsByType": {},
   "invalidOrders": 0,
   "truncatedByReason": {
@@ -10,10 +10,11 @@
     "collision": 20,
     "teleport": 7,
     "dead": 2,
-    "trap": 11
+    "trap": 11,
+    "missing_from_moves": 66
   },
   "mouseDeaths": [],
-  "requestLatencyMsAverage": 207.33,
-  "requestLatencyMsMax": 2031.0,
-  "skippedTurns": 0
+  "requestLatencyMsAverage": 205.11,
+  "requestLatencyMsMax": 2672.0,
+  "skippedTurns": 129
 }

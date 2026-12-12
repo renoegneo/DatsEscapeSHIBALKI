@@ -240,3 +240,24 @@ def test_period_four_loop_changes_staging_goal():
     path = staging_route("m", (3, 0), memory, set(), 21, 5, None)
     assert path and path[-1] == (6, 0)
     assert all(cell in memory.visited_positions for cell in path)
+
+
+
+def test_guarded_dash_checks_travel_stopping_cell_and_target_cooldown():
+    from timur.strategy import try_dash_attack
+
+    memory = WorldMemory()
+    memory.walkable = {(x, 0) for x in range(1, 7)}
+    mouse = {"id": "m", "position": [0, 0], "facing": "right"}
+    enemy = {"id": "e", "position": [5, 0], "seenBy": ["m"], "dashCooldown": 2}
+    assert try_dash_attack(mouse, [enemy], memory, set(), 1) is not None
+    assert try_dash_attack(mouse, [enemy], memory, set(), 1, reserved_stops=set()) is None
+
+    memory.visited_positions.update({(x, 0) for x in range(1, 5)})
+    order = try_dash_attack(mouse, [enemy], memory, set(), 1, reserved_stops=set())
+    assert order["path"][-2:] == [[4, 0], [5, 0]]
+    assert try_dash_attack(mouse, [enemy], memory, set(), 1, reserved_stops={(4, 0)}) is None
+    enemy["dashCooldown"] = 0
+    assert try_dash_attack(mouse, [enemy], memory, set(), 1, reserved_stops=set()) is None
+    enemy["position"] = [1, 0]
+    assert try_dash_attack(mouse, [enemy], memory, set(), 1, reserved_stops=set())["path"] == [[1, 0]]

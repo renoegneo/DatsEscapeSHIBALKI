@@ -285,6 +285,7 @@ def try_dash_attack(
     memory: WorldMemory,
     danger_cells: set[Point],
     turn_no: int,
+    *, reserved_stops: set[Point] | None = None,
 ) -> dict | None:
     """Проверяет, может ли мышь выполнить выгодный атакующий рывок."""
     if mouse.get("dashCooldown", 0) > 0:
@@ -310,6 +311,12 @@ def try_dash_attack(
         # Клетка, на которой мышь остановится перед ударом, чтобы голова (facing) смотрела на врага
         stop_cell = (epos[0] - fv[0], epos[1] - fv[1])
         if stop_cell in memory.walls:
+            continue
+        if reserved_stops is not None and (
+            stop_cell in reserved_stops
+            or stop_cell in danger_cells
+            or memory.is_trap_dangerous(stop_cell, turn_no)
+        ):
             continue
 
         # Оценка выгодности удара
@@ -338,10 +345,14 @@ def try_dash_attack(
             max_dist=max_range,
             allow_unknown=False,
             danger_steps=max_range,
+            domain=memory.visited_positions if reserved_stops is not None else None,
         )
         if path is None or len(path) > max_range:
             continue
 
+        # Готовый рывок цели может сместить её до удара. Короткий удар остаётся доступен.
+        if reserved_stops is not None and en.get("dashCooldown") == 0 and len(path) > 2:
+            continue
         need_boost = len(path) > config.DASH_RANGE
         if need_boost and cheese_count <= 0:
             continue
@@ -497,9 +508,21 @@ class BotStrategy:
 
             # 2. Атакующий рывок по выгодному врагу
             if start_safe and not scout and not loaded_carrier:
-                dash_cmd = try_dash_attack(mouse, enemies, self.memory, danger_cells, turn_no)
+                blocked_stops = None
+                if "DATS_GUARD_DASH" in self.flags:
+                    occupied = {
+                        tuple(other["position"]) for other in (*mice, *enemies)
+                        if other["id"] != mid
+                    }
+                    blocked_stops = reserved_end_cells | occupied
+                dash_cmd = try_dash_attack(
+                    mouse, enemies, self.memory, danger_cells, turn_no, reserved_stops=blocked_stops,
+                )
                 if dash_cmd is not None:
                     commands.append(dash_cmd)
+                    if blocked_stops is not None:
+                        end = tuple(dash_cmd["path"][-2]) if len(dash_cmd["path"]) > 1 else pos
+                        reserved_end_cells.add(end)
                     record(mid, role, "attack", dash_cmd["target"])
                     continue
 

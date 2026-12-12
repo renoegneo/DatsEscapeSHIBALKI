@@ -25,7 +25,8 @@ def feature_flag(name: str) -> bool:
 
 
 # Ручка настройки: пропускать пустой POST и писать причину ожидания в лог.
-FEATURE_FLAGS = ("DATS_SKIP_EMPTY_POST",)
+# Ручка настройки: проверенные клетки атаки и свободная клетка остановки рывка.
+FEATURE_FLAGS = ("DATS_SKIP_EMPTY_POST", "DATS_GUARD_DASH")
 
 
 def enabled_flags() -> tuple[str, ...]:

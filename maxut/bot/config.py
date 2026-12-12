@@ -31,7 +31,8 @@ def feature_flag(name: str) -> bool:
 # Ручка настройки: останавливаться на свободной клетке центральной зоны 5x5.
 # Ручка настройки: подбор защиты на проверенном пути и один помощник при угрозе.
 # Ручка настройки: разрешить одиночному носильщику осторожную разведку.
-FEATURE_FLAGS = ("DATS_SOLO_CARRIER_PROBE", "DATS_CARRIER_GUARD", "DATS_EXIT_ZONE", "DATS_SKIP_EMPTY_POST", "DATS_GUARD_DASH", "DATS_FACE_THREAT", "DATS_NAV_KNOWN")
+# Ручка настройки: предпочитать видимый путь к центру слепому повороту сборщика.
+FEATURE_FLAGS = ("DATS_VISIBLE_ADVANCE", "DATS_SOLO_CARRIER_PROBE", "DATS_CARRIER_GUARD", "DATS_EXIT_ZONE", "DATS_SKIP_EMPTY_POST", "DATS_GUARD_DASH", "DATS_FACE_THREAT", "DATS_NAV_KNOWN")
 
 
 def enabled_flags() -> tuple[str, ...]:

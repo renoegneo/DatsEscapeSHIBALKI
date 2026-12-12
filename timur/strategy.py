@@ -276,6 +276,34 @@ def staging_route(
     return None
 
 
+def visible_inward_route(
+    pos: Point, center: Point, memory: WorldMemory, danger: set[Point],
+    turn_no: int, speed: int, blocked_stops: set[Point], avoid_stop: Point | None,
+) -> list[Point] | None:
+    radius = manhattan(pos, center)
+    known = memory.walkable | memory.visited_positions
+    candidates = set()
+    for dx in range(-speed, speed + 1):
+        reach = speed - abs(dx)
+        for dy in range(-reach, reach + 1):
+            point = (pos[0] + dx, pos[1] + dy)
+            if point in known and point not in blocked_stops and manhattan(point, center) <= radius - 2:
+                candidates.add(point)
+    if not candidates:
+        return None
+    strong = {point for point in candidates if manhattan(point, center) <= radius - min(4, speed)}
+    for goals in (strong, candidates - strong):
+        if goals:
+            route = bfs_path(
+                pos, goals, memory, danger, turn_no, max_dist=speed,
+                danger_steps=speed, avoid_stop=avoid_stop,
+                allow_unknown=False, unknown_goal_only=True,
+            )
+            if route:
+                return route
+    return None
+
+
 def safe_move_prefix(
     path: list[Point], speed: int, scout: bool, memory: WorldMemory,
     danger: set[Point], turn_no: int,
@@ -840,6 +868,18 @@ class BotStrategy:
                             max_dist=40, danger_steps=speed, avoid_stop=avoid_stop,
                             unknown_goal_only=checked_navigation,
                         )
+                if (path and not scout and not coins and start_safe and has_center_hint
+                        and "DATS_VISIBLE_ADVANCE" in self.flags
+                        and any(p not in self.memory.walkable and p not in self.memory.visited_positions
+                                for p in path[:speed])):
+                    excluded = (reserved_end_cells | occupied_now | next_ball_cells | {avoid_stop}
+                                | set(self.memory.recent_positions.get(mid, ())))
+                    inward_route = visible_inward_route(
+                        pos, center, self.memory, danger_cells, turn_no, speed, excluded, avoid_stop,
+                    )
+                    if inward_route:
+                        path = inward_route
+                        branch = "visible_advance"
                 if path:
                     claimed_targets.add(path[-1])
                     if scout:

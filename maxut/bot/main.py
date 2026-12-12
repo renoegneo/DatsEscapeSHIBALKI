@@ -5,6 +5,11 @@ import time
 import traceback
 from collections import Counter
 
+if __name__ == "__main__":
+    from .environment import load_env
+
+    load_env()
+
 from . import config
 from .api import GameAPI
 from .decide import WorldMemory, decide

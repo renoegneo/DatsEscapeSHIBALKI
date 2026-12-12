@@ -161,11 +161,12 @@ class Strike(NamedTuple):
     order: dict
 
 
-def squad_attacks(mice, enemies, memory, danger, next_ball, turn_no, zone, guarded):
+def squad_attacks(mice, enemies, memory, danger, next_ball, turn_no, zone, guarded, *, reserved=()):
     """Plan simultaneous hits, sharing a target only from distinct landing cells."""
     if not enemies:
         return {}
     occupied = {tuple(m["position"]) for m in mice + enemies}
+    occupied.update(reserved)
     directions = get_dir_vectors(memory.y_up_sign)
     options = {}
     for enemy in enemies:

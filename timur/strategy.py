@@ -7,7 +7,7 @@ if __package__:
     from .navigation import (
         BALL_STEPS_PER_TURN, manhattan, get_dir_vectors, direction_between, ball_trajectory,
         predict_ball_danger_cells, hidden_ball_danger_cells, bfs_path, scout_route,
-        frontier_route, verified_carrier_route, staging_route, visible_inward_route, safe_move_prefix,
+        spawn_routes, frontier_route, verified_carrier_route, staging_route, visible_inward_route, safe_move_prefix,
     )
     from .combat import try_dash_attack, approaching_threat, needs_heal, squad_attacks
     from .squad import (
@@ -19,7 +19,7 @@ else:
     from navigation import (
         BALL_STEPS_PER_TURN, manhattan, get_dir_vectors, direction_between, ball_trajectory,
         predict_ball_danger_cells, hidden_ball_danger_cells, bfs_path, scout_route,
-        frontier_route, verified_carrier_route, staging_route, visible_inward_route, safe_move_prefix,
+        spawn_routes, frontier_route, verified_carrier_route, staging_route, visible_inward_route, safe_move_prefix,
     )
     from combat import try_dash_attack, approaching_threat, needs_heal, squad_attacks
     from squad import (
@@ -124,10 +124,21 @@ class BotStrategy:
             if trace is not None:
                 trace[mid] = {"role": role, "branch": branch, "target": goal, "reason": reason}
 
+        departure = {}
+        if "DATS_SPAWN_EXIT" in self.flags and self.memory.arena_center:
+            departure = spawn_routes(
+                mice, enemies, self.memory.arena_center, self.memory, danger_cells, next_ball_cells,
+                turn_no, {m["id"] for m in mice if needs_heal(m, next_ball_cells)},
+            )
+            reserved_end_cells.update(route[-1] for route in departure.values())
         coordinated = "DATS_SQUAD_COMBAT" in self.flags
+        protected = {m["id"] for m in mice if departure and m.get("immunityTurns", 0) > 0}
+        fighters = [m for m in mice if m["id"] not in departure and m["id"] not in protected]
+        unavailable = reserved_end_cells | occupied_now if departure else set()
         attacks = squad_attacks(
-            mice, enemies, self.memory, danger_cells, next_ball_cells, turn_no, zone,
-            "DATS_GUARD_DASH" in self.flags,
+            fighters, enemies, self.memory,
+            danger_cells, next_ball_cells, turn_no, zone,
+            "DATS_GUARD_DASH" in self.flags, reserved=unavailable,
         ) if coordinated else {}
         for m in mice:
             attack = attacks.get(m["id"])
@@ -143,7 +154,7 @@ class BotStrategy:
             reserved_end_cells.update(positions.values())
         supplies = supply_routes(
             mice, arena, self.memory, danger_cells, next_ball_cells,
-            reserved_end_cells | occupied_now, attacks, zone,
+            reserved_end_cells | occupied_now, set(attacks) | set(departure), zone,
         ) if "DATS_SUPPLIES" in self.flags else {}
         for route in supplies.values():
             claimed_targets.add(route[-1])
@@ -151,7 +162,7 @@ class BotStrategy:
 
         reconnect = reconnect_carrier(
             mice, cargo, self.memory, danger_cells, turn_no,
-            set(attacks) | set(supplies) | {m["id"] for m in mice if needs_heal(m, next_ball_cells)},
+            set(attacks) | set(departure) | set(supplies) | {m["id"] for m in mice if needs_heal(m, next_ball_cells)},
         ) if "DATS_RECONNECT" in self.flags else {}
         ordered_mice = sorted(
             mice,
@@ -233,6 +244,12 @@ class BotStrategy:
                         record(mid, role, "evacuate_zone", route[-1])
                         continue
 
+            if mid in departure:
+                route = departure[mid]
+                commands.append({"id": mid, "path": [list(p) for p in route]})
+                record(mid, role, "spawn_exit", route[-1])
+                continue
+
             if mid in attacks:
                 commands.append(attacks[mid])
                 record(mid, role, "squad_attack", attacks[mid]["target"])
@@ -253,9 +270,9 @@ class BotStrategy:
                         continue
 
             # 2. Атакующий рывок по выгодному врагу
-            if not coordinated and start_safe and not scout and not loaded_carrier:
+            if not coordinated and start_safe and not scout and not loaded_carrier and mid not in protected:
                 blocked_stops = None
-                if "DATS_GUARD_DASH" in self.flags:
+                if departure or "DATS_GUARD_DASH" in self.flags:
                     occupied = {
                         tuple(other["position"]) for other in (*mice, *enemies)
                         if other["id"] != mid

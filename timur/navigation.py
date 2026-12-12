@@ -221,6 +221,71 @@ def scout_route(
     return path[::-1]
 
 
+def spawn_routes(mice, enemies, center, memory, danger, next_ball, turn, healing):
+    """Choose one visible opening for the squad, then reserve distinct stops."""
+    if not mice or memory.spawn_origin is None or turn >= memory.depart_until:
+        return {}
+    origin = memory.spawn_origin
+    radius = dist(origin, center)
+    if radius - min(dist(m["position"], center) for m in mice) >= 18:
+        memory.depart_until = turn
+        return {}
+
+    blocked = danger | next_ball | {tuple(e["position"]) for e in enemies}
+    starts = {tuple(m["position"]) for m in mice}
+    available = [m for m in mice if not m.get("pocket", {}).get("coins")
+                 and tuple(m["position"]) not in blocked and m["id"] not in healing
+                 and not memory.is_trap_dangerous(tuple(m["position"]), turn)]
+    if not available:
+        return {}
+
+    lead = min(available, key=lambda m: (m["id"] not in memory.scout_ids,
+                                         dist(m["position"], center)))
+    start = tuple(lead["position"])
+    known = memory.walkable | memory.visited_positions
+    # Sweep along the ring in one direction until an inward opening appears.
+    dx, dy = origin[0] - center[0], origin[1] - center[1]
+    queue = deque([(start, 0)])
+    scored = []
+    seen = {start}
+    while queue:
+        (x, y), depth = queue.popleft()
+        if depth >= 20:
+            continue
+        for p in ((x+1, y), (x-1, y), (x, y+1), (x, y-1)):
+            if p in seen or p not in known or p in memory.walls or p in blocked:
+                continue
+            if ((x, y), p) in memory.blocked_spawn_entries or memory.is_trap_dangerous(p, turn):
+                continue
+            seen.add(p)
+            queue.append((p, depth + 1))
+            lateral = ((p[1]-start[1])*dx - (p[0]-start[0])*dy) / max(radius, 1)
+            gain = dist(start, center) - dist(p, center)
+            score = gain - 0.14 * (depth + 1) + 0.22 * lateral
+            if p not in starts and p not in memory.recent_positions.get(lead["id"], ()):
+                scored.append((score, p))
+    if not scored:
+        return {}
+    goal = max(scored)[1]
+    reserved = set(starts)
+    routes = {}
+    for m in sorted(available, key=lambda m: (m["id"] != lead["id"], manhattan(m["position"], goal))):
+        mid = m["id"]
+        speed = m.get("speed", 5)
+        avoid = memory.last_collision_destinations.get(mid)
+        route = bfs_path(tuple(m["position"]), {goal}, memory, blocked, turn,
+                         max_dist=30, danger_steps=30, allow_unknown=False, unknown_goal_only=True)
+        if not route:
+            continue
+        steps = safe_move_prefix(route, speed, True, memory, blocked, turn)
+        while steps and (steps[-1] in reserved or steps[-1] == avoid):
+            steps.pop()
+        if steps:
+            routes[mid] = steps
+            reserved.add(steps[-1])
+    return routes
+
+
 def frontier_route(pos, center, memory, danger, turn_no, speed, avoid_stop, previous):
     """Route toward fog, even when reaching the next opening requires backing out."""
     known = memory.walkable | memory.visited_positions

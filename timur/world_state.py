@@ -52,6 +52,8 @@ class WorldMemory:
         self.max_x = -(10**9)
         self.min_y = 10**9
         self.max_y = -(10**9)
+        self.spawn_origin: Point | None = None
+        self.depart_until = 0
         self.spawn_centers: list[tuple[float, float]] = []
         self.spawn_based_center: Point | None = None
         # Состав команды берём из первого ответа арены, чтобы смена размера отряда
@@ -289,6 +291,16 @@ class WorldMemory:
                     self.blocked_spawn_entries.add((previous, blocked))
 
         mice = arena.get("mice", [])
+        if not mice:
+            self.spawn_origin = None
+        if len(mice) == 7 and not self._last_positions and self.arena_center:
+            origin = tuple(round(sum(m["position"][i] for m in mice) / 7) for i in range(2))
+            cx, cy = self.arena_center
+            if (hypot(origin[0]-cx, origin[1]-cy) >= 0.88 * min(cx, cy)
+                    and all(hypot(m["position"][0]-origin[0], m["position"][1]-origin[1]) <= 5
+                            for m in mice)):
+                self.spawn_origin = origin
+                self.depart_until = turn_no + 18
         self._observe_spawn(mice)
         self._last_positions = {m["id"]: tuple(m["position"]) for m in mice}
         if self._last_turn is not None and turn_no != self._last_turn + 1:

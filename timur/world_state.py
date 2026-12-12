@@ -68,6 +68,7 @@ class WorldMemory:
         self.recent_positions: dict[str, deque[Point]] = {}
         self.scout_targets: dict[str, Point] = {}
         self.scout_detours: dict[str, tuple[Point, int]] = {}
+        self.carrier_loop_stops: dict[str, tuple[set[Point], int]] = {}
         self.inspected_facings: dict[str, tuple[Point, set[str]]] = {}
         self.carrier_id: str | None = None
 
@@ -90,6 +91,19 @@ class WorldMemory:
             len(history) >= 2 * period and history[-2 * period:-period] == history[-period:]
             for period in (3, 4, 5)
         )
+
+    def repeated_stops(self, mouse_id: str, turn_no: int) -> set[Point]:
+        history = tuple(self.recent_positions.get(mouse_id, ()))
+        blocked, until = self.carrier_loop_stops.get(mouse_id, (set(), -1))
+        if turn_no > until:
+            blocked = set()
+        for period in range(2, len(history) // 2 + 1):
+            cycle = history[-period:]
+            if len(set(cycle)) > 1 and history[-2 * period:-period] == cycle:
+                blocked = blocked | set(cycle)
+                self.carrier_loop_stops[mouse_id] = (blocked, turn_no + 8)
+                break
+        return blocked
 
     def inspect_new_direction(self, mouse_id: str, position: Point, facing: str) -> str | None:
         old_position, inspected = self.inspected_facings.get(mouse_id, (position, set()))

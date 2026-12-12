@@ -657,6 +657,8 @@ class BotStrategy:
 
             path: list[Point] | None = None
             branch, reason = "explore", "no_safe_frontier"
+            solo_probe = loaded_carrier and len(mice) == 1 and "DATS_SOLO_CARRIER_PROBE" in self.flags
+            loop_stops = self.memory.repeated_stops(mid, turn_no) if solo_probe and start_safe else set()
             if guard and start_safe and (loaded_carrier or (
                 cover_needed and not scout and not coins and hp >= 75
             )):
@@ -699,13 +701,16 @@ class BotStrategy:
                 path = verified_carrier_route(
                     pos, center, exact_exit, has_center_hint, self.memory, danger_cells, turn_no, speed, avoid_stop,
                 )
-                if not path and len(mice) == 1 and "DATS_SOLO_CARRIER_PROBE" in self.flags:
+                detour = None
+                if path and path[min(speed, len(path)) - 1] in loop_stops:
+                    detour, path = path, None
+                if not path and solo_probe:
                     verified = self.memory.visited_positions
                     goals = set()
                     for x, y in verified | {pos}:
                         goals.update(((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)))
                     goals -= verified | {pos, avoid_stop} | self.memory.walls | occupied_now
-                    goals -= next_ball_cells
+                    goals -= next_ball_cells | loop_stops
                     seen_goals = goals & self.memory.walkable
                     for candidates in (seen_goals, goals - seen_goals):
                         if not candidates:
@@ -718,6 +723,9 @@ class BotStrategy:
                         if path:
                             branch = "solo_carrier_probe"
                             break
+                if not path and detour:
+                    path = detour
+                    branch = "carrier_loop_detour"
                 if not path:
                     path = staging_route(mid, pos, self.memory, danger_cells, turn_no, speed, avoid_stop)
                     if path:
@@ -847,7 +855,8 @@ class BotStrategy:
             if path:
                 step_path = safe_move_prefix(path, speed, scout, self.memory, danger_cells, turn_no)
                 # Избегаем коллизий конечных клеток между своими мышами
-                while step_path and (step_path[-1] in reserved_end_cells or step_path[-1] == avoid_stop):
+                blocked_stops = reserved_end_cells | loop_stops | {avoid_stop}
+                while step_path and step_path[-1] in blocked_stops:
                     step_path.pop()
                 if (start_safe and cheese > 0 and hp * 4 <= 3 * max_hp
                     and step_path and step_path[-1] in next_ball_cells):

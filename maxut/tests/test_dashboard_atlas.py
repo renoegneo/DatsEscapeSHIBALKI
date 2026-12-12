@@ -41,3 +41,11 @@ def test_recall_and_evacuation_not_deaths():
         log = recording({("r", 2): dict(moves=[dict(mouseId="m", reason=reason,
                                                      alive=False, position=[411, 411])])})
         assert not atlas([log], "r", 2)["deaths"]
+
+def test_portal_entry_from_executed_prefix_not_landing():
+    from dashboard.server import teleport_entry
+    log = recording({("r",1): row(20)}, {("r",1): {"m": dict(path=[[21,411],[22,411]])}})
+    move = dict(mouseId="m", reason="teleport", requested=2, steps=1, position=[200,200])
+    assert teleport_entry(log, ("r",2), move) == [21,411]
+    assert teleport_entry(log, ("r",3), move) is None
+    assert teleport_entry(log, ("r",2), dict(move,steps=3)) is None

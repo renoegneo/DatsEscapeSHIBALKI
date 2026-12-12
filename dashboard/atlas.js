@@ -105,9 +105,13 @@ function drawAtlasMarks() {
     for (const [i,j,t,kind] of a.traps) {
       const [x,y] = project([i,j]);
       const side = Math.max(4, Math.min(12,scale*.55));
-      ctx.fillStyle = kind === "teleport" ? "#c486ff" : "#ff507a";
-      ctx.fillRect(x-side/2,y-side/2,side,side);
-      if (scale >= 17 && layers.labels && frame.turn-t < 5 && kind !== "trap") {
+      if (kind === "teleport" || kind === "hatch") {
+        art.trap({type:kind},x,y,Math.max(4,Math.min(15,scale*.35)));
+      } else {
+        ctx.fillStyle = "#ff507a";
+        ctx.fillRect(x-side/2,y-side/2,side,side);
+      }
+      if (scale >= 17 && layers.labels && t != null && frame.turn-t < 5 && kind !== "trap") {
         ctx.fillStyle="#fff";ctx.font="bold 12px monospace";
         ctx.fillText("~"+(t+5-frame.turn),x+7,y-6);
       }

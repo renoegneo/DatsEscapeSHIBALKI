@@ -43,7 +43,8 @@ let animationTime = 0;
 let movement = new Map();
 let cameraMotion;
 const svgNamespace = "http://www.w3.org/2000/svg";
-const lootTypes = {coins: ["coin", "Монета"], cheese: ["cheese", "Сыр"], bags: ["bag", "Мешок"]};
+const equipmentTypes = {boots: ["boots", "Сапоги"], armors: ["armor", "Броня"], caps: ["cap", "Кепка"], belts: ["belt", "Пояс"]};
+const lootTypes = {...equipmentTypes, coins: ["coin", "Монета"], cheese: ["cheese", "Сыр"], bags: ["bag", "Мешок"]};
 const trapTypes = {ball: ["ball", "Катящийся шар"], hatch: ["portal", "Люк"], teleport: ["portal", "Телепорт"]};
 
 async function get(url) {
@@ -477,6 +478,10 @@ function renderMouse() {
       if (member.dashCooldown != null) {
         chips.append(statChip("dash", member.dashCooldown === 0 ? "Рывок готов" : "Ходов до рывка",
           member.dashCooldown === 0 ? "✓" : member.dashCooldown, member.dashCooldown === 0 ? "ready" : ""));
+      }
+      for (const [icon, label] of Object.values(equipmentTypes)) {
+        const value = member.equipment?.[icon];
+        chips.append(statChip(icon, label, value == null ? "?" : value ? "✓" : "—", value ? "ready" : ""));
       }
       if (member.speed != null) chips.append(statChip("speed", "Скорость, клеток за ход", member.speed));
     }

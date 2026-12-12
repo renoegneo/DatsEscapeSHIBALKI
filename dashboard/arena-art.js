@@ -97,6 +97,20 @@ function createArenaArt(ctx, onReady) {
       ellipse(-.29, -.22, .18, .11, "#b27127");
       ellipse(.32, -.48, .15, .10, "#bb7a2a");
       ellipse(.1, .32, .13, .09, "#713b1b");
+    } else if (["boots", "armors", "caps", "belts"].includes(kind)) {
+      ctx.fillStyle = {boots:"#dcaa73",armors:"#8fb9d4",caps:"#a692ee",belts:"#e9c471"}[kind];
+      ctx.strokeStyle = "#e1ecff";
+      ctx.lineWidth = .12;
+      if (kind === "armors") {
+        shape([[0,-1],[.85,-.6],[.7,.5],[0,1],[-.7,.5],[-.85,-.6]],ctx.fillStyle);
+      } else if (kind === "boots") {
+        shape([[-.7,-1],[.25,-1],[.25,.3],[1,.5],[1,1],[-.7,1]],ctx.fillStyle);
+      } else if (kind === "caps") {
+        ctx.beginPath();ctx.arc(0,0,.9,Math.PI,0);ctx.fill();
+        ctx.fillRect(-.9,0,1.8,.3);ctx.fillRect(.1,.25,1,.25);
+      } else {
+        ctx.fillRect(-1,-.4,2,.8);ctx.strokeRect(-.3,-.6,.6,1.2);
+      }
     } else {
       const cloth = ctx.createLinearGradient(-.7, -.4, .8, .55);
       cloth.addColorStop(0, "#d5a168");

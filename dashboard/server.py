@@ -66,6 +66,22 @@ def mouse_id(order):
     return order.get("id", order.get("mouseId"))
 
 
+def teleport_entry(log, key, move):
+    """Recover the entered portal from executed steps, never from landing position."""
+    if move.get("reason") != "teleport":
+        return None
+    previous = log.frames.get((key[0], key[1] - 1), {})
+    mouse = next((m for m in previous.get("mice", []) if m["id"] == move.get("mouseId")), None)
+    order = log.orders.get((key[0], key[1]-1), {}).get(move.get("mouseId"), {})
+    path = order.get("path", [])
+    if "target" in order:
+        path = path[:-1]
+    steps = move.get("steps")
+    if mouse and type(steps) is int and 0 <= steps <= len(path) and move.get("requested") == len(path):
+        return path[steps-1] if steps else mouse["position"]
+    return None
+
+
 class Recording:
     def __init__(self, paths, updated):
         raw, turns, diffs = map(read_log, paths)
@@ -157,7 +173,14 @@ class Recording:
                             "position": event["position"], "type": event["type"],
                             "lastTriggeredTurn": key[1],
                         }
+                for trap in state.get("traps") or []:
+                    if trap.get("type") in {"hatch", "teleport"} and trap.get("position"):
+                        discovered_traps[tuple(trap["position"])] = trap
                 for move in state.get("moves") or []:
+                    entry = teleport_entry(self, key, move)
+                    if entry:
+                        discovered_traps[tuple(entry)] = {
+                            "position": entry, "type": "teleport", "lastTriggeredTurn": key[1]}
                     identifier = move.get("mouseId")
                     if move.get("reason") in {"evacuation", "evacuated", "recall", "recalled"}:
                         deaths.pop(identifier, None)
@@ -199,7 +222,7 @@ class Recording:
             "roster": list(roster.values()),
             "enemy": raw.get("enemy") or [],
             "traps": [*discovered_traps.values(), *(raw.get("traps") or [])],
-            "loot": {kind: raw.get(kind) or [] for kind in ("coins", "cheese", "bags")},
+            "loot": {kind: raw.get(kind) or [] for kind in ("coins", "cheese", "bags", "boots", "armors", "caps", "belts")},
             "history": [*history[:-1:max(1, len(history) // 120)], history[-1]],
             "events": [events[event_index] for event_index in sorted(recent, reverse=True)],
             "eventsLimited": len(recent) < len(events),
@@ -250,7 +273,14 @@ def atlas(sources, round_id, turn):
             if move.get("alive") is False and reason not in ("evacuation", "evacuated", "recall", "recalled"):
                 deaths.append([*p, n, mid, reason])
             if reason == "trap":
-                traps[tuple(p)] = [*p, n, reason]
+                traps.setdefault(tuple(p), [*p, n, reason])
+            entry = teleport_entry(log, (round_id, n), move)
+            if entry:
+                traps[tuple(entry)] = [*entry, n, "teleport"]
+        for trap in state.get("traps") or []:
+            if trap.get("type") in {"hatch", "teleport"} and trap.get("position"):
+                p = trap["position"]
+                traps[tuple(p)] = [*p, trap.get("lastTriggeredTurn"), trap["type"]]
         for e in state.get("trapEvents") or []:
             if e.get("position") and e.get("type") in ("hatch", "teleport"):
                 traps[tuple(e["position"])] = [*e["position"], n, e["type"]]

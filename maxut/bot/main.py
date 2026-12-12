@@ -122,7 +122,9 @@ def run():
                                                     "requested": None, "command": order, "steps": None, "completed": False,
                                                     "reason": "missing_from_moves", "position": None})
                             reason_counts["missing_from_moves"] += 1
-                orders = decide({**arena, "roundId": round_id, "turnNo": turn_no}, memory)
+                skip_empty_posts = config.feature_flag("DATS_SKIP_EMPTY_POST")
+                trace = {} if skip_empty_posts else None
+                orders = decide({**arena, "roundId": round_id, "turnNo": turn_no}, memory, trace=trace)
                 good, bad = validate_orders(
                     orders, mice, value(arena, "enemy", default=[]),
                     y_up_sign=memory.y_up_sign,
@@ -134,7 +136,18 @@ def run():
                     logger.warning(f"Невалидный приказ пропущен: {why}", turn_no)
                 move_started = time.monotonic()
                 try:
-                    response = api.post_move(round_id, turn_no, good)
+                    if skip_empty_posts and not good:
+                        if not mice:
+                            reasons = "no_live_mice"
+                        elif orders:
+                            reasons = "all_orders_invalid"
+                        else:
+                            counts = Counter(decision["reason"] for decision in trace.values() if decision["reason"])
+                            reasons = ", ".join(f"{reason}={count}" for reason, count in sorted(counts.items()))
+                        logger.info(f"Пустой ход без POST: {reasons or 'no_orders'}", turn_no)
+                        response = None
+                    else:
+                        response = api.post_move(round_id, turn_no, good)
                 except Exception as move_error:
                     logger.warning(f"Ответ на отправку хода с ошибкой: {type(move_error).__name__}: {move_error}", turn_no)
                     # POST не повторяем даже при таймауте: сервер мог принять ход.
@@ -184,7 +197,8 @@ def run():
                                    "requests": api.reset_turn_count(),
                                    "mice": [{"id": m.get("id"), "position": m.get("position"), "hp": m.get("hp"), "pocket": m.get("pocket")} for m in mice],
                                    "orders": good, "roles": {"scout": memory.scout_id, "carrier": memory.carrier_id},
-                                       "confirmedExit": memory.confirmed_exit, "moveHttpStatus": response.status_code,
+                                       "confirmedExit": memory.confirmed_exit,
+                                   "moveHttpStatus": response.status_code if response is not None else None,
                                    "moveResponse": response.json() if hasattr(response, "json") else response})
                 previous_orders = good
                 last_turn = turn_no

@@ -24,7 +24,8 @@ def feature_flag(name: str) -> bool:
     return os.getenv(name, "").strip().lower() in {"1", "true", "yes", "on"}
 
 
-FEATURE_FLAGS: tuple[str, ...] = ()
+# Ручка настройки: пропускать пустой POST и писать причину ожидания в лог.
+FEATURE_FLAGS = ("DATS_SKIP_EMPTY_POST",)
 
 
 def enabled_flags() -> tuple[str, ...]:

@@ -65,6 +65,7 @@ class WorldMemory:
         self.staging_targets: dict[str, Point] = {}
         self.tried_staging: dict[str, set[Point]] = {}
         self.scout_ids: tuple[str, ...] = ()
+        self.squad_leaders: dict[str, str] = {}
         self.recent_positions: dict[str, deque[Point]] = {}
         self.scout_targets: dict[str, Point] = {}
         self.scout_detours: dict[str, tuple[Point, int]] = {}

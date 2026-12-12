@@ -564,6 +564,76 @@ def squad_attacks(mice, enemies, memory, danger, next_ball, turn_no, zone, guard
     return attacks
 
 
+def group_leaders(mice, memory):
+    """Keep two nearby teams with stable leaders. Merge at four survivors."""
+    if not mice:
+        memory.squad_leaders = {}
+        return {}
+    by_id = {m["id"]: m for m in mice}
+    leader_count = 2 if len(mice) >= 5 else 1
+    leaders = sorted(by_id, key=lambda mid: (
+        mid not in memory.scout_ids,
+        memory.squad_leaders.get(mid) != mid,
+        bool(by_id[mid].get("pocket", {}).get("coins")),
+        -by_id[mid].get("hp", 100), mid,
+    ))[:leader_count]
+    assigned = {mid: mid for mid in leaders}
+    capacity = (len(mice) + leader_count - 1) // leader_count
+    # A short detour is cheaper than swapping teams at every junction.
+    pairs = []
+    for mid in by_id.keys() - assigned.keys():
+        for leader in leaders:
+            distance = manhattan(by_id[mid]["position"], by_id[leader]["position"])
+            cost = distance - 4 * (memory.squad_leaders.get(mid) == leader)
+            pairs.append((cost, mid, leader))
+    for _, mid, leader in sorted(pairs):
+        if mid not in assigned and list(assigned.values()).count(leader) < capacity:
+            assigned[mid] = leader
+    memory.squad_leaders = assigned
+    return assigned
+
+
+def support_route(mouse, anchor, memory, danger, turn_no, blocked, retreat_from=()):
+    """Reach a checked stop near an ally, or step out of range on cooldown."""
+    pos = tuple(mouse["position"])
+    speed = mouse.get("speed", 5)
+    recent = set(memory.recent_positions.get(mouse["id"], ()))
+    queue = deque([(pos, 0)])
+    parent = {pos: None}
+    best = None
+
+    def rank(point):
+        distance = manhattan(point, anchor)
+        gap = min((manhattan(point, enemy) for enemy in retreat_from), default=0)
+        return (min(gap, 10), -abs(distance - 2))
+
+    best_rank = rank(pos)
+    while queue:
+        point, steps = queue.popleft()
+        if steps >= speed:
+            continue
+        x, y = point
+        for nxt in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if nxt in parent or nxt not in memory.visited_positions or nxt in memory.walls:
+                continue
+            if (point, nxt) in memory.blocked_spawn_entries or nxt in danger or memory.is_trap_dangerous(nxt, turn_no):
+                continue
+            parent[nxt] = point
+            queue.append((nxt, steps + 1))
+            if nxt in blocked or nxt in recent or (retreat_from and manhattan(nxt, anchor) > max(6, manhattan(pos, anchor))):
+                continue
+            score = rank(nxt)
+            if score > best_rank:
+                best_rank, best = score, nxt
+    if best is None:
+        return None
+    route = []
+    while best != pos:
+        route.append(best)
+        best = parent[best]
+    return route[::-1]
+
+
 class BotStrategy:
     """Основная стратегия отряда: разведка, сбор монет/экипировки, эвакуация и бой."""
 
@@ -647,6 +717,7 @@ class BotStrategy:
         cover_needed = guard and cargo is not None and any(
             manhattan(cargo, tuple(e["position"])) <= 5 for e in enemies
         )
+        frontier_cells = None
         scout_targets: set[Point] = set()
         scout_passage_plan: set[Point] = set()
 
@@ -665,9 +736,16 @@ class BotStrategy:
                 end = attack["path"][-2] if len(attack["path"]) > 1 else m["position"]
                 reserved_end_cells.add(tuple(end))
 
+        formation = "DATS_FORMATION" in self.flags and len(mice) > 1
+        leaders = group_leaders(mice, self.memory) if formation else {}
+        positions = {m["id"]: tuple(m["position"]) for m in mice}
+        if formation:
+            # Only group leaders open new exploration corridors at full speed.
+            reserved_end_cells.update(positions.values())
         ordered_mice = sorted(
             mice,
             key=lambda mouse: (
+                leaders.get(mouse["id"]) == mouse["id"],
                 mouse["id"] == self.memory.carrier_id and bool(mouse.get("pocket", {}).get("coins")),
                 mouse["id"] in self.memory.scout_ids,
                 mouse["id"] in self.memory.scout_ids and bool(mouse.get("equipment", {}).get("cap")),
@@ -821,7 +899,31 @@ class BotStrategy:
             solo_probe = loaded_carrier and len(mice) == 1 and "DATS_SOLO_CARRIER_PROBE" in self.flags
             group_loop_guard = loaded_carrier and len(mice) > 1 and "DATS_CARRIER_LOOP_GUARD" in self.flags
             loop_stops = self.memory.repeated_stops(mid, turn_no) if start_safe and (solo_probe or group_loop_guard) else set()
-            if guard and start_safe and (loaded_carrier or (
+            follower = formation and leaders[mid] != mid
+            anchor = pos
+            if formation and start_safe and not loaded_carrier and not must_evacuate:
+                leader_id = leaders[mid]
+                anchor = positions[leader_id]
+                for action in commands:
+                    if action["id"] == leader_id and action.get("path"):
+                        route = action["path"][:-1] if "target" in action else action["path"]
+                        if route:
+                            anchor = tuple(route[-1])
+                        break
+                threats = [
+                    tuple(e["position"]) for e in enemies
+                    if mid in e.get("seenBy", ()) and manhattan(e["position"], pos) <= 6
+                    and e.get("dashCooldown", 0) <= 1
+                ]
+                retreat = threats if (mouse.get("dashCooldown", 0) > 0 or hp <= 50) and not mouse.get("immunityTurns") else []
+                if retreat or (follower and manhattan(pos, anchor) > 2):
+                    path = support_route(
+                        mouse, anchor, self.memory, danger_cells, turn_no,
+                        occupied_now | reserved_end_cells | next_ball_cells | {avoid_stop}, retreat,
+                    )
+                    if path:
+                        branch = "retreat" if retreat else "regroup"
+            if path is None and guard and start_safe and (loaded_carrier or (
                 cover_needed and not scout and not coins and hp >= 75
             )):
                 verified = self.memory.visited_positions - occupied_now - reserved_end_cells - zone
@@ -956,13 +1058,13 @@ class BotStrategy:
             # 5. Если видимых целей нет — идём к границе тумана войны (или к центру)
             if path is None:
                 branch = "explore"
-                frontier: set[Point] = set()
-                for wx, wy in self.memory.walkable:
-                    for nx, ny in ((wx + 1, wy), (wx - 1, wy), (wx, wy + 1), (wx, wy - 1)):
-                        nxt = (nx, ny)
-                        if nxt not in self.memory.walkable and nxt not in self.memory.walls:
-                            frontier.add(nxt)
-                frontier -= claimed_targets
+                if frontier_cells is None:
+                    frontier_cells = {
+                        p for x, y in self.memory.walkable
+                        for p in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1))
+                        if p not in self.memory.walkable and p not in self.memory.walls
+                    }
+                frontier = frontier_cells - claimed_targets
                 if not frontier:
                     reason = "no_frontier"
                 avoid_area = self.memory.avoid_scout_area(mid, turn_no) if scout else None
@@ -1045,11 +1147,39 @@ class BotStrategy:
                     branch = "staging"
 
             if path:
-                step_path = safe_move_prefix(path, speed, scout, self.memory, danger_cells, turn_no)
+                cautious = scout or (formation and branch in {"explore", "visible_advance", "loot"})
+                step_path = safe_move_prefix(path, speed, cautious, self.memory, danger_cells, turn_no)
+                if follower and start_safe and branch in {"explore", "visible_advance"} and not must_evacuate:
+                    # Keep a local fallback if a verified connection to the leader is missing.
+                    if manhattan(pos, anchor) <= 6:
+                        while step_path and manhattan(step_path[-1], anchor) > 6:
+                            step_path.pop()
                 # Избегаем коллизий конечных клеток между своими мышами
                 blocked_stops = reserved_end_cells | loop_stops | {avoid_stop}
                 while step_path and step_path[-1] in blocked_stops:
                     step_path.pop()
+                if (formation and not step_path and start_safe and not coins
+                        and branch in {"explore", "visible_advance", "staging", "loot"}):
+                    # A one-step scout prefix can end on another mouse. Try a free
+                    # checked neighbor first, then one visible untested floor tile.
+                    neighbors = {
+                        (pos[0] + dx, pos[1] + dy)
+                        for dx, dy in get_dir_vectors(self.memory.y_up_sign).values()
+                    }
+                    candidates = (neighbors & self.memory.walkable) - (
+                        blocked_stops | danger_cells | next_ball_cells | occupied_now | self.memory.walls
+                    )
+                    candidates = {p for p in candidates
+                                  if not self.memory.is_trap_dangerous(p, turn_no)
+                                  and (pos, p) not in self.memory.blocked_spawn_entries
+                                  and p not in self.memory.recent_positions[mid]}
+                    if candidates:
+                        target = anchor if follower else center
+                        step_path = [min(candidates, key=lambda p: (
+                            p not in self.memory.visited_positions, manhattan(p, target), p,
+                        ))]
+                        branch = "sidestep"
+                        path = step_path
                 if (start_safe and cheese > 0 and hp * 4 <= 3 * max_hp
                     and step_path and step_path[-1] in next_ball_cells):
                     commands.append({"id": mid, "heal": 1})

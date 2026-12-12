@@ -451,6 +451,7 @@ def handler(logs, stats):
                     return self.json({"error": "Журнал сейчас недоступен. Повторите обновление."}, 503)
             static = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
                       "/atlas.js": ("atlas.js", "text/javascript"),
+                      "/inventory.js": ("inventory.js", "text/javascript"),
                       "/arena-art.js": ("arena-art.js", "text/javascript"),
                       "/style.css": ("style.css", "text/css"),
                       "/mouse-overhead.png": ("mouse-overhead.png", "image/png")}

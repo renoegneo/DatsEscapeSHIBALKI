@@ -684,6 +684,37 @@ def supply_routes(mice, arena, memory, danger, next_ball, blocked, attackers, zo
     return assigned
 
 
+def reconnect_carrier(mice, cargo, memory, danger, turn_no, unavailable):
+    """Send one unladen mouse to verify a passage to an isolated landing."""
+    if cargo is None or len(mice) < 2:
+        return {}
+    x, y = cargo
+    neighbors = {(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)}
+    exits = {p for p in neighbors if p not in memory.walls and p not in danger
+             and (cargo, p) not in memory.blocked_spawn_entries
+             and not memory.is_trap_dangerous(p, turn_no)}
+    if not exits or exits & memory.visited_positions:
+        return {}
+    candidates = []
+    for m in mice:
+        mid = m["id"]
+        pos = tuple(m["position"])
+        if (mid in unavailable or m.get("pocket", {}).get("coins")
+                or manhattan(pos, cargo) > 24 or pos in danger
+                or memory.is_trap_dangerous(pos, turn_no)):
+            continue
+        route = bfs_path(pos, exits, memory, danger | {cargo}, turn_no, max_dist=32,
+                         danger_steps=m.get("speed", 5), allow_unknown=False,
+                         avoid_stop=memory.last_collision_destinations.get(mid))
+        if route:
+            candidates.append((len(route), not bool(m.get("equipment", {}).get("cap")),
+                               -m.get("hp", 100), mid, route))
+    if not candidates:
+        return {}
+    _, _, _, mid, route = min(candidates)
+    return {mid: route}
+
+
 class BotStrategy:
     """Основная стратегия отряда: разведка, сбор монет/экипировки, эвакуация и бой."""
 
@@ -800,6 +831,10 @@ class BotStrategy:
             claimed_targets.add(route[-1])
             reserved_end_cells.add(route[-1])
 
+        reconnect = reconnect_carrier(
+            mice, cargo, self.memory, danger_cells, turn_no,
+            set(attacks) | set(supplies) | {m["id"] for m in mice if needs_heal(m, next_ball_cells)},
+        ) if "DATS_RECONNECT" in self.flags else {}
         ordered_mice = sorted(
             mice,
             key=lambda mouse: (
@@ -957,6 +992,8 @@ class BotStrategy:
             solo_probe = loaded_carrier and len(mice) == 1 and "DATS_SOLO_CARRIER_PROBE" in self.flags
             group_loop_guard = loaded_carrier and len(mice) > 1 and "DATS_CARRIER_LOOP_GUARD" in self.flags
             loop_stops = self.memory.repeated_stops(mid, turn_no) if start_safe and (solo_probe or group_loop_guard) else set()
+            if mid in reconnect:
+                path, branch = reconnect[mid], "reconnect"
             if mid in supplies:
                 supply = supplies[mid]
                 reserved_end_cells.discard(supply[-1])
@@ -1210,7 +1247,7 @@ class BotStrategy:
                     branch = "staging"
 
             if path:
-                cautious = scout or (formation and branch in {"explore", "visible_advance", "loot"})
+                cautious = scout or branch == "reconnect" or (formation and branch in {"explore", "visible_advance", "loot"})
                 step_path = safe_move_prefix(path, speed, cautious, self.memory, danger_cells, turn_no)
                 if follower and start_safe and branch in {"explore", "visible_advance"} and not must_evacuate:
                     # Keep a local fallback if a verified connection to the leader is missing.

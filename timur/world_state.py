@@ -192,7 +192,7 @@ class WorldMemory:
         if all(abs(hypot(px - x, py - y) - radius) <= 6 for px, py in self.spawn_centers):
             self.spawn_based_center = (round(x), round(y))
 
-    def update(self, arena: dict, *, track_traps: bool = False, track_progress: bool = False) -> None:
+    def update(self, arena: dict, *, track_traps: bool = False, track_progress: bool = False, together: bool = False) -> None:
         round_id = arena.get("roundId")
         if round_id != self.round_id:
             self.reset(round_id)
@@ -304,7 +304,7 @@ class WorldMemory:
                     and all(hypot(m["position"][0]-origin[0], m["position"][1]-origin[1]) <= 5
                             for m in mice)):
                 self.spawn_origin = origin
-                self.depart_until = turn_no + 18
+                self.depart_until = turn_no + (32 if together else 18)
         self._observe_spawn(mice)
         self._last_positions = {m["id"]: tuple(m["position"]) for m in mice}
         if self._last_turn is not None and turn_no != self._last_turn + 1:

@@ -161,11 +161,17 @@ def scout_route(
     *, domain: set[Point] | None = None, other_route: set[Point] | None = None,
     prefer_checked: bool = False, recent_trail: set[Point] | None = None,
     previous_goal: Point | None = None, max_depth: int = 60,
+    stay_inward: bool = False,
 ) -> list[Point] | None:
     """Выбирает маршрут вглубь лабиринта по разведанным проходам."""
     queue = deque([(start, 0)])
     parent: dict[Point, Point | None] = {start: None}
     overlap = {start: 0}
+    ring = None
+    if stay_inward and memory.spawn_origin and memory.arena_center:
+        radius = dist(memory.spawn_origin, memory.arena_center)
+        if dist(start, memory.arena_center) <= radius - 10:
+            ring = radius - 8
     retraced = {start: 0}
     unchecked_at: dict[Point, int | None] = {start: None}
     other_route = other_route or set()
@@ -197,7 +203,10 @@ def scout_route(
                     next_steps if point not in memory.visited_positions else None
                 )
             if point in goals and (point != avoid_stop or next_steps > speed):
-                cost = dist(point, center) + 0.25 * next_steps + 1.5 * overlap[point]
+                shared = min(3, overlap[point]) if stay_inward else overlap[point]
+                cost = dist(point, center) + 0.25 * next_steps + 1.5 * shared
+                if ring is not None and dist(point, memory.arena_center) >= ring:
+                    cost += 20  # Returning to the rim is allowed if all better routes close.
                 if recent_trail is not None:
                     # Penalize retracing a corridor without forbidding the only way out.
                     cost += 2.0 * retraced[point]
@@ -221,13 +230,17 @@ def scout_route(
     return path[::-1]
 
 
-def spawn_routes(mice, enemies, center, memory, danger, next_ball, turn, healing):
+def spawn_routes(mice, enemies, center, memory, danger, next_ball, turn, healing, *, together=False):
     """Choose one visible opening for the squad, then reserve distinct stops."""
     if not mice or memory.spawn_origin is None or turn >= memory.depart_until:
         return {}
     origin = memory.spawn_origin
     radius = dist(origin, center)
-    if radius - min(dist(m["position"], center) for m in mice) >= 18:
+    depths = sorted(radius - dist(m["position"], center) for m in mice)
+    clear = depths[-1] >= 18
+    if together:
+        clear = depths[0] >= 12 and depths[(len(depths)-1)//2] >= 16
+    if clear:
         memory.depart_until = turn
         return {}
 
@@ -262,6 +275,8 @@ def spawn_routes(mice, enemies, center, memory, danger, next_ball, turn, healing
             lateral = ((p[1]-start[1])*dx - (p[0]-start[0])*dy) / max(radius, 1)
             gain = dist(start, center) - dist(p, center)
             score = gain - 0.14 * (depth + 1) + 0.22 * lateral
+            if together and gain < 0 and radius - dist(p, center) < 8:
+                score -= 10
             if p not in starts and p not in memory.recent_positions.get(lead["id"], ()):
                 scored.append((score, p))
     if not scored:

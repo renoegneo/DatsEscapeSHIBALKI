@@ -71,9 +71,10 @@ class BotStrategy:
             self.memory.carrier_id = carrier["id"] if carrier else None
 
     def decide_turn(self, arena: dict, *, trace: dict | None = None) -> dict:
+        together = "DATS_STAY_INWARD" in self.flags
         self.memory.update(
             arena, track_traps="DATS_TRAP_MEMORY" in self.flags,
-            track_progress="DATS_SCOUT_PROGRESS" in self.flags,
+            track_progress="DATS_SCOUT_PROGRESS" in self.flags, together=together,
         )
 
         round_id = arena["roundId"]
@@ -139,7 +140,7 @@ class BotStrategy:
         if "DATS_SPAWN_EXIT" in self.flags and self.memory.arena_center:
             departure = spawn_routes(
                 mice, enemies, self.memory.arena_center, self.memory, danger_cells, next_ball_cells,
-                turn_no, {m["id"] for m in mice if needs_heal(m, next_ball_cells)},
+                turn_no, {m["id"] for m in mice if needs_heal(m, next_ball_cells)}, together=together,
             )
             reserved_end_cells.update(route[-1] for route in departure.values())
         defend = "DATS_DEFEND_ROUTE" in self.flags
@@ -538,6 +539,9 @@ class BotStrategy:
                         if p not in self.memory.walkable and p not in self.memory.walls
                     }
                 frontier = frontier_cells - claimed_targets
+                if together and scout:
+                    # A single unexplored opening can serve both groups. Stops remain exclusive.
+                    frontier.update(scout_targets & frontier_cells)
                 if not frontier:
                     reason = "no_frontier"
                 progress = scout and "DATS_SCOUT_PROGRESS" in self.flags
@@ -567,7 +571,7 @@ class BotStrategy:
                     )
 
                 if path is None and scout:
-                    separated = {
+                    separated = set() if together else {
                         cell for cell in frontier if all(manhattan(cell, target) >= 8 for target in scout_targets)
                     }
                     scout_center = center if has_center_hint else pos
@@ -581,7 +585,8 @@ class BotStrategy:
                     if path is None and frontier:
                         path = scout_route(
                             pos, frontier, scout_center, self.memory, danger_cells, turn_no, speed, avoid_stop,
-                            other_route=scout_passage_plan, prefer_checked=checked_navigation and not progress,
+                            other_route=scout_passage_plan, stay_inward=together,
+                            prefer_checked=checked_navigation and not progress,
                             recent_trail=trail, previous_goal=previous,
                         )
                 if path is None and must_evacuate and has_center_hint:

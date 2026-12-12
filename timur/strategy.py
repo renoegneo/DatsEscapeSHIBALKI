@@ -11,7 +11,7 @@ if __package__:
     )
     from .combat import try_dash_attack, approaching_threat, needs_heal, squad_attacks
     from .squad import (
-        alternate_step, group_leaders, support_route, supply_routes, reconnect_carrier, intercept_route,
+        convoy_route, alternate_step, group_leaders, support_route, supply_routes, reconnect_carrier, intercept_route,
     )
 else:
     import config
@@ -23,7 +23,7 @@ else:
     )
     from combat import try_dash_attack, approaching_threat, needs_heal, squad_attacks
     from squad import (
-        alternate_step, group_leaders, support_route, supply_routes, reconnect_carrier, intercept_route,
+        convoy_route, alternate_step, group_leaders, support_route, supply_routes, reconnect_carrier, intercept_route,
     )
 
 
@@ -35,6 +35,22 @@ class BotStrategy:
         self.flags = frozenset(flags)
 
     def assign_roles(self, mice: list[dict], center: Point) -> None:
+        if "DATS_CONVOY_ENTRY" in self.flags:
+            healthy = [m for m in mice if m.get("hp", 100) * 2 > (m.get("maxHp") or 100)
+                       and not m.get("pocket", {}).get("coins")]
+            old = self.memory.scout_id
+            healthy.sort(key=lambda m: (
+                bool(m.get("equipment", {}).get("cap")),
+                m["id"] == old, m.get("hp", 100),
+                -dist(m["position"], center)), reverse=True)
+            self.memory.scout_ids = tuple(m["id"] for m in healthy[:1])
+            carriers = [m for m in mice if m["id"] not in self.memory.scout_ids]
+            self.memory.carrier_id = max(
+                carriers, key=lambda m: (m.get("pocket", {}).get("coins", 0),
+                                         m["id"] == self.memory.carrier_id),
+                default={"id": None})["id"]
+            return
+
         by_id = {mouse["id"]: mouse for mouse in mice}
         scout_count = min(2, max(0, len(mice) - 1))
         def is_available(mouse: dict) -> bool:
@@ -78,11 +94,12 @@ class BotStrategy:
                 m if "speed" in m else dict(m, speed=config.arena_speed(m))
                 for m in arena.get("mice", [])
             ]}
+        convoy = "DATS_CONVOY_ENTRY" in self.flags
         fast_scout = "DATS_FAST_SCOUT" in self.flags
         together = "DATS_STAY_INWARD" in self.flags
         self.memory.update(
             arena, track_traps="DATS_TRAP_MEMORY" in self.flags,
-            track_progress="DATS_SCOUT_PROGRESS" in self.flags, together=together,
+            track_progress=convoy or "DATS_SCOUT_PROGRESS" in self.flags, together=together,
         )
 
         round_id = arena["roundId"]
@@ -152,11 +169,22 @@ class BotStrategy:
                 together=together, fast_scout=fast_scout,
             )
             reserved_end_cells.update(route[-1] for route in departure.values())
-        defend = "DATS_DEFEND_ROUTE" in self.flags
+        defend = convoy or "DATS_DEFEND_ROUTE" in self.flags
+        outside = set()
+        if convoy:
+            # A measured depth replaces the time-limited spawn phase for combat.
+            if self.memory.arena_center:
+                rim = min(self.memory.arena_center)
+                outside = {m["id"] for m in mice
+                           if dist(m["position"], self.memory.arena_center) > rim - 24}
+            else:
+                outside = {m["id"] for m in mice}
+        recovering = {m["id"] for m in mice
+                      if convoy and m.get("hp", 100)*2 <= (m.get("maxHp") or 100)}
         coordinated = defend or "DATS_SQUAD_COMBAT" in self.flags
         protected = {m["id"] for m in mice if (departure or defend) and m.get("immunityTurns", 0) > 0}
         fighters = [m for m in mice if (defend or m["id"] not in departure)
-                    and m["id"] not in protected]
+                    and m["id"] not in protected | outside | recovering]
         unavailable = reserved_end_cells | occupied_now if departure or defend else set()
         attacks = squad_attacks(
             fighters, enemies, self.memory,
@@ -164,6 +192,12 @@ class BotStrategy:
             "DATS_GUARD_DASH" in self.flags, reserved=unavailable,
             defend_allies=mice if defend else None, departing=departure, balanced=balanced,
         ) if coordinated else {}
+        if convoy and self.memory.arena_center:
+            for mid, order in list(attacks.items()):
+                member = next(m for m in mice if m["id"] == mid)
+                stop = order["path"][-2] if len(order["path"]) > 1 else member["position"]
+                if dist(stop, self.memory.arena_center) > min(self.memory.arena_center) - 24:
+                    del attacks[mid]
         for m in mice:
             attack = attacks.get(m["id"])
             if attack:
@@ -175,6 +209,9 @@ class BotStrategy:
 
         formation = "DATS_FORMATION" in self.flags and len(mice) > 1
         leaders = group_leaders(mice, self.memory) if formation else {}
+        if convoy and formation and self.memory.scout_id:
+            leaders = {m["id"]: self.memory.scout_id for m in mice}
+            self.memory.squad_leaders = leaders
         positions = {m["id"]: tuple(m["position"]) for m in mice}
         if formation:
             # Only group leaders open new exploration corridors at full speed.
@@ -271,6 +308,51 @@ class BotStrategy:
                         record(mid, role, "evacuate_zone", route[-1])
                         continue
 
+            if convoy and mid in recovering and start_safe:
+                own_supply = supplies.get(mid)
+                if own_supply:
+                    reserved_end_cells.discard(own_supply[-1])
+                goals = set(self.memory.known_cheese) - reserved_end_cells - {pos}
+                route = bfs_path(pos, goals, self.memory, danger_cells, turn_no,
+                                 max_dist=80, danger_steps=speed,
+                                 domain=self.memory.visited_positions) if goals else None
+                steps = safe_move_prefix(route or [], speed, False, self.memory, danger_cells, turn_no)
+                while steps and steps[-1] in reserved_end_cells:
+                    steps.pop()
+                recovery_goal = route[-1] if route else pos
+                recovery_branch = "recover_cheese"
+                if not steps and self.memory.scout_id and self.memory.scout_id != mid:
+                    leader = self.memory.scout_id
+                    anchor = next(tuple(m["position"]) for m in mice if m["id"] == leader)
+                    steps = convoy_route(mouse, leader, anchor, self.memory, danger_cells,
+                                         turn_no, reserved_end_cells | occupied_now | next_ball_cells)
+                    recovery_goal, recovery_branch = anchor, "recover_follow"
+                if steps:
+                    commands.append({"id": mid, "path": [list(p) for p in steps]})
+                    reserved_end_cells.add(steps[-1])
+                    record(mid, role, recovery_branch, recovery_goal)
+                else:
+                    commands.append({"id": mid, "facing": mouse["facing"]})
+                    reserved_end_cells.add(pos)
+                    record(mid, role, "recover_wait", pos, "no_checked_cheese_route")
+                continue
+
+            if convoy and mid not in attacks and self.memory.scout_id and mid != self.memory.scout_id and start_safe:
+                leader = self.memory.scout_id
+                anchor = next(tuple(m["position"]) for m in mice if m["id"] == leader)
+                blocked = reserved_end_cells | occupied_now | next_ball_cells | {avoid_stop}
+                steps = convoy_route(mouse, leader, anchor, self.memory, danger_cells,
+                                     turn_no, blocked)
+                if steps:
+                    commands.append({"id": mid, "path": [list(p) for p in steps]})
+                    reserved_end_cells.add(steps[-1])
+                    record(mid, role, "convoy_follow", anchor)
+                else:
+                    commands.append({"id": mid, "facing": mouse["facing"]})
+                    reserved_end_cells.add(pos)
+                    record(mid, role, "convoy_wait", anchor, "no_checked_follow_stop")
+                continue
+
             if mid in departure:
                 route = departure[mid]
                 commands.append({"id": mid, "path": [list(p) for p in route]})
@@ -282,7 +364,7 @@ class BotStrategy:
                 record(mid, role, "squad_attack", attacks[mid]["target"])
                 continue
 
-            if start_safe and "DATS_FACE_THREAT" in self.flags:
+            if start_safe and mid not in outside and "DATS_FACE_THREAT" in self.flags:
                 threat = approaching_threat(mouse, enemies, self.memory, balanced=balanced)
                 if threat is not None:
                     dx, dy = threat[0] - pos[0], threat[1] - pos[1]

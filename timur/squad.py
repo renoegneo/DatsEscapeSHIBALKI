@@ -61,6 +61,28 @@ def group_leaders(mice, memory):
     return assigned
 
 
+def convoy_route(mouse, leader_id, anchor, memory, danger, turn_no, blocked):
+    """Follow the furthest reachable point on the leader's confirmed trail."""
+    pos = tuple(mouse["position"])
+    speed = mouse.get("speed", 8)
+    trail = list(memory.scout_trails.get(leader_id, ()))
+    trail.append(anchor)
+    checked = memory.visited_positions
+    for goal in dict.fromkeys(reversed(trail)):
+        if goal == pos or goal in blocked or goal not in checked:
+            continue
+        route = bfs_path(pos, {goal}, memory, danger, turn_no, max_dist=80,
+                         danger_steps=speed, domain=checked)
+        if not route:
+            continue
+        steps = route[:speed]
+        while steps and steps[-1] in blocked:
+            steps.pop()
+        if steps:
+            return steps
+    return None
+
+
 def support_route(mouse, anchor, memory, danger, turn_no, blocked, retreat_from=()):
     """Reach a checked stop near an ally, or step out of range on cooldown."""
     pos = tuple(mouse["position"])

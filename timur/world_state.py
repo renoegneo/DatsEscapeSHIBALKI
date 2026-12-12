@@ -131,8 +131,9 @@ class WorldMemory:
     def _observe_spawn(self, mice: list[dict]) -> None:
         if not mice:
             return
-        if self.roster_size is None:
-            self.roster_size = len(mice)
+        # Ручка настройки: размер отряда берём как максимум из виденного,
+        # чтобы перезапуск бота посреди раунда не занизил число
+        self.roster_size = max(self.roster_size or 0, len(mice))
         if len(mice) != self.roster_size or any(m["id"] in self._last_positions for m in mice):
             return
         positions = [m["position"] for m in mice]

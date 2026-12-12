@@ -495,6 +495,13 @@ class BotStrategy:
         claimed_targets: set[Point] = set()
         reserved_end_cells = zone & {tuple(m["position"]) for m in mice + enemies}
         claimed_zone = set()
+        guard = "DATS_CARRIER_GUARD" in self.flags
+        cargo = next((tuple(m["position"]) for m in mice
+                      if m["id"] == self.memory.carrier_id and m.get("pocket", {}).get("coins")), None)
+        occupied_now = {tuple(m["position"]) for m in mice + enemies}
+        cover_needed = guard and cargo is not None and any(
+            manhattan(cargo, tuple(e["position"])) <= 5 for e in enemies
+        )
         scout_targets: set[Point] = set()
         scout_passage_plan: set[Point] = set()
 
@@ -650,7 +657,31 @@ class BotStrategy:
 
             path: list[Point] | None = None
             branch, reason = "explore", "no_safe_frontier"
-            if not loaded_carrier and not scout and (
+            if guard and start_safe and (loaded_carrier or (
+                cover_needed and not scout and not coins and hp >= 75
+            )):
+                verified = self.memory.visited_positions - occupied_now - reserved_end_cells - zone
+                goals = set()
+                if loaded_carrier:
+                    for kind, key in (("armor", "armors"), ("cap", "caps")):
+                        if not equip.get(kind):
+                            goals.update(tuple(p) for p in arena.get(key, []))
+                    goals = {p for p in goals if not has_center_hint or dist(p, center) <= dist(pos, center)}
+                elif manhattan(pos, cargo) > 2:
+                    goals = {(cargo[0] + dx, cargo[1] + dy)
+                             for dx in range(-2, 3) for dy in range(-2, 3)
+                             if abs(dx) + abs(dy) == 2}
+                else:
+                    cover_needed = False
+                if goals & verified:
+                    path = bfs_path(pos, goals & verified, self.memory, danger_cells, turn_no,
+                                    max_dist=min(speed, 3) if loaded_carrier else speed,
+                                    danger_steps=speed, avoid_stop=avoid_stop, domain=verified)
+                    if path:
+                        branch = "carrier_gear" if loaded_carrier else "cover_carrier"
+                        if not loaded_carrier:
+                            cover_needed = False
+            if path is None and not loaded_carrier and not scout and (
                 self.memory.is_looping(mid) or mid in self.memory.staging_targets
             ):
                 path = staging_route(mid, pos, self.memory, danger_cells, turn_no, speed, avoid_stop)
@@ -663,7 +694,7 @@ class BotStrategy:
                         record(mid, role, "inspect", look)
                         reserved_end_cells.add(pos)
                         continue
-            if loaded_carrier:
+            if loaded_carrier and path is None:
                 branch = "verified_carrier"
                 path = verified_carrier_route(
                     pos, center, exact_exit, has_center_hint, self.memory, danger_cells, turn_no, speed, avoid_stop,

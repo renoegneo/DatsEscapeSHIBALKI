@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "roundId": "18569-25af83",
+  "turnsPlayed": 760,
+  "enabledFlags": [
+    "DATS_FAST_SCOUT",
+    "DATS_BALANCE_8_11",
+    "DATS_STAY_INWARD",
+    "DATS_DEFEND_ROUTE",
+    "DATS_STALLED_RECALL",
+    "DATS_SPAWN_EXIT",
+    "DATS_CARRIER_FRONTIER",
+    "DATS_SCOUT_PROGRESS",
+    "DATS_INTERCEPT",
+    "DATS_RECONNECT",
+    "DATS_SUPPLIES",
+    "DATS_FORMATION",
+    "DATS_SQUAD_COMBAT",
+    "DATS_TRAP_MEMORY",
+    "DATS_CARRIER_LOOP_GUARD",
+    "DATS_VISIBLE_ADVANCE",
+    "DATS_SOLO_CARRIER_PROBE",
+    "DATS_CARRIER_GUARD",
+    "DATS_EXIT_ZONE",
+    "DATS_SKIP_EMPTY_POST",
+    "DATS_FACE_THREAT",
+    "DATS_NAV_KNOWN"
+  ],
+  "errorsByType": {},
+  "invalidOrders": 0,
+  "truncatedByReason": {
+    "trap": 46,
+    "dead": 17,
+    "teleport": 11,
+    "wall": 3,
+    "collision": 36,
+    "spawn": 8
+  },
+  "mouseDeaths": [],
+  "requestLatencyMsAverage": 185.75,
+  "requestLatencyMsMax": 605.19,
+  "skippedTurns": 0
+}

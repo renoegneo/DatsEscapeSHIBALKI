@@ -7,7 +7,7 @@ if __package__:
     from .navigation import (
         BALL_STEPS_PER_TURN, manhattan, get_dir_vectors, direction_between, ball_trajectory,
         predict_ball_danger_cells, hidden_ball_danger_cells, bfs_path, scout_route,
-        verified_carrier_route, staging_route, visible_inward_route, safe_move_prefix,
+        frontier_route, verified_carrier_route, staging_route, visible_inward_route, safe_move_prefix,
     )
     from .combat import try_dash_attack, approaching_threat, needs_heal, squad_attacks
     from .squad import (
@@ -19,7 +19,7 @@ else:
     from navigation import (
         BALL_STEPS_PER_TURN, manhattan, get_dir_vectors, direction_between, ball_trajectory,
         predict_ball_danger_cells, hidden_ball_danger_cells, bfs_path, scout_route,
-        verified_carrier_route, staging_route, visible_inward_route, safe_move_prefix,
+        frontier_route, verified_carrier_route, staging_route, visible_inward_route, safe_move_prefix,
     )
     from combat import try_dash_attack, approaching_threat, needs_heal, squad_attacks
     from squad import (
@@ -98,7 +98,10 @@ class BotStrategy:
             exact_exit = None  # A zone is not a reported evacuation event.
             zone = {(center[0] + x, center[1] + y)
                     for x in range(-2, 3) for y in range(-2, 3)}
+        old_carrier = self.memory.carrier_id
         self.assign_roles(mice, center)
+        if len(mice) != 1 or old_carrier != self.memory.carrier_id:
+            self.memory.carrier_goal = None
         turns_left = max(1, config.TOTAL_TURNS - turn_no)
         checked_navigation = "DATS_NAV_KNOWN" in self.flags
 
@@ -385,9 +388,22 @@ class BotStrategy:
                         continue
             if loaded_carrier and path is None:
                 branch = "verified_carrier"
-                path = verified_carrier_route(
-                    pos, center, exact_exit, has_center_hint, self.memory, danger_cells, turn_no, speed, avoid_stop,
-                )
+                if (solo_probe and has_center_hint and exact_exit is None and start_safe
+                        and "DATS_CARRIER_FRONTIER" in self.flags):
+                    route = frontier_route(
+                        pos, center, self.memory, danger_cells | next_ball_cells | occupied_now,
+                        turn_no, speed, avoid_stop, self.memory.carrier_goal,
+                    )
+                    self.memory.carrier_goal = route[-1] if route else None
+                    if route:
+                        # Only the first untested cell can be probed on this turn.
+                        path = safe_move_prefix(route, speed, True, self.memory, danger_cells, turn_no)
+                        branch = "carrier_frontier"
+                        loop_stops = set()  # Leaving a cul-de-sac requires revisiting the approach.
+                if not path:
+                    path = verified_carrier_route(
+                        pos, center, exact_exit, has_center_hint, self.memory, danger_cells, turn_no, speed, avoid_stop,
+                    )
                 detour = None
                 if path and path[min(speed, len(path)) - 1] in loop_stops:
                     detour, path = path, None

@@ -68,6 +68,7 @@ class WorldMemory:
         self.squad_leaders: dict[str, str] = {}
         self.recent_positions: dict[str, deque[Point]] = {}
         self.scout_targets: dict[str, Point] = {}
+        self.carrier_goal: Point | None = None
         self.scout_trails: dict[str, deque[Point]] = {}
         self.scout_detours: dict[str, tuple[Point, int]] = {}
         self.carrier_loop_stops: dict[str, tuple[set[Point], int]] = {}

@@ -160,7 +160,7 @@ def scout_route(
     danger: set[Point], turn_no: int, speed: int, avoid_stop: Point | None,
     *, domain: set[Point] | None = None, other_route: set[Point] | None = None,
     prefer_checked: bool = False, recent_trail: set[Point] | None = None,
-    previous_goal: Point | None = None,
+    previous_goal: Point | None = None, max_depth: int = 60,
 ) -> list[Point] | None:
     """Выбирает маршрут вглубь лабиринта по разведанным проходам."""
     queue = deque([(start, 0)])
@@ -173,7 +173,7 @@ def scout_route(
     best_cost = float("inf")
     while queue:
         (x, y), steps = queue.popleft()
-        if steps >= 60:
+        if steps >= max_depth:
             continue
         current = (x, y)
         for point in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
@@ -219,6 +219,25 @@ def scout_route(
         path.append(best)
         best = parent[best]
     return path[::-1]
+
+
+def frontier_route(pos, center, memory, danger, turn_no, speed, avoid_stop, previous):
+    """Route toward fog, even when reaching the next opening requires backing out."""
+    known = memory.walkable | memory.visited_positions
+    frontier = {
+        p for x, y in known
+        for p in ((x+1, y), (x-1, y), (x, y+1), (x, y-1))
+        if p not in known and p not in memory.walls
+    }
+    if previous in frontier:
+        route = bfs_path(pos, {previous}, memory, danger, turn_no, max_dist=150,
+                         danger_steps=speed, avoid_stop=avoid_stop, unknown_goal_only=True)
+        if route:
+            return route
+    if frontier:
+        return scout_route(pos, frontier, center, memory, danger, turn_no, speed,
+                           avoid_stop, max_depth=150)
+    return None
 
 
 def verified_carrier_route(

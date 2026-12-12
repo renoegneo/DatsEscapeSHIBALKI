@@ -1,0 +1,29 @@
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 move truncated at [650 733]: wall (3/4 steps)", "time": "2026-12-12T12:15:04.451437139Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 path limited to 1/3 steps: cell [650 731] is taken by another mouse", "time": "2026-12-12T12:15:04.457767462Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 hit enemy ed81008039fe1a1b6c02e80ea669330a in the side for 30 (enemy HP 70)", "time": "2026-12-12T12:15:19.458195002Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c path limited to 2/3 steps: cell [649 725] is taken by another mouse", "time": "2026-12-12T12:15:19.464786642Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 hit enemy 428d8f7341d9ef9c0c1a78cbe5304f94 in the back for 50 (enemy HP 50)", "time": "2026-12-12T12:15:20.958993149Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c hit enemy 7d2c2f3a8c8c2e5c3fe8f206219b74bf in the front for 20 (enemy HP 80)", "time": "2026-12-12T12:15:22.461311779Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 was hit in the back for 50 from [647 725] (HP 50)", "time": "2026-12-12T12:15:23.95676933Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 hit enemy 6af468c4755cb31583ba1b1c5ad38d84 in the side for 30 (enemy HP 20)", "time": "2026-12-12T12:15:25.458079213Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb hit enemy 625863a08768678c1c004b492e811b2a in the back for 50 (enemy HP 0)", "time": "2026-12-12T12:15:25.458084867Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb killed enemy 625863a08768678c1c004b492e811b2a, +1 points (total 1)", "time": "2026-12-12T12:15:25.458725401Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf hit enemy e6f4b488ba130f4420094965e34d8a82 in the back for 50 (enemy HP 50)", "time": "2026-12-12T12:15:26.957700547Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb path limited to 3/5 steps: cell [644 729] is taken by another mouse", "time": "2026-12-12T12:15:26.965268443Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c hit enemy 7d2c2f3a8c8c2e5c3fe8f206219b74bf in the side for 30 (enemy HP 50)", "time": "2026-12-12T12:15:28.457209217Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed hit enemy 7d2c2f3a8c8c2e5c3fe8f206219b74bf in the side for 30 (enemy HP 20)", "time": "2026-12-12T12:15:29.954650218Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb path limited to 7/8 steps: cell [642 727] is taken by another mouse", "time": "2026-12-12T12:15:29.963079204Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c was hit in the front for 20 from [640 727] (HP 80)", "time": "2026-12-12T12:15:31.457911118Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 hit enemy 2a30a8663d189d798acfbf7fb8f3757f in the front for 20 (enemy HP 80)", "time": "2026-12-12T12:15:31.458076093Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 hit enemy 7d2c2f3a8c8c2e5c3fe8f206219b74bf in the side for 30 (enemy HP 0)", "time": "2026-12-12T12:15:31.458079415Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb hit enemy 7b586e9160cb9354717d9f93457a5a7f in the back for 50 (enemy HP 50)", "time": "2026-12-12T12:15:31.458082296Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 killed enemy 7d2c2f3a8c8c2e5c3fe8f206219b74bf, +1 points (total 2)", "time": "2026-12-12T12:15:31.458292599Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 path limited to 7/8 steps: cell [640 727] is taken by another mouse", "time": "2026-12-12T12:15:31.46542523Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 hit enemy 7b586e9160cb9354717d9f93457a5a7f in the front for 20 (enemy HP 30)", "time": "2026-12-12T12:15:32.957540419Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf hit enemy 2a30a8663d189d798acfbf7fb8f3757f in the side for 30 (enemy HP 50)", "time": "2026-12-12T12:15:32.957545654Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c hit enemy 2a30a8663d189d798acfbf7fb8f3757f in the front for 20 (enemy HP 30)", "time": "2026-12-12T12:15:34.457506424Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed hit enemy 107d8132b4b28f51e99975908d1ee196 in the back for 50 (enemy HP 50)", "time": "2026-12-12T12:15:35.9574335Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb hit enemy 2a30a8663d189d798acfbf7fb8f3757f in the side for 30 (enemy HP 0)", "time": "2026-12-12T12:15:37.456415586Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb killed enemy 2a30a8663d189d798acfbf7fb8f3757f, +1 points (total 3)", "time": "2026-12-12T12:15:37.456736511Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 hit enemy 107d8132b4b28f51e99975908d1ee196 in the back for 50 (enemy HP 0)", "time": "2026-12-12T12:15:38.956671986Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 killed enemy 107d8132b4b28f51e99975908d1ee196, +1 points (total 4)", "time": "2026-12-12T12:15:38.956855322Z"}

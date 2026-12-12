@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "roundId": "18558-993201",
+  "turnsPlayed": 577,
+  "enabledFlags": [
+    "DATS_CARRIER_GUARD",
+    "DATS_EXIT_ZONE",
+    "DATS_SKIP_EMPTY_POST",
+    "DATS_FACE_THREAT",
+    "DATS_NAV_KNOWN"
+  ],
+  "errorsByType": {},
+  "invalidOrders": 0,
+  "truncatedByReason": {},
+  "mouseDeaths": [],
+  "requestLatencyMsAverage": 37.79,
+  "requestLatencyMsMax": 344.0,
+  "skippedTurns": 0
+}

@@ -1,0 +1,849 @@
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 move truncated at [650 733]: wall (3/4 steps)", "time": "2026-12-12T12:15:04.451437139Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 path limited to 1/3 steps: cell [650 731] is taken by another mouse", "time": "2026-12-12T12:15:04.457767462Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 hit enemy ed81008039fe1a1b6c02e80ea669330a in the side for 30 (enemy HP 70)", "time": "2026-12-12T12:15:19.458195002Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c path limited to 2/3 steps: cell [649 725] is taken by another mouse", "time": "2026-12-12T12:15:19.464786642Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 hit enemy 428d8f7341d9ef9c0c1a78cbe5304f94 in the back for 50 (enemy HP 50)", "time": "2026-12-12T12:15:20.958993149Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c hit enemy 7d2c2f3a8c8c2e5c3fe8f206219b74bf in the front for 20 (enemy HP 80)", "time": "2026-12-12T12:15:22.461311779Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 was hit in the back for 50 from [647 725] (HP 50)", "time": "2026-12-12T12:15:23.95676933Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 hit enemy 6af468c4755cb31583ba1b1c5ad38d84 in the side for 30 (enemy HP 20)", "time": "2026-12-12T12:15:25.458079213Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb hit enemy 625863a08768678c1c004b492e811b2a in the back for 50 (enemy HP 0)", "time": "2026-12-12T12:15:25.458084867Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb killed enemy 625863a08768678c1c004b492e811b2a, +1 points (total 1)", "time": "2026-12-12T12:15:25.458725401Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf hit enemy e6f4b488ba130f4420094965e34d8a82 in the back for 50 (enemy HP 50)", "time": "2026-12-12T12:15:26.957700547Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb path limited to 3/5 steps: cell [644 729] is taken by another mouse", "time": "2026-12-12T12:15:26.965268443Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c hit enemy 7d2c2f3a8c8c2e5c3fe8f206219b74bf in the side for 30 (enemy HP 50)", "time": "2026-12-12T12:15:28.457209217Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed hit enemy 7d2c2f3a8c8c2e5c3fe8f206219b74bf in the side for 30 (enemy HP 20)", "time": "2026-12-12T12:15:29.954650218Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb path limited to 7/8 steps: cell [642 727] is taken by another mouse", "time": "2026-12-12T12:15:29.963079204Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c was hit in the front for 20 from [640 727] (HP 80)", "time": "2026-12-12T12:15:31.457911118Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 hit enemy 2a30a8663d189d798acfbf7fb8f3757f in the front for 20 (enemy HP 80)", "time": "2026-12-12T12:15:31.458076093Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 hit enemy 7d2c2f3a8c8c2e5c3fe8f206219b74bf in the side for 30 (enemy HP 0)", "time": "2026-12-12T12:15:31.458079415Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb hit enemy 7b586e9160cb9354717d9f93457a5a7f in the back for 50 (enemy HP 50)", "time": "2026-12-12T12:15:31.458082296Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 killed enemy 7d2c2f3a8c8c2e5c3fe8f206219b74bf, +1 points (total 2)", "time": "2026-12-12T12:15:31.458292599Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 path limited to 7/8 steps: cell [640 727] is taken by another mouse", "time": "2026-12-12T12:15:31.46542523Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 hit enemy 7b586e9160cb9354717d9f93457a5a7f in the front for 20 (enemy HP 30)", "time": "2026-12-12T12:15:32.957540419Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf hit enemy 2a30a8663d189d798acfbf7fb8f3757f in the side for 30 (enemy HP 50)", "time": "2026-12-12T12:15:32.957545654Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c hit enemy 2a30a8663d189d798acfbf7fb8f3757f in the front for 20 (enemy HP 30)", "time": "2026-12-12T12:15:34.457506424Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed hit enemy 107d8132b4b28f51e99975908d1ee196 in the back for 50 (enemy HP 50)", "time": "2026-12-12T12:15:35.9574335Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb hit enemy 2a30a8663d189d798acfbf7fb8f3757f in the side for 30 (enemy HP 0)", "time": "2026-12-12T12:15:37.456415586Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb killed enemy 2a30a8663d189d798acfbf7fb8f3757f, +1 points (total 3)", "time": "2026-12-12T12:15:37.456736511Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 hit enemy 107d8132b4b28f51e99975908d1ee196 in the back for 50 (enemy HP 0)", "time": "2026-12-12T12:15:38.956671986Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 killed enemy 107d8132b4b28f51e99975908d1ee196, +1 points (total 4)", "time": "2026-12-12T12:15:38.956855322Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 hit enemy 7b586e9160cb9354717d9f93457a5a7f in the side for 30 (enemy HP 0)", "time": "2026-12-12T12:15:41.954625393Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 was hit in the back for 50 from [645 725] (HP 0)", "time": "2026-12-12T12:15:41.95471979Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 killed enemy 7b586e9160cb9354717d9f93457a5a7f, +1 points (total 5)", "time": "2026-12-12T12:15:41.954885184Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 was killed by a hit", "time": "2026-12-12T12:15:41.954915679Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 died at [645 726]", "time": "2026-12-12T12:15:41.954917473Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed was hit in the back for 50 from [643 728] (HP 50)", "time": "2026-12-12T12:15:43.454001285Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed was hit in the side for 30 from [644 729] (HP 20)", "time": "2026-12-12T12:15:43.454003552Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 was hit in the back for 50 from [642 729] (HP 50)", "time": "2026-12-12T12:15:44.960628793Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed was hit in the back for 50 from [643 728] (HP 0)", "time": "2026-12-12T12:15:53.957244153Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed was killed by a hit", "time": "2026-12-12T12:15:53.957471898Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed died at [643 729]", "time": "2026-12-12T12:15:53.957474683Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb was hit in the back for 50 from [640 729] (HP 50)", "time": "2026-12-12T12:15:56.967541771Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb was hit in the back for 50 from [640 729] (HP 0)", "time": "2026-12-12T12:16:14.965288312Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb was killed by a hit", "time": "2026-12-12T12:16:14.9654843Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb died at [640 730]", "time": "2026-12-12T12:16:14.965487185Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 was hit in the side for 30 from [643 730] (HP 20)", "time": "2026-12-12T12:16:19.454449274Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 was hit in the front for 20 from [642 731] (HP 0)", "time": "2026-12-12T12:16:19.454454114Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 was killed by a hit", "time": "2026-12-12T12:16:19.454637466Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 died at [642 730]", "time": "2026-12-12T12:16:19.454640242Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf was hit in the back for 50 from [638 727] (HP 50)", "time": "2026-12-12T12:16:53.954387246Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf was hit in the back for 50 from [638 727] (HP 0)", "time": "2026-12-12T12:16:56.955906798Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf was killed by a hit", "time": "2026-12-12T12:16:56.956004729Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf died at [637 727]", "time": "2026-12-12T12:16:56.956006583Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c was hit in the back for 50 from [635 720] (HP 30)", "time": "2026-12-12T12:18:53.955614281Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c was hit in the side for 30 from [636 719] (HP 0)", "time": "2026-12-12T12:18:53.955617148Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c was killed by a hit", "time": "2026-12-12T12:18:53.955879817Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c died at [635 719]", "time": "2026-12-12T12:18:53.955881975Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 was hit in the back for 50 from [634 719] (HP 50)", "time": "2026-12-12T12:19:14.959816018Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 was hit in the back for 50 from [634 719] (HP 0)", "time": "2026-12-12T12:19:17.964045126Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 was killed by a hit", "time": "2026-12-12T12:19:17.964235091Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 died at [633 719]", "time": "2026-12-12T12:19:17.964238305Z"}
+{"message": "trip lost 7 mice — points penalty -1 (0.5% each)", "time": "2026-12-12T12:19:17.982495198Z"}
+{"message": "no mice left in the maze — the squad respawns in 5 turn(s)", "time": "2026-12-12T12:19:17.982497171Z"}
+{"message": "no mice left in the maze — respawned 7 in respawn room 294", "time": "2026-12-12T12:19:25.471941125Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:19:41.944567524Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:19:41.944570376Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:19:41.9445729Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:19:41.944575503Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:19:41.944577443Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:19:41.944579482Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:19:41.944585361Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:19:43.445335657Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:19:43.445338205Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:19:43.44534093Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:19:43.445344357Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:19:43.445346679Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:19:43.445348572Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:19:43.445356482Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:19:44.945668726Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:19:44.945670621Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:19:44.945672101Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:19:44.945674061Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:19:44.945675508Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:19:44.945676914Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:19:44.945678209Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:19:46.445668706Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:19:46.445673753Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:19:46.445676894Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:19:46.445683353Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:19:46.445686788Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:19:46.445690158Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:19:46.445693621Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:19:47.944648794Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:19:47.944651311Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:19:47.944653273Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:19:47.94465471Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:19:47.944655992Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:19:47.944657407Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:19:47.944681268Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:19:49.445487601Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:19:49.445490555Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:19:49.445492599Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:19:49.445495011Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:19:49.445497213Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:19:49.445499702Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:19:49.445505313Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:19:50.945136603Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:19:50.945138579Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:19:50.945140066Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:19:50.94514221Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:19:50.945143863Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:19:50.945145429Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:19:50.945150452Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:19:52.44486357Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:19:52.444864824Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:19:52.44486676Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:19:52.444867931Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:19:52.444869014Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:19:52.444870023Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:19:52.444873553Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:19:53.944965981Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:19:53.944967432Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:19:53.94496873Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:19:53.944969945Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:19:53.944970955Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:19:53.944972334Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:19:53.944990347Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 died from overstaying in the spawn", "time": "2026-12-12T12:19:55.444119352Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 died at [376 13]", "time": "2026-12-12T12:19:55.444128696Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb died from overstaying in the spawn", "time": "2026-12-12T12:19:55.444132041Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb died at [376 12]", "time": "2026-12-12T12:19:55.444133011Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c died from overstaying in the spawn", "time": "2026-12-12T12:19:55.444134481Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c died at [376 14]", "time": "2026-12-12T12:19:55.444135451Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf died from overstaying in the spawn", "time": "2026-12-12T12:19:55.444181564Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf died at [378 13]", "time": "2026-12-12T12:19:55.444182798Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 died from overstaying in the spawn", "time": "2026-12-12T12:19:55.444183873Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 died at [377 13]", "time": "2026-12-12T12:19:55.444184898Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 died from overstaying in the spawn", "time": "2026-12-12T12:19:55.444186061Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 died at [377 14]", "time": "2026-12-12T12:19:55.444186951Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed died from overstaying in the spawn", "time": "2026-12-12T12:19:55.444188664Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed died at [378 12]", "time": "2026-12-12T12:19:55.444193083Z"}
+{"message": "trip lost 7 mice — points penalty -1 (0.5% each)", "time": "2026-12-12T12:19:55.470542613Z"}
+{"message": "no mice left in the maze — the squad respawns in 5 turn(s)", "time": "2026-12-12T12:19:55.470544186Z"}
+{"message": "no mice left in the maze — respawned 7 in respawn room 315", "time": "2026-12-12T12:20:03.000218245Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:20:19.445431783Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:20:19.445440203Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:20:19.44544252Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:20:19.445444898Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:20:19.445446874Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:20:19.44544855Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:20:19.445450341Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:20:20.944663428Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:20:20.944669677Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:20:20.944671268Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:20:20.94467272Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:20:20.944674521Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:20:20.944676795Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:20:20.944678333Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:20:22.445356608Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:20:22.445359429Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:20:22.445360741Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:20:22.445362293Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:20:22.445363994Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:20:22.445366329Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:20:22.445367729Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:20:23.945494987Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:20:23.945498288Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:20:23.945499198Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:20:23.945500937Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:20:23.945502418Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:20:23.945503841Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:20:23.945506069Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:20:25.444560124Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:20:25.44456441Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:20:25.444565527Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:20:25.444566799Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:20:25.444573814Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:20:25.44457542Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:20:25.444576486Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:20:26.945157418Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:20:26.945161982Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:20:26.945163453Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:20:26.945165411Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:20:26.945166841Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:20:26.945168094Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:20:26.945169226Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:20:28.44561742Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:20:28.445627167Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:20:28.445635983Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:20:28.445638331Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:20:28.44564045Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:20:28.445642169Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:20:28.445644373Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:20:29.945004236Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:20:29.945022776Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:20:29.945024488Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:20:29.945025925Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:20:29.945027621Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:20:29.945028798Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:20:29.945029898Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:20:31.446880807Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:20:31.446890155Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:20:31.446893523Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:20:31.446907747Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:20:31.446910932Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:20:31.446913511Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:20:31.446916235Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 died from overstaying in the spawn", "time": "2026-12-12T12:20:32.94584957Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 died at [504 20]", "time": "2026-12-12T12:20:32.945856264Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb died from overstaying in the spawn", "time": "2026-12-12T12:20:32.945861758Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb died at [505 20]", "time": "2026-12-12T12:20:32.94586305Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c died from overstaying in the spawn", "time": "2026-12-12T12:20:32.945864425Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c died at [504 24]", "time": "2026-12-12T12:20:32.945865358Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf died from overstaying in the spawn", "time": "2026-12-12T12:20:32.945866756Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf died at [504 22]", "time": "2026-12-12T12:20:32.945867807Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 died from overstaying in the spawn", "time": "2026-12-12T12:20:32.945869541Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 died at [505 18]", "time": "2026-12-12T12:20:32.945870591Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 died from overstaying in the spawn", "time": "2026-12-12T12:20:32.945872091Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 died at [504 19]", "time": "2026-12-12T12:20:32.94594658Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed died from overstaying in the spawn", "time": "2026-12-12T12:20:32.945953715Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed died at [503 19]", "time": "2026-12-12T12:20:32.945955257Z"}
+{"message": "trip lost 7 mice — points penalty -1 (0.5% each)", "time": "2026-12-12T12:20:32.974529471Z"}
+{"message": "no mice left in the maze — the squad respawns in 5 turn(s)", "time": "2026-12-12T12:20:32.974531621Z"}
+{"message": "no mice left in the maze — respawned 7 in respawn room 45", "time": "2026-12-12T12:20:40.481259449Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:20:56.944000428Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:20:56.944002773Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:20:56.944005008Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:20:56.944006488Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:20:56.944007593Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:20:56.944008891Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:20:56.944013133Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:20:58.445569657Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:20:58.445577927Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:20:58.445580588Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:20:58.445582938Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:20:58.445584823Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:20:58.445586586Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:20:58.445593873Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:20:59.9452042Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:20:59.94520672Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:20:59.945208617Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:20:59.945210597Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:20:59.945212233Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:20:59.945213776Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:20:59.945215401Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:21:01.44548316Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:21:01.445486849Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:21:01.445488389Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:21:01.445490506Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:21:01.44549203Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:21:01.445493538Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:21:01.445495208Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:21:02.945021221Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:21:02.945023577Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:21:02.945025871Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:21:02.945027771Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:21:02.945029939Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:21:02.945032713Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:21:02.945050664Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:21:04.444920754Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:21:04.444922887Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:21:04.444925612Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:21:04.444927666Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:21:04.444929224Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:21:04.444931523Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:21:04.444947158Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:21:05.94618918Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:21:05.946196427Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:21:05.946197447Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:21:05.946199301Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:21:05.946200413Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:21:05.946201215Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:21:05.946202283Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:21:07.444931266Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:21:07.444936162Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:21:07.444937661Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:21:07.444939927Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:21:07.444941611Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:21:07.44494288Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:21:07.444951004Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:21:08.944757503Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:21:08.944765196Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:21:08.944766268Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:21:08.944768184Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:21:08.944769465Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:21:08.944770766Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:21:08.944771696Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 died from overstaying in the spawn", "time": "2026-12-12T12:21:10.44441026Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 died at [715 670]", "time": "2026-12-12T12:21:10.444423718Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb died from overstaying in the spawn", "time": "2026-12-12T12:21:10.444429799Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb died at [715 669]", "time": "2026-12-12T12:21:10.444431267Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c died from overstaying in the spawn", "time": "2026-12-12T12:21:10.444432864Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c died at [713 669]", "time": "2026-12-12T12:21:10.444434719Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf died from overstaying in the spawn", "time": "2026-12-12T12:21:10.444436325Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf died at [716 669]", "time": "2026-12-12T12:21:10.4444378Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 died from overstaying in the spawn", "time": "2026-12-12T12:21:10.444439277Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 died at [715 668]", "time": "2026-12-12T12:21:10.44444096Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 died from overstaying in the spawn", "time": "2026-12-12T12:21:10.444442313Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 died at [716 670]", "time": "2026-12-12T12:21:10.444443481Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed died from overstaying in the spawn", "time": "2026-12-12T12:21:10.444444633Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed died at [714 668]", "time": "2026-12-12T12:21:10.44444633Z"}
+{"message": "trip lost 7 mice — points penalty -1 (0.5% each)", "time": "2026-12-12T12:21:10.479304247Z"}
+{"message": "no mice left in the maze — the squad respawns in 5 turn(s)", "time": "2026-12-12T12:21:10.47930633Z"}
+{"message": "no mice left in the maze — respawned 7 in respawn room 22", "time": "2026-12-12T12:21:17.967515105Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:21:34.446149665Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:21:34.446157059Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:21:34.446158413Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:21:34.446159897Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:21:34.446161185Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:21:34.446162576Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:21:34.446164204Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:21:35.946543353Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:21:35.946560104Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:21:35.946562791Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:21:35.946565897Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:21:35.946567853Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:21:35.946569637Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:21:35.94657209Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:21:37.444832188Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:21:37.444834978Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:21:37.444836355Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:21:37.444837621Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:21:37.444838872Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:21:37.444840111Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:21:37.444841177Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:21:38.946509529Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:21:38.946512325Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:21:38.946515016Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:21:38.946516743Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:21:38.94651821Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:21:38.946521368Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:21:38.946523625Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:21:40.445254998Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:21:40.445261567Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:21:40.44526295Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:21:40.44526475Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:21:40.445266811Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:21:40.445267947Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:21:40.445269267Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:21:41.946160992Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:21:41.946172682Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:21:41.946175268Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:21:41.946178041Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:21:41.946180162Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:21:41.946183064Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:21:41.946186074Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:21:43.445981127Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:21:43.445987406Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:21:43.445988755Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:21:43.44599055Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:21:43.445991904Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:21:43.445993193Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:21:43.446000666Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:21:44.945037698Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:21:44.945039662Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:21:44.945043252Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:21:44.945044873Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:21:44.945046067Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:21:44.945047326Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:21:44.945048382Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:21:46.444917977Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:21:46.444919824Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:21:46.444921465Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:21:46.444922811Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:21:46.444923728Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:21:46.444925Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:21:46.444926158Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 died from overstaying in the spawn", "time": "2026-12-12T12:21:47.945439747Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 died at [785 546]", "time": "2026-12-12T12:21:47.945454063Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb died from overstaying in the spawn", "time": "2026-12-12T12:21:47.945456026Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb died at [786 548]", "time": "2026-12-12T12:21:47.945458325Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c died from overstaying in the spawn", "time": "2026-12-12T12:21:47.945460255Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c died at [785 548]", "time": "2026-12-12T12:21:47.945461191Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf died from overstaying in the spawn", "time": "2026-12-12T12:21:47.945462878Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf died at [787 547]", "time": "2026-12-12T12:21:47.945464004Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 died from overstaying in the spawn", "time": "2026-12-12T12:21:47.945464956Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 died at [784 547]", "time": "2026-12-12T12:21:47.945465961Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 died from overstaying in the spawn", "time": "2026-12-12T12:21:47.945467153Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 died at [787 548]", "time": "2026-12-12T12:21:47.945468309Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed died from overstaying in the spawn", "time": "2026-12-12T12:21:47.94546924Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed died at [787 546]", "time": "2026-12-12T12:21:47.945469979Z"}
+{"message": "trip lost 7 mice — points penalty -1 (0.5% each)", "time": "2026-12-12T12:21:47.973997293Z"}
+{"message": "no mice left in the maze — the squad respawns in 5 turn(s)", "time": "2026-12-12T12:21:47.973999386Z"}
+{"message": "no mice left in the maze — respawned 7 in respawn room 299", "time": "2026-12-12T12:21:55.467809079Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:22:11.946663117Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:22:11.946678781Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:22:11.946683545Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:22:11.946688074Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:22:11.946691573Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:22:11.946695129Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:22:11.946698925Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:22:13.446261814Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:22:13.446271326Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:22:13.446273766Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:22:13.446276531Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:22:13.446285849Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:22:13.446287641Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:22:13.446289478Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:22:14.944557916Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:22:14.944564808Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:22:14.944566306Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:22:14.944567751Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:22:14.944573113Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:22:14.944575651Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:22:14.944576861Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:22:16.445795435Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:22:16.445812805Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:22:16.445815023Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:22:16.445816935Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:22:16.445818436Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:22:16.445820944Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:22:16.445823557Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:22:17.947250132Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:22:17.947264125Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:22:17.947268812Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:22:17.94727353Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:22:17.947277729Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:22:17.947281829Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:22:17.947285869Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:22:19.445709916Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:22:19.445720003Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:22:19.445722586Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:22:19.445724606Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:22:19.445738889Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:22:19.445741525Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:22:19.445743451Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:22:20.945040418Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:22:20.945048252Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:22:20.94505007Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:22:20.945051769Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:22:20.945053925Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:22:20.945054914Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:22:20.945056025Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:22:22.444859928Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:22:22.444870641Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:22:22.444872682Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:22:22.44487522Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:22:22.444877075Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:22:22.444878877Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:22:22.444881037Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:22:23.946565318Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:22:23.946569771Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:22:23.946571919Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:22:23.946574209Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:22:23.946576099Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:22:23.946578991Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:22:23.946585503Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 died from overstaying in the spawn", "time": "2026-12-12T12:22:25.444445613Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 died at [404 11]", "time": "2026-12-12T12:22:25.444456629Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb died from overstaying in the spawn", "time": "2026-12-12T12:22:25.444460017Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb died at [404 12]", "time": "2026-12-12T12:22:25.444461723Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c died from overstaying in the spawn", "time": "2026-12-12T12:22:25.444462973Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c died at [405 12]", "time": "2026-12-12T12:22:25.444464302Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf died from overstaying in the spawn", "time": "2026-12-12T12:22:25.444465956Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf died at [405 11]", "time": "2026-12-12T12:22:25.444470363Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 died from overstaying in the spawn", "time": "2026-12-12T12:22:25.444471776Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 died at [405 13]", "time": "2026-12-12T12:22:25.444473597Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 died from overstaying in the spawn", "time": "2026-12-12T12:22:25.444475058Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 died at [406 11]", "time": "2026-12-12T12:22:25.444476357Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed died from overstaying in the spawn", "time": "2026-12-12T12:22:25.444481003Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed died at [405 14]", "time": "2026-12-12T12:22:25.444482017Z"}
+{"message": "no mice left in the maze — the squad respawns in 5 turn(s)", "time": "2026-12-12T12:22:25.464984368Z"}
+{"message": "no mice left in the maze — respawned 7 in respawn room 262", "time": "2026-12-12T12:22:32.976111658Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 was hit in the back, blocked by immunity or the spawn, for 0 from [189 84] (HP 100)", "time": "2026-12-12T12:22:37.456350901Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:22:49.444856868Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:22:49.444862396Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:22:49.444863753Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:22:49.444865497Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:22:49.444866603Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:22:49.444868558Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 90)", "time": "2026-12-12T12:22:49.444869783Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:22:50.946071155Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:22:50.946081483Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:22:50.94608403Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:22:50.946087019Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:22:50.94608893Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:22:50.946091485Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 80)", "time": "2026-12-12T12:22:50.946093299Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:22:52.445669218Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:22:52.445672709Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:22:52.445674289Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:22:52.445676735Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:22:52.445678158Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:22:52.445679764Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 70)", "time": "2026-12-12T12:22:52.445681188Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 was hit in the back, blocked by immunity or the spawn, for 0 from [189 84] (HP 70)", "time": "2026-12-12T12:22:52.455759699Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:22:53.944857134Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:22:53.944859262Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:22:53.944861141Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:22:53.944865647Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:22:53.944866746Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:22:53.944868282Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 60)", "time": "2026-12-12T12:22:53.944869645Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:22:55.446562301Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:22:55.446573797Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:22:55.446576694Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:22:55.446580314Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:22:55.446583161Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:22:55.446586415Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 50)", "time": "2026-12-12T12:22:55.446588967Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:22:56.945029979Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:22:56.945035401Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:22:56.945037014Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:22:56.945038998Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:22:56.945040678Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:22:56.945042427Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 40)", "time": "2026-12-12T12:22:56.945044182Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:22:58.444633695Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:22:58.444639078Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:22:58.444640548Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:22:58.444642853Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:22:58.444644556Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:22:58.444646208Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 30)", "time": "2026-12-12T12:22:58.444647673Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:22:59.9445679Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:22:59.944571854Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:22:59.944573637Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:22:59.944575624Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:22:59.94457677Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:22:59.944577884Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 20)", "time": "2026-12-12T12:22:59.944579275Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:23:01.445843228Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:23:01.44585392Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:23:01.445855667Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:23:01.445858846Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:23:01.445860855Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:23:01.445862396Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed took 10 spawn damage for overstaying (HP 10)", "time": "2026-12-12T12:23:01.445863769Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 died from overstaying in the spawn", "time": "2026-12-12T12:23:02.94635635Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 died at [190 81]", "time": "2026-12-12T12:23:02.946372577Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb died from overstaying in the spawn", "time": "2026-12-12T12:23:02.946380404Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb died at [189 80]", "time": "2026-12-12T12:23:02.946382307Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c died from overstaying in the spawn", "time": "2026-12-12T12:23:02.946383943Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c died at [190 80]", "time": "2026-12-12T12:23:02.946385268Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf died from overstaying in the spawn", "time": "2026-12-12T12:23:02.946387641Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf died at [190 79]", "time": "2026-12-12T12:23:02.946388905Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 died from overstaying in the spawn", "time": "2026-12-12T12:23:02.946390928Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 died at [189 83]", "time": "2026-12-12T12:23:02.946392153Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 died from overstaying in the spawn", "time": "2026-12-12T12:23:02.94639351Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 died at [189 82]", "time": "2026-12-12T12:23:02.946545435Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed died from overstaying in the spawn", "time": "2026-12-12T12:23:02.946548114Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed died at [189 81]", "time": "2026-12-12T12:23:02.946549579Z"}
+{"message": "no mice left in the maze — the squad respawns in 5 turn(s)", "time": "2026-12-12T12:23:02.994541418Z"}
+{"message": "no mice left in the maze — respawned 7 in respawn room 169", "time": "2026-12-12T12:23:10.471898717Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 dash missed enemy c86085e2658abe5ed150d01ef884959f: the target at [61 588] is not right in front of the head at [61 594]", "time": "2026-12-12T12:23:13.460926909Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c hit enemy c86085e2658abe5ed150d01ef884959f in the side for 30 (enemy HP 0)", "time": "2026-12-12T12:23:14.955302007Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c killed enemy c86085e2658abe5ed150d01ef884959f, +1 points (total 1)", "time": "2026-12-12T12:23:14.955548287Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf gave up its spawn immunity by attacking", "time": "2026-12-12T12:23:17.954605238Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed gave up its spawn immunity by attacking", "time": "2026-12-12T12:23:17.954615936Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf hit enemy 78b874ca4016bbba0c441fe28b35d5a4 in the side for 30 (enemy HP 40)", "time": "2026-12-12T12:23:17.954886139Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed hit enemy 78b874ca4016bbba0c441fe28b35d5a4 in the front for 20 (enemy HP 20)", "time": "2026-12-12T12:23:17.954889094Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf move truncated at [60 595]: cannot enter respawn room 169 from the maze (3/4 steps)", "time": "2026-12-12T12:23:19.455661513Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf was hit in the side for 30 from [61 591] (HP 70)", "time": "2026-12-12T12:23:19.459877017Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed was hit in the side for 30 from [62 595] (HP 70)", "time": "2026-12-12T12:23:20.953604541Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed move truncated at [60 595]: cannot enter respawn room 169 from the maze (2/8 steps)", "time": "2026-12-12T12:23:22.45262749Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 gave up its spawn immunity by attacking", "time": "2026-12-12T12:23:22.456851042Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 hit enemy 78b874ca4016bbba0c441fe28b35d5a4 in the front for 20 (enemy HP 0)", "time": "2026-12-12T12:23:22.457279354Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed was hit in the side for 30 from [63 594] (HP 40)", "time": "2026-12-12T12:23:22.45744652Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 killed enemy 78b874ca4016bbba0c441fe28b35d5a4, +1 points (total 2)", "time": "2026-12-12T12:23:22.457506395Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf hit enemy acaa77cd1a9160c3877b46e14329fd71 in the back for 50 (enemy HP 20)", "time": "2026-12-12T12:23:23.961303914Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed hit enemy 0dc5f2b03071d095bc1fcf958a76ecc7 in the side for 30 (enemy HP 70)", "time": "2026-12-12T12:23:23.961310357Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf was hit in the back for 50 from [59 592] (HP 20)", "time": "2026-12-12T12:23:23.961384065Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 path limited to 1/3 steps: cell [60 592] is taken by another mouse", "time": "2026-12-12T12:23:23.965695482Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb hit enemy acaa77cd1a9160c3877b46e14329fd71 in the front for 20 (enemy HP 0)", "time": "2026-12-12T12:23:25.458710226Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb killed enemy acaa77cd1a9160c3877b46e14329fd71, +1 points (total 3)", "time": "2026-12-12T12:23:25.458950567Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 path limited to 2/3 steps: cell [60 590] is taken by another mouse", "time": "2026-12-12T12:23:25.463210899Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed was hit in the front for 20 from [59 588] (HP 20)", "time": "2026-12-12T12:23:28.457940802Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb move truncated at [57 589]: cannot enter respawn room 170 from the maze (1/2 steps)", "time": "2026-12-12T12:23:29.955179028Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 hit enemy ae0552c9dd975c6d179572334554f07c in the side for 30 (enemy HP 40)", "time": "2026-12-12T12:23:29.960176665Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed hit enemy ae0552c9dd975c6d179572334554f07c in the front for 20 (enemy HP 20)", "time": "2026-12-12T12:23:29.960182825Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf was hit in the side for 30 from [62 593] (HP 0)", "time": "2026-12-12T12:23:29.960200301Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf was killed by a hit", "time": "2026-12-12T12:23:29.960405458Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf died at [62 592]", "time": "2026-12-12T12:23:29.960411218Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed was hit in the front for 20 from [59 588] (HP 0)", "time": "2026-12-12T12:23:31.460630492Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed was hit in the back for 50 from [61 588] (HP 0)", "time": "2026-12-12T12:23:31.460633946Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed was killed by a hit", "time": "2026-12-12T12:23:31.460780905Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed died at [60 588]", "time": "2026-12-12T12:23:31.460783444Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb hit enemy 0dc5f2b03071d095bc1fcf958a76ecc7 in the back for 50 (enemy HP 20)", "time": "2026-12-12T12:23:32.959087761Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 hit enemy 91c2cd58cc708b3f04844aebc87b7f77 in the front for 20 (enemy HP 80)", "time": "2026-12-12T12:23:32.959093514Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 was hit in the back for 50 from [60 586] (HP 50)", "time": "2026-12-12T12:23:37.455907951Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 was hit in the side for 30 from [60 591] (HP 70)", "time": "2026-12-12T12:23:37.455910404Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb path limited to 2/4 steps: cell [60 587] is taken by another mouse", "time": "2026-12-12T12:23:37.460520001Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 path limited to 3/4 steps: cell [60 588] is taken by another mouse", "time": "2026-12-12T12:23:37.460521386Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 was hit in the back for 50 from [60 590] (HP 20)", "time": "2026-12-12T12:23:38.955922329Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb hit enemy 1c7c60b8bcfbeb546b40947e60889c18 in the back for 50 (enemy HP 50)", "time": "2026-12-12T12:23:38.955940669Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 hit enemy 1c7c60b8bcfbeb546b40947e60889c18 in the back for 50 (enemy HP 0)", "time": "2026-12-12T12:23:40.45672359Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 killed enemy 1c7c60b8bcfbeb546b40947e60889c18, +1 points (total 4)", "time": "2026-12-12T12:23:40.456855498Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c was hit in the back for 50 from [53 579] (HP 50)", "time": "2026-12-12T12:23:41.953828306Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 hit enemy 3efc4f39f4966f939069c0c160567c62 in the side for 30 (enemy HP 70)", "time": "2026-12-12T12:23:41.953922249Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 path limited to 0/1 steps: cell [53 579] is taken by another mouse", "time": "2026-12-12T12:23:41.959008059Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 path limited to 7/8 steps: cell [60 588] is taken by another mouse", "time": "2026-12-12T12:23:41.959009465Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c was hit in the back for 50 from [53 578] (HP 0)", "time": "2026-12-12T12:23:43.455305521Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 was hit in the side for 30 from [59 587] (HP 0)", "time": "2026-12-12T12:23:43.455311062Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb was hit in the side for 30 from [62 589] (HP 70)", "time": "2026-12-12T12:23:43.455314095Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 hit enemy 8be341c781a8646f69a91e4a7e956e75 in the side for 30 (enemy HP 70)", "time": "2026-12-12T12:23:43.45533194Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c was killed by a hit", "time": "2026-12-12T12:23:43.455511506Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c died at [53 577]", "time": "2026-12-12T12:23:43.455514006Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 was killed by a hit", "time": "2026-12-12T12:23:43.455515874Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 died at [60 587]", "time": "2026-12-12T12:23:43.455518724Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb path limited to 0/1 steps: cell [62 589] is taken by another mouse", "time": "2026-12-12T12:23:43.459923067Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 was hit in the back for 50 from [62 594] (HP 0)", "time": "2026-12-12T12:23:44.958397663Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb hit enemy 951cd1e1b595c430b899b45da3fae540 in the side for 30 (enemy HP 70)", "time": "2026-12-12T12:23:44.958402591Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 was killed by a hit", "time": "2026-12-12T12:23:44.95853122Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 died at [63 594]", "time": "2026-12-12T12:23:44.958533599Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 path limited to 7/8 steps: cell [60 589] is taken by another mouse", "time": "2026-12-12T12:23:46.471791403Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 hit enemy b04f066ed73588366e27e544e7e6f394 in the side for 30 (enemy HP 70)", "time": "2026-12-12T12:23:49.455097276Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb dash missed enemy 3efc4f39f4966f939069c0c160567c62: the target at [61 593] is not right in front of the head at [62 592]", "time": "2026-12-12T12:23:55.456187899Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 hit enemy b04f066ed73588366e27e544e7e6f394 in the side for 30 (enemy HP 40)", "time": "2026-12-12T12:23:55.45631385Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 was hit in the side for 30 from [61 593] (HP 70)", "time": "2026-12-12T12:23:55.456590231Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb hit enemy 2caa46606e1f364bb8caa3b5745a51e9 in the front for 20 (enemy HP 80)", "time": "2026-12-12T12:24:01.458727632Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 hit enemy 59e6b1cb71a5568efaa40509e2b128e1 in the back for 50 (enemy HP 50)", "time": "2026-12-12T12:24:01.458731621Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 path limited to 6/8 steps: cell [59 585] is taken by another mouse", "time": "2026-12-12T12:24:07.454288892Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 dash missed enemy 6ccad3e63ecdb9e78c176dad77f8e336: the target at [58 584] is not right in front of the head at [59 586]", "time": "2026-12-12T12:24:07.454706125Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb dash missed enemy b1f4cb1c24f5265ec1a009950bfe3626: the target at [67 598] is not right in front of the head at [69 602]", "time": "2026-12-12T12:24:19.464274372Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 dash missed enemy b1f4cb1c24f5265ec1a009950bfe3626: the target at [67 598] is not right in front of the head at [68 603]", "time": "2026-12-12T12:24:19.464278251Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 was hit in the back for 50 from [67 603] (HP 20)", "time": "2026-12-12T12:24:20.956740268Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 path limited to 0/1 steps: cell [67 603] is taken by another mouse", "time": "2026-12-12T12:24:20.959299598Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 was hit in the side for 30 from [68 602] (HP 0)", "time": "2026-12-12T12:24:22.457747Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 was killed by a hit", "time": "2026-12-12T12:24:22.457928076Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 died at [68 603]", "time": "2026-12-12T12:24:22.45793114Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb path limited to 4/5 steps: cell [65 597] is taken by another mouse", "time": "2026-12-12T12:24:25.456723093Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb dash missed enemy b1f4cb1c24f5265ec1a009950bfe3626: the target at [64 597] is not right in front of the head at [65 598]", "time": "2026-12-12T12:24:25.456991856Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb was hit in the front for 20 from [61 593] (HP 50)", "time": "2026-12-12T12:24:28.456847506Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb move truncated at [55 585]: cannot enter respawn room 171 from the maze (6/8 steps)", "time": "2026-12-12T12:24:29.954101991Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb was hit in the front for 20 from [58 588] (HP 30)", "time": "2026-12-12T12:24:29.956811672Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb was hit in the side for 30 from [59 589] (HP 0)", "time": "2026-12-12T12:24:29.95681539Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb was killed by a hit", "time": "2026-12-12T12:24:29.9570003Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb died at [58 589]", "time": "2026-12-12T12:24:29.957003233Z"}
+{"message": "trip lost 7 mice — points penalty -1 (0.5% each)", "time": "2026-12-12T12:24:29.973561216Z"}
+{"message": "no mice left in the maze — the squad respawns in 5 turn(s)", "time": "2026-12-12T12:24:29.973562918Z"}
+{"message": "no mice left in the maze — respawned 7 in respawn room 361", "time": "2026-12-12T12:24:37.472262778Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed move truncated at [736 185]: wall (0/1 steps)", "time": "2026-12-12T12:24:38.95399269Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed move truncated at [738 186]: wall (3/4 steps)", "time": "2026-12-12T12:24:40.455453935Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed path limited to 1/3 steps: cell [738 184] is taken by another mouse", "time": "2026-12-12T12:24:40.466716978Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb move truncated at [736 184]: cannot enter respawn room 361 from the maze (0/1 steps)", "time": "2026-12-12T12:24:44.956025043Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf was hit in the side for 30 from [732 186] (HP 70)", "time": "2026-12-12T12:24:52.455520738Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf hit enemy 2e20d8b22e20df300ea2fd676cf07e3a in the side for 30 (enemy HP 70)", "time": "2026-12-12T12:24:55.454602537Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed hit enemy feed004bbd7eb779e018c1dc4b9f168b in the front for 20 (enemy HP 20)", "time": "2026-12-12T12:24:55.454606077Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 hit enemy 2e20d8b22e20df300ea2fd676cf07e3a in the back for 50 (enemy HP 20)", "time": "2026-12-12T12:24:56.955936653Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c hit enemy 44f1d8b38c3c9e0617f9de7efe0f5432 in the side for 30 (enemy HP 70)", "time": "2026-12-12T12:24:58.455440206Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 hit enemy 44f1d8b38c3c9e0617f9de7efe0f5432 in the side for 30 (enemy HP 40)", "time": "2026-12-12T12:24:59.956533095Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb was hit in the side for 30 from [725 179] (HP 70)", "time": "2026-12-12T12:25:01.463269771Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 dash missed enemy 52e68f4382651f065e2b3dd3c0f799e2: the target at [732 187] is not right in front of the head at [729 181]", "time": "2026-12-12T12:25:02.967411124Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c was hit in the front for 20 from [732 187] (HP 80)", "time": "2026-12-12T12:25:02.967545902Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c was hit in the side for 30 from [733 186] (HP 50)", "time": "2026-12-12T12:25:02.967549887Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed was hit in the back for 50 from [723 185] (HP 50)", "time": "2026-12-12T12:25:10.464142337Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 path limited to 0/1 steps: cell [723 185] is taken by another mouse", "time": "2026-12-12T12:25:10.47031812Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 hit enemy cdb88bc4480921f3279bc0ab286ceee7 in the back for 50 (enemy HP 0)", "time": "2026-12-12T12:25:11.958778527Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 killed enemy cdb88bc4480921f3279bc0ab286ceee7, +1 points (total 4)", "time": "2026-12-12T12:25:11.958979633Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 hit enemy 2aa6b4e3eb4261b748a101fe60eec30d in the front for 20 (enemy HP 20)", "time": "2026-12-12T12:25:28.467661398Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb was hit in the back for 50 from [723 194] (HP 20)", "time": "2026-12-12T12:25:29.961414363Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed hit enemy 08663f6fab162fb1568cb098e09970cb in the back for 50 (enemy HP 0)", "time": "2026-12-12T12:25:32.958350364Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed killed enemy 08663f6fab162fb1568cb098e09970cb, +1 points (total 5)", "time": "2026-12-12T12:25:32.958643538Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf hit enemy 079995caa27649800970037e93b1ecac in the side for 30 (enemy HP 0)", "time": "2026-12-12T12:25:35.957781722Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf killed enemy 079995caa27649800970037e93b1ecac, +1 points (total 6)", "time": "2026-12-12T12:25:35.957955402Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf was hit in the front for 20 from [730 197] (HP 50)", "time": "2026-12-12T12:25:37.467913623Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 was hit in the side for 30 from [732 193] (HP 70)", "time": "2026-12-12T12:25:37.467928107Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c hit enemy a0ee2447cd629cf55f312c548c23a29b in the side for 30 (enemy HP 70)", "time": "2026-12-12T12:25:37.46797263Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 hit enemy 91231eb268f590a72e4d5152c1fb1665 in the side for 30 (enemy HP 70)", "time": "2026-12-12T12:25:38.955765435Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf path limited to 0/1 steps: cell [730 197] is taken by another mouse", "time": "2026-12-12T12:25:38.959777386Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c was hit in the back for 50 from [731 197] (HP 0)", "time": "2026-12-12T12:25:40.457963909Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf was hit in the front for 20 from [729 198] (HP 30)", "time": "2026-12-12T12:25:40.457967781Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c was killed by a hit", "time": "2026-12-12T12:25:40.458065106Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c died at [732 197]", "time": "2026-12-12T12:25:40.458066879Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf hit enemy 05b74f4a0579ed66314f00ba3bf8ef96 in the side for 30 (enemy HP 10)", "time": "2026-12-12T12:25:41.95865478Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 hit enemy a0ee2447cd629cf55f312c548c23a29b in the side for 30 (enemy HP 40)", "time": "2026-12-12T12:25:41.958660987Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf was hit in the side for 30 from [727 196] (HP 0)", "time": "2026-12-12T12:25:43.45922942Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf was killed by a hit", "time": "2026-12-12T12:25:43.459289562Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf died at [728 196]", "time": "2026-12-12T12:25:43.459291691Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 was hit in the back for 50 from [736 192] (HP 50)", "time": "2026-12-12T12:26:28.456489643Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 was hit in the side for 30 from [737 191] (HP 20)", "time": "2026-12-12T12:26:28.456495084Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 path limited to 0/1 steps: cell [736 192] is taken by another mouse", "time": "2026-12-12T12:26:28.4610393Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 hit enemy 0d72eb328c87152bebf0ba1e910ac8b5 in the side for 30 (enemy HP 70)", "time": "2026-12-12T12:26:29.958950497Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 hit enemy df29cd39230628daac5488c7f59a5095 in the front for 20 (enemy HP 80)", "time": "2026-12-12T12:26:31.462546657Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 was hit in the front for 20 from [738 189] (HP 0)", "time": "2026-12-12T12:26:32.965271374Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 was killed by a hit", "time": "2026-12-12T12:26:32.965640799Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 died at [738 190]", "time": "2026-12-12T12:26:32.965643931Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 dash missed enemy 83f5c679ad2dc92dd7ec1b2cc0bc115d: the target at [731 199] is not right in front of the head at [732 193]", "time": "2026-12-12T12:27:31.456334377Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 hit enemy 83f5c679ad2dc92dd7ec1b2cc0bc115d in the back for 50 (enemy HP 50)", "time": "2026-12-12T12:27:37.46493098Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 hit enemy 1bca7b54455930625222a180a7122965 in the side for 30 (enemy HP 0)", "time": "2026-12-12T12:27:44.957263576Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 killed enemy 1bca7b54455930625222a180a7122965, +1 points (total 7)", "time": "2026-12-12T12:27:44.957441084Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 hit enemy e01abcb656ae8297a1ab80ffe27b9633 in the back for 50 (enemy HP 0)", "time": "2026-12-12T12:27:50.957935915Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 killed enemy e01abcb656ae8297a1ab80ffe27b9633, +1 points (total 8)", "time": "2026-12-12T12:27:50.958039006Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed died at [674 220]", "time": "2026-12-12T12:27:59.969581524Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed fell into a hatch at [674 220] and died (HP 50 of 100, at or below half max)", "time": "2026-12-12T12:27:59.969583308Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 hit enemy 83f5c679ad2dc92dd7ec1b2cc0bc115d in the back for 50 (enemy HP 0)", "time": "2026-12-12T12:28:01.459289768Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 killed enemy 83f5c679ad2dc92dd7ec1b2cc0bc115d, +1 points (total 9)", "time": "2026-12-12T12:28:01.459617711Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 fell into a hatch at [665 219] and took damage 50 (HP 50/100)", "time": "2026-12-12T12:28:17.964796411Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 at [665 219] picked up from a bag: 4 coins, 1 boots, 1 belt, 1 armor (cheese 0/2, coins 4/5)", "time": "2026-12-12T12:28:17.969523943Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 hit enemy 815ac708adf0b81859a68ca392a9d5e5 in the front for 20 (enemy HP 80)", "time": "2026-12-12T12:28:26.955701643Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 was hit in the side for 30 from [723 203] (HP 40)", "time": "2026-12-12T12:28:34.4625872Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb hit enemy 17d9aa70aec03ac6389ec7ea24f86043 in the front for 20 (enemy HP 80)", "time": "2026-12-12T12:28:38.965425558Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb was hit in the front for 20 from [692 220] (HP 0)", "time": "2026-12-12T12:28:38.965638212Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb was killed by a hit", "time": "2026-12-12T12:28:38.965945361Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb died at [691 220]", "time": "2026-12-12T12:28:38.965949317Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 teleported [721 198] -> [729 192]", "time": "2026-12-12T12:28:52.471884816Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 was hit in the back for 50 from [737 195] (HP 0)", "time": "2026-12-12T12:29:02.955342987Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 was killed by a hit", "time": "2026-12-12T12:29:02.955480384Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 died at [738 195]", "time": "2026-12-12T12:29:02.955482603Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 hit enemy f1d12b5a2ece2a2e24f338d33699f561 in the side for 30 (enemy HP 70)", "time": "2026-12-12T12:33:28.4604077Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 died at [668 215], dropped a bag: 4 coins, 1 boots, 1 belt, 1 armor", "time": "2026-12-12T12:33:40.471586165Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 fell into a hatch at [668 215] and died (HP 50 of 100, at or below half max)", "time": "2026-12-12T12:33:40.471592601Z"}
+{"message": "trip lost 7 mice — points penalty -1 (0.5% each)", "time": "2026-12-12T12:33:40.479701262Z"}
+{"message": "no mice left in the maze — the squad respawns in 5 turn(s)", "time": "2026-12-12T12:33:40.479704124Z"}
+{"message": "no mice left in the maze — respawned 7 in respawn room 264", "time": "2026-12-12T12:33:47.98194471Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 move truncated at [195 79]: cannot enter respawn room 263 from the maze (0/1 steps)", "time": "2026-12-12T12:34:01.452941771Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 was hit in the side for 30 from [195 81] (HP 70)", "time": "2026-12-12T12:34:05.957026694Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb hit enemy 31874e2afc0ddb255d2afacf9b00da0b in the front for 20 (enemy HP 60)", "time": "2026-12-12T12:34:07.455908755Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 dash missed enemy 4e02e0f3d01bc0a2d849c409b575a63d: the target at [196 80] is not right in front of the head at [196 83]", "time": "2026-12-12T12:34:08.956521567Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 was hit in the side for 30 from [196 80] (HP 70)", "time": "2026-12-12T12:34:08.956805136Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 path limited to 0/1 steps: cell [196 80] is taken by another mouse", "time": "2026-12-12T12:34:08.960099355Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 hit enemy 4e02e0f3d01bc0a2d849c409b575a63d in the side for 30 (enemy HP 20)", "time": "2026-12-12T12:34:10.454541689Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf was hit in the back for 50 from [207 76] (HP 50)", "time": "2026-12-12T12:34:11.967181919Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb dash missed enemy 2323a7d935cb1d673971601d4381f464: the target at [194 80] is not right in front of the head at [199 81]", "time": "2026-12-12T12:34:13.46045027Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed hit enemy 4e02e0f3d01bc0a2d849c409b575a63d in the front for 20 (enemy HP 0)", "time": "2026-12-12T12:34:13.460634111Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed killed enemy 4e02e0f3d01bc0a2d849c409b575a63d, +1 points (total 9)", "time": "2026-12-12T12:34:13.460967594Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 was hit in the side for 30 from [193 82] (HP 40)", "time": "2026-12-12T12:34:14.961055401Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 hit enemy cb0259c39d0663035f0ff5a28ace5e4b in the front for 20 (enemy HP 50)", "time": "2026-12-12T12:34:16.469089778Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 hit enemy 6484a4a6d79cc959b4ffe2f4a539dac8 in the side for 30 (enemy HP 30)", "time": "2026-12-12T12:34:16.469094254Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf hit enemy 31874e2afc0ddb255d2afacf9b00da0b in the front for 20 (enemy HP 40)", "time": "2026-12-12T12:34:17.959318148Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 dash truncated at [215 67]: cannot enter respawn room 267 from the maze (6/7 steps)", "time": "2026-12-12T12:34:19.453930568Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 dash missed enemy 9d47d3c5d227c8bd60730976e2672206: the target at [216 67] is not right in front of the head at [215 68]", "time": "2026-12-12T12:34:19.456604104Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 was hit in the front for 20 from [190 84] (HP 20)", "time": "2026-12-12T12:34:19.45664469Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf was hit in the back for 50 from [211 74] (HP 0)", "time": "2026-12-12T12:34:19.457062842Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf was killed by a hit", "time": "2026-12-12T12:34:19.457220239Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf died at [211 73]", "time": "2026-12-12T12:34:19.457223435Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c hit enemy f5ce077523c146e967cee71765b71a4f in the side for 30 (enemy HP 20)", "time": "2026-12-12T12:34:20.956614507Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed hit enemy 2323a7d935cb1d673971601d4381f464 in the side for 30 (enemy HP 20)", "time": "2026-12-12T12:34:20.956619959Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed move truncated at [199 76]: cannot enter respawn room 264 from the maze (5/8 steps)", "time": "2026-12-12T12:34:22.454296049Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 dash missed enemy 19161f2e428878246382a5f9b34e3562: the target at [188 87] is not right in front of the head at [185 90]", "time": "2026-12-12T12:34:22.45859207Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb hit enemy 19161f2e428878246382a5f9b34e3562 in the side for 30 (enemy HP 10)", "time": "2026-12-12T12:34:23.959514303Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 hit enemy 19161f2e428878246382a5f9b34e3562 in the front for 20 (enemy HP 0)", "time": "2026-12-12T12:34:23.959517864Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb killed enemy 19161f2e428878246382a5f9b34e3562, +1 points (total 10)", "time": "2026-12-12T12:34:23.959660347Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c hit enemy 9d47d3c5d227c8bd60730976e2672206 in the side for 30 (enemy HP 70)", "time": "2026-12-12T12:34:26.957943449Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 was hit in the side for 30 from [186 89] (HP 0)", "time": "2026-12-12T12:34:28.457599652Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 was killed by a hit", "time": "2026-12-12T12:34:28.457956745Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 died at [186 90]", "time": "2026-12-12T12:34:28.457959512Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb hit enemy 534d81e3cc7bf4a906994068c2559f5e in the side for 30 (enemy HP 0)", "time": "2026-12-12T12:34:29.958001587Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb killed enemy 534d81e3cc7bf4a906994068c2559f5e, +1 points (total 11)", "time": "2026-12-12T12:34:29.958206741Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 hit enemy 31874e2afc0ddb255d2afacf9b00da0b in the side for 30 (enemy HP 10)", "time": "2026-12-12T12:34:31.456585571Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb path limited to 2/3 steps: cell [180 90] is taken by another mouse", "time": "2026-12-12T12:34:31.460828572Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 dash truncated at [215 67]: cannot enter respawn room 267 from the maze (6/7 steps)", "time": "2026-12-12T12:34:32.952236474Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 path limited to 5/6 steps: cell [216 67] is taken by another mouse", "time": "2026-12-12T12:34:32.955146543Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 dash missed enemy 9d47d3c5d227c8bd60730976e2672206: the target at [216 67] is not right in front of the head at [216 68]", "time": "2026-12-12T12:34:32.955496863Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c hit enemy d3f905649ba0345b0bed10263b9a90e8 in the front for 20 (enemy HP 80)", "time": "2026-12-12T12:34:34.457442037Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb hit enemy b8da63190438838db5d552959fc2e999 in the front for 20 (enemy HP 80)", "time": "2026-12-12T12:34:35.959906165Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed hit enemy 9d47d3c5d227c8bd60730976e2672206 in the side for 30 (enemy HP 40)", "time": "2026-12-12T12:34:35.959918845Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 hit enemy 5258c7824b45c60ef6473879bafc8c33 in the front for 20 (enemy HP 80)", "time": "2026-12-12T12:34:37.457258486Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb was hit in the back for 50 from [183 93] (HP 50)", "time": "2026-12-12T12:34:37.457297709Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb was hit in the side for 30 from [182 92] (HP 20)", "time": "2026-12-12T12:34:37.457302969Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c was hit in the side for 30 from [215 70] (HP 70)", "time": "2026-12-12T12:34:38.957941336Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 hit enemy fca874f5c5ce9da71d746380da9d51d6 in the front for 20 (enemy HP 80)", "time": "2026-12-12T12:34:38.957958239Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 was hit in the back for 50 from [185 88] (HP 20)", "time": "2026-12-12T12:34:40.46174417Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb path limited to 6/7 steps: cell [185 88] is taken by another mouse", "time": "2026-12-12T12:34:40.468191292Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb hit enemy 4169fd663454b8804dabc900c55546b4 in the front for 20 (enemy HP 80)", "time": "2026-12-12T12:34:41.971311674Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c hit enemy 9d47d3c5d227c8bd60730976e2672206 in the side for 30 (enemy HP 10)", "time": "2026-12-12T12:34:41.971323265Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 hit enemy 4169fd663454b8804dabc900c55546b4 in the back for 50 (enemy HP 30)", "time": "2026-12-12T12:34:43.457811715Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed hit enemy fca874f5c5ce9da71d746380da9d51d6 in the front for 20 (enemy HP 60)", "time": "2026-12-12T12:34:43.457819636Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 dash truncated at [215 67]: cannot enter respawn room 267 from the maze (2/3 steps)", "time": "2026-12-12T12:34:44.961038566Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 path limited to 0/2 steps: cell [216 68] is taken by another mouse", "time": "2026-12-12T12:34:44.964987156Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 dash missed enemy 9d47d3c5d227c8bd60730976e2672206: the target at [216 67] is not right in front of the head at [215 68]", "time": "2026-12-12T12:34:44.965736207Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 was hit in the side for 30 from [181 92] (HP 0)", "time": "2026-12-12T12:34:44.966236276Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 was killed by a hit", "time": "2026-12-12T12:34:44.966366708Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 died at [181 91]", "time": "2026-12-12T12:34:44.966370992Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb path limited to 1/2 steps: cell [186 89] is taken by another mouse", "time": "2026-12-12T12:34:47.954546641Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb dash missed enemy b8da63190438838db5d552959fc2e999: the target at [188 88] is not right in front of the head at [186 88]", "time": "2026-12-12T12:34:47.954866956Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c hit enemy a61461938d79cfd079a447628970f60b in the side for 30 (enemy HP 70)", "time": "2026-12-12T12:34:47.954969081Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed path limited to 7/8 steps: cell [214 72] is taken by another mouse", "time": "2026-12-12T12:34:47.958582695Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed hit enemy 971c20932790284c786255e9d931f60c in the front for 20 (enemy HP 50)", "time": "2026-12-12T12:34:49.454526259Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb was hit in the back for 50 from [185 88] (HP 0)", "time": "2026-12-12T12:34:49.45489654Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb was killed by a hit", "time": "2026-12-12T12:34:49.455065777Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb died at [186 88]", "time": "2026-12-12T12:34:49.455068189Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 hit enemy c13de07c5e63539687b13e8f345dc177 in the front for 20 (enemy HP 80)", "time": "2026-12-12T12:34:50.957064399Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c was hit in the back for 50 from [216 71] (HP 20)", "time": "2026-12-12T12:34:52.460604331Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed was hit in the side for 30 from [212 73] (HP 70)", "time": "2026-12-12T12:34:52.460611814Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c hit enemy 491f0f5a950adf69cbb83064c0f6afee in the back for 50 (enemy HP 50)", "time": "2026-12-12T12:34:53.956841046Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed hit enemy c13de07c5e63539687b13e8f345dc177 in the back for 50 (enemy HP 30)", "time": "2026-12-12T12:34:55.459111668Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 path limited to 3/8 steps: cell [216 71] is taken by another mouse", "time": "2026-12-12T12:34:55.464757838Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c path limited to 3/5 steps: cell [216 72] is taken by another mouse", "time": "2026-12-12T12:34:55.464760664Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 path limited to 4/5 steps: cell [216 67] is taken by another mouse", "time": "2026-12-12T12:34:56.958841091Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 dash missed enemy ee2ac08d2dce8284400d46b67264bca4: the target at [217 67] is not right in front of the head at [216 68]", "time": "2026-12-12T12:34:56.959317822Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed was hit in the side for 30 from [218 68] (HP 40)", "time": "2026-12-12T12:34:56.959373912Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c was hit in the front for 20 from [214 72] (HP 0)", "time": "2026-12-12T12:34:58.459397694Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c was killed by a hit", "time": "2026-12-12T12:34:58.459618282Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c died at [215 72]", "time": "2026-12-12T12:34:58.459622818Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 was hit in the back for 50 from [213 70] (HP 50)", "time": "2026-12-12T12:34:59.954202264Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 was hit in the front for 20 from [214 71] (HP 30)", "time": "2026-12-12T12:35:01.459226014Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed hit enemy 5258c7824b45c60ef6473879bafc8c33 in the front for 20 (enemy HP 60)", "time": "2026-12-12T12:35:01.459321561Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 hit enemy 5eab6fa353ebc560efa4ccadf4a51443 in the front for 20 (enemy HP 80)", "time": "2026-12-12T12:35:02.964649433Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 was hit in the back for 50 from [212 71] (HP 0)", "time": "2026-12-12T12:35:02.964906406Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 was killed by a hit", "time": "2026-12-12T12:35:02.964996145Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 died at [213 71]", "time": "2026-12-12T12:35:02.964997494Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed was hit in the back for 50 from [209 76] (HP 0)", "time": "2026-12-12T12:35:07.454815669Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed was killed by a hit", "time": "2026-12-12T12:35:07.455023001Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed died at [208 76]", "time": "2026-12-12T12:35:07.455026881Z"}
+{"message": "trip lost 7 mice — points penalty -1 (0.5% each)", "time": "2026-12-12T12:35:07.469187764Z"}
+{"message": "no mice left in the maze — the squad respawns in 5 turn(s)", "time": "2026-12-12T12:35:07.469190004Z"}
+{"message": "no mice left in the maze — respawned 7 in respawn room 263", "time": "2026-12-12T12:35:14.971041163Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb gave up its spawn immunity by attacking", "time": "2026-12-12T12:35:19.456642114Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb hit enemy c2c98ea3aa80c397047a6665f19ee2d1 in the front for 20 (enemy HP 30)", "time": "2026-12-12T12:35:19.456985767Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf gave up its spawn immunity by attacking", "time": "2026-12-12T12:35:20.957513558Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf hit enemy c2c98ea3aa80c397047a6665f19ee2d1 in the front for 20 (enemy HP 10)", "time": "2026-12-12T12:35:20.957968653Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb path limited to 2/4 steps: cell [202 78] is taken by another mouse", "time": "2026-12-12T12:35:22.469826696Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 path limited to 3/4 steps: cell [204 77] is taken by another mouse", "time": "2026-12-12T12:35:22.469828978Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 gave up its spawn immunity by attacking", "time": "2026-12-12T12:35:23.964520158Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 hit enemy c540cae5ed11344dc516b06be3fa16d2 in the front for 20 (enemy HP 0)", "time": "2026-12-12T12:35:23.965107155Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 killed enemy c540cae5ed11344dc516b06be3fa16d2, +1 points (total 11)", "time": "2026-12-12T12:35:23.965321738Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb dash missed enemy 06cab51e70e9a1757f0333d77b560cad: the target at [203 77] is not right in front of the head at [208 76]", "time": "2026-12-12T12:35:26.959529812Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 was hit in the back for 50 from [200 78] (HP 50)", "time": "2026-12-12T12:35:26.95995216Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 path limited to 7/8 steps: cell [206 77] is taken by another mouse", "time": "2026-12-12T12:35:26.96700487Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 hit enemy 96ed65ebdb33aef39af446f4e00db018 in the back for 50 (enemy HP 50)", "time": "2026-12-12T12:35:28.457807557Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 path limited to 4/5 steps: cell [201 78] is taken by another mouse", "time": "2026-12-12T12:35:28.463119841Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c dash missed enemy 0e19fa44f3ff250efb91823d13dda246: the target at [203 77] is not right in front of the head at [205 76]", "time": "2026-12-12T12:35:29.965689783Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 hit enemy 06cab51e70e9a1757f0333d77b560cad in the back for 50 (enemy HP 10)", "time": "2026-12-12T12:35:29.966316787Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed hit enemy 6dd40f23c9dc27ab6844ff4b26e25787 in the back for 50 (enemy HP 0)", "time": "2026-12-12T12:35:29.96632214Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed killed enemy 6dd40f23c9dc27ab6844ff4b26e25787, +1 points (total 12)", "time": "2026-12-12T12:35:29.966469735Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 hit enemy 0e19fa44f3ff250efb91823d13dda246 in the front for 20 (enemy HP 80)", "time": "2026-12-12T12:35:34.461715172Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c path limited to 2/3 steps: cell [206 77] is taken by another mouse", "time": "2026-12-12T12:35:35.96710931Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c dash missed enemy 0e19fa44f3ff250efb91823d13dda246: the target at [206 77] is not right in front of the head at [206 76]", "time": "2026-12-12T12:35:35.968049569Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 was hit in the back for 50 from [206 77] (HP 50)", "time": "2026-12-12T12:35:35.968436946Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 path limited to 5/7 steps: cell [216 70] is taken by another mouse", "time": "2026-12-12T12:35:35.976312119Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf hit enemy 96ed65ebdb33aef39af446f4e00db018 in the back for 50 (enemy HP 0)", "time": "2026-12-12T12:35:37.46679591Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf killed enemy 96ed65ebdb33aef39af446f4e00db018, +1 points (total 13)", "time": "2026-12-12T12:35:37.467053218Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c was hit in the side for 30 from [210 73] (HP 70)", "time": "2026-12-12T12:35:38.958788076Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb hit enemy 0e19fa44f3ff250efb91823d13dda246 in the side for 30 (enemy HP 50)", "time": "2026-12-12T12:35:40.461285791Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed hit enemy 06cab51e70e9a1757f0333d77b560cad in the front for 20 (enemy HP 0)", "time": "2026-12-12T12:35:40.461293903Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed killed enemy 06cab51e70e9a1757f0333d77b560cad, +1 points (total 14)", "time": "2026-12-12T12:35:40.461669463Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c hit enemy 5f31f94fa5189fa9878d4602c2e6823d in the front for 20 (enemy HP 80)", "time": "2026-12-12T12:35:43.457206602Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 hit enemy 4246cfbea356c7397c36a3694a8f7dad in the side for 30 (enemy HP 70)", "time": "2026-12-12T12:35:44.956920704Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf hit enemy 5f31f94fa5189fa9878d4602c2e6823d in the side for 30 (enemy HP 50)", "time": "2026-12-12T12:35:44.956925645Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c hit enemy 0792d62ef5117c0a5a44e3fea6da7b8e in the side for 30 (enemy HP 70)", "time": "2026-12-12T12:35:49.456677796Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed hit enemy 0792d62ef5117c0a5a44e3fea6da7b8e in the side for 30 (enemy HP 40)", "time": "2026-12-12T12:35:49.456681555Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 path limited to 2/3 steps: cell [219 70] is taken by another mouse", "time": "2026-12-12T12:35:49.46000904Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb hit enemy 0792d62ef5117c0a5a44e3fea6da7b8e in the front for 20 (enemy HP 20)", "time": "2026-12-12T12:35:50.962926549Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 hit enemy 5f31f94fa5189fa9878d4602c2e6823d in the front for 20 (enemy HP 30)", "time": "2026-12-12T12:35:52.459562665Z"}
+{"message": "mouse 301d87b7-6b4c-499a-9dc3-69bae1289ffb path limited to 6/7 steps: cell [220 76] is taken by another mouse", "time": "2026-12-12T12:35:52.463468442Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf hit enemy 5f31f94fa5189fa9878d4602c2e6823d in the back for 50 (enemy HP 0)", "time": "2026-12-12T12:35:55.455663021Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf killed enemy 5f31f94fa5189fa9878d4602c2e6823d, +1 points (total 15)", "time": "2026-12-12T12:35:55.455851905Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 was hit in the back for 50 from [220 77] (HP 0)", "time": "2026-12-12T12:36:04.454107967Z"}
+{"message": "mouse 563a053e-0346-4919-bc2a-dbe9bfc91b9c hit enemy 029c71b3a46c32c1bd4e345d212e85b5 in the back for 50 (enemy HP 50)", "time": "2026-12-12T12:36:04.454164257Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 was killed by a hit", "time": "2026-12-12T12:36:04.454278164Z"}
+{"message": "mouse 065e633c-2e96-48cb-a08c-0eec8f354c93 died at [220 78]", "time": "2026-12-12T12:36:04.454279822Z"}
+{"message": "mouse 5dcfc81c-8ab9-4a9e-8c7d-20ae9b67a2a5 hit enemy a39ff84f0396c49c038b182a22f43f08 in the front for 20 (enemy HP 80)", "time": "2026-12-12T12:36:07.454784451Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf hit enemy a39ff84f0396c49c038b182a22f43f08 in the side for 30 (enemy HP 50)", "time": "2026-12-12T12:36:10.455850989Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed hit enemy fe97860be07116d8f2552758e6aff78d in the back for 50 (enemy HP 0)", "time": "2026-12-12T12:36:11.965051331Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed killed enemy fe97860be07116d8f2552758e6aff78d, +1 points (total 16)", "time": "2026-12-12T12:36:11.965249736Z"}
+{"message": "mouse 3cd48511-1f28-4356-8219-f70da9f515ed hit by rolling ball at [228 83], damage 75 (HP 25/100)", "time": "2026-12-12T12:36:37.468566262Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf hit by rolling ball at [226 83], damage 75 (HP 25/100)", "time": "2026-12-12T12:36:46.483756084Z"}
+{"message": "mouse 01f66c3c-cd5d-4469-a3a9-3749750d0768 hit enemy ccaaab26eb2f10fc81b63f124afd1570 in the back for 50 (enemy HP 50)", "time": "2026-12-12T12:36:49.457844845Z"}
+{"message": "mouse 66c795ab-49b2-41cc-863a-f80308537baf teleported [228 87] -> [226 91]", "time": "2026-12-12T12:36:52.474490145Z"}

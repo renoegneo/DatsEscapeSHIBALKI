@@ -1,0 +1,836 @@
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [800 323]: wall (1/2 steps)", "time": "2026-12-12T10:45:05.02342621Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [801 323]: wall (2/3 steps)", "time": "2026-12-12T10:45:05.023430666Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [799 323]: wall (4/5 steps)", "time": "2026-12-12T10:45:05.0234335Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [797 322]: wall (3/4 steps)", "time": "2026-12-12T10:45:05.023435318Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 at [794 320] picked up 1 cheese (cheese 1/2, coins 0/5)", "time": "2026-12-12T10:45:05.036419703Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [790 321]: wall (4/5 steps)", "time": "2026-12-12T10:45:06.521259052Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 path limited to 7/8 steps: cell [794 331] is taken by another mouse", "time": "2026-12-12T10:45:08.034673509Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d path limited to 7/8 steps: cell [796 331] is taken by another mouse", "time": "2026-12-12T10:45:08.0346753Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [781 322]: wall (4/5 steps)", "time": "2026-12-12T10:45:09.522743367Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [799 331]: cannot enter respawn room 387 from the maze (3/8 steps)", "time": "2026-12-12T10:45:09.522748504Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [793 330]: wall (2/3 steps)", "time": "2026-12-12T10:45:09.522751922Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 path limited to 7/8 steps: cell [800 337] is taken by another mouse", "time": "2026-12-12T10:45:11.033335021Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 path limited to 2/8 steps: cell [800 338] is taken by another mouse", "time": "2026-12-12T10:45:11.033337474Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 at [779 328] picked up 1 coin (cheese 1/2, coins 1/5)", "time": "2026-12-12T10:45:11.062461677Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 path limited to 4/5 steps: cell [778 327] is taken by another mouse", "time": "2026-12-12T10:45:15.538738887Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc path limited to 7/8 steps: cell [789 320] is taken by another mouse", "time": "2026-12-12T10:45:15.538740647Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d path limited to 7/8 steps: cell [779 327] is taken by another mouse", "time": "2026-12-12T10:45:15.538742564Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 gave up its spawn immunity by attacking", "time": "2026-12-12T10:45:17.026779407Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 gave up its spawn immunity by attacking", "time": "2026-12-12T10:45:17.02678348Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 hit enemy b8e642c1e3ca428aea0deb4a1ddb8a9c in the side for 30 (enemy HP 70)", "time": "2026-12-12T10:45:17.027173498Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 hit enemy 21b9c03ca8ae4e7ad4a111cc2fb76171 in the front for 20 (enemy HP 80)", "time": "2026-12-12T10:45:17.027177461Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea at [777 319] picked up 1 coin (cheese 0/2, coins 1/5)", "time": "2026-12-12T10:45:17.053030018Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [798 358]: wall (2/3 steps)", "time": "2026-12-12T10:45:18.523812429Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d hit enemy 1baeb08755edd6ef6a24c534059b094b in the front for 20 (enemy HP 80)", "time": "2026-12-12T10:45:18.526200827Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 fell into a hatch at [776 327] and took damage 50 (HP 50/100)", "time": "2026-12-12T10:45:20.016889101Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [797 362]: wall (7/8 steps)", "time": "2026-12-12T10:45:20.02833825Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [796 362]: wall (3/4 steps)", "time": "2026-12-12T10:45:20.028340973Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [769 329]: wall (2/3 steps)", "time": "2026-12-12T10:45:20.028342442Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [794 362]: wall (3/4 steps)", "time": "2026-12-12T10:45:21.522211683Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [793 362]: wall (3/4 steps)", "time": "2026-12-12T10:45:21.522215056Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 path limited to 2/8 steps: cell [774 328] is taken by another mouse", "time": "2026-12-12T10:45:21.531884105Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d path limited to 5/6 steps: cell [775 328] is taken by another mouse", "time": "2026-12-12T10:45:21.531886673Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [767 329]: wall (2/3 steps)", "time": "2026-12-12T10:45:23.021300815Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [791 362]: wall (3/4 steps)", "time": "2026-12-12T10:45:23.021309478Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [793 366]: wall (4/5 steps)", "time": "2026-12-12T10:45:23.021313664Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [793 368]: wall (6/7 steps)", "time": "2026-12-12T10:45:24.520767513Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [762 329]: wall (4/5 steps)", "time": "2026-12-12T10:45:24.520770047Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [789 366]: wall (4/5 steps)", "time": "2026-12-12T10:45:26.026950895Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d hit enemy 2eb858b5bda49eed464f5c043e68d8c8 in the back for 50 (enemy HP 50)", "time": "2026-12-12T10:45:26.032644758Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 hit enemy 2134508c3ac4993e1090313d4f4df9da in the side for 30 (enemy HP 70)", "time": "2026-12-12T10:45:27.529212099Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [799 366]: wall (3/4 steps)", "time": "2026-12-12T10:45:29.023448404Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 path limited to 7/8 steps: cell [767 326] is taken by another mouse", "time": "2026-12-12T10:45:29.033122678Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [799 368]: wall (2/3 steps)", "time": "2026-12-12T10:45:30.525718822Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 was hit in the back for 50 from [800 365] (HP 50)", "time": "2026-12-12T10:45:30.528886317Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [757 330]: wall (2/3 steps)", "time": "2026-12-12T10:45:32.022835802Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [799 370]: wall (2/3 steps)", "time": "2026-12-12T10:45:32.022841883Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d path limited to 7/8 steps: cell [757 331] is taken by another mouse", "time": "2026-12-12T10:45:32.031846438Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [755 330]: wall (2/3 steps)", "time": "2026-12-12T10:45:33.527724445Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [800 373]: wall (4/5 steps)", "time": "2026-12-12T10:45:33.527730559Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [753 330]: wall (2/3 steps)", "time": "2026-12-12T10:45:35.023221817Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [798 374]: wall (2/3 steps)", "time": "2026-12-12T10:45:36.526834752Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea hit enemy ffde3f70475892eb6282e8b31d80bcbd in the back for 50 (enemy HP 50)", "time": "2026-12-12T10:45:36.530651188Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [749 335]: wall (4/5 steps)", "time": "2026-12-12T10:45:38.023251559Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [800 378]: wall (4/5 steps)", "time": "2026-12-12T10:45:38.023257261Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [749 338]: wall (3/4 steps)", "time": "2026-12-12T10:45:39.521863819Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d hit enemy ffde3f70475892eb6282e8b31d80bcbd in the back for 50 (enemy HP 50)", "time": "2026-12-12T10:45:39.524815037Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [745 338]: wall (4/5 steps)", "time": "2026-12-12T10:45:41.024061444Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [800 383]: wall (3/4 steps)", "time": "2026-12-12T10:45:41.024064798Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [746 342]: wall (5/6 steps)", "time": "2026-12-12T10:45:42.527883536Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [801 385]: wall (3/4 steps)", "time": "2026-12-12T10:45:42.527887416Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [741 337]: wall (3/4 steps)", "time": "2026-12-12T10:45:42.527889063Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea hit enemy 5ee941d3fd79fe8628cfcb6addda2903 in the side for 30 (enemy HP 70)", "time": "2026-12-12T10:45:44.027041572Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [745 342]: wall (3/4 steps)", "time": "2026-12-12T10:45:45.520870409Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d hit enemy ffde3f70475892eb6282e8b31d80bcbd in the front for 20 (enemy HP 30)", "time": "2026-12-12T10:45:45.522922754Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [742 345]: wall (4/5 steps)", "time": "2026-12-12T10:45:47.024265917Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [798 389]: wall (3/4 steps)", "time": "2026-12-12T10:45:47.024270534Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [789 365]: wall (7/8 steps)", "time": "2026-12-12T10:45:50.022838122Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [797 394]: wall (5/6 steps)", "time": "2026-12-12T10:45:50.022844665Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea hit enemy cdc52f58004cadc3f33f34ae7b6e5022 in the front for 20 (enemy HP 30)", "time": "2026-12-12T10:45:50.026294541Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d at [752 338] picked up 1 cheese (cheese 1/2, coins 0/5)", "time": "2026-12-12T10:45:50.043100342Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [797 396]: wall (2/3 steps)", "time": "2026-12-12T10:45:51.525132232Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [797 398]: wall (2/3 steps)", "time": "2026-12-12T10:45:53.025679168Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d hit enemy 050b2a1f2328a5e5e36bd066ae50cdfe in the side for 30 (enemy HP 70)", "time": "2026-12-12T10:45:53.028293913Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 path limited to 2/3 steps: cell [744 343] is taken by another mouse", "time": "2026-12-12T10:45:53.034819693Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [797 400]: wall (2/3 steps)", "time": "2026-12-12T10:45:54.521743893Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 path limited to 3/5 steps: cell [739 343] is taken by another mouse", "time": "2026-12-12T10:45:54.531687099Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc path limited to 7/8 steps: cell [740 343] is taken by another mouse", "time": "2026-12-12T10:45:54.531689917Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d path limited to 6/7 steps: cell [743 336] is taken by another mouse", "time": "2026-12-12T10:45:54.531691991Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [797 402]: wall (2/3 steps)", "time": "2026-12-12T10:45:56.027247101Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [739 337]: wall (5/6 steps)", "time": "2026-12-12T10:45:56.027250975Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d path limited to 4/5 steps: cell [739 338] is taken by another mouse", "time": "2026-12-12T10:45:56.038572091Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [738 337]: wall (2/3 steps)", "time": "2026-12-12T10:45:59.023889479Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [791 397]: wall (2/3 steps)", "time": "2026-12-12T10:46:00.525387998Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [734 337]: wall (4/5 steps)", "time": "2026-12-12T10:46:00.52539196Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc fell into a hatch at [744 340] and took damage 50 (HP 50/100)", "time": "2026-12-12T10:46:00.535633131Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [789 397]: wall (2/3 steps)", "time": "2026-12-12T10:46:02.025993448Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d hit enemy cdc52f58004cadc3f33f34ae7b6e5022 in the back for 50 (enemy HP 0)", "time": "2026-12-12T10:46:02.033511883Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d killed enemy cdc52f58004cadc3f33f34ae7b6e5022, +1 points (total 1)", "time": "2026-12-12T10:46:02.033820895Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc path limited to 4/5 steps: cell [743 336] is taken by another mouse", "time": "2026-12-12T10:46:02.039283422Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea path limited to 6/8 steps: cell [743 337] is taken by another mouse", "time": "2026-12-12T10:46:02.039286171Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [789 398]: wall (3/4 steps)", "time": "2026-12-12T10:46:03.523785845Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [731 337]: wall (2/3 steps)", "time": "2026-12-12T10:46:03.52379172Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [737 338]: wall (3/4 steps)", "time": "2026-12-12T10:46:05.027460435Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [789 400]: wall (2/3 steps)", "time": "2026-12-12T10:46:05.027466042Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [789 402]: wall (2/3 steps)", "time": "2026-12-12T10:46:06.523752085Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc died at [739 334]", "time": "2026-12-12T10:46:06.534521253Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc fell into a hatch at [739 334] and died (HP 50 of 100, at or below half max)", "time": "2026-12-12T10:46:06.534522994Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [789 404]: wall (2/3 steps)", "time": "2026-12-12T10:46:08.028735241Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [789 406]: wall (2/3 steps)", "time": "2026-12-12T10:46:09.521552469Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea at [742 332] picked up 1 cheese (cheese 1/2, coins 1/5)", "time": "2026-12-12T10:46:09.538951326Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 at [790 408] picked up 1 cheese (cheese 1/2, coins 0/5)", "time": "2026-12-12T10:46:11.048498413Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 ate 1 cheese: HP 50 -> 100", "time": "2026-12-12T10:46:12.521442567Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea at [735 327] picked up 1 coin (cheese 1/2, coins 2/5)", "time": "2026-12-12T10:46:12.543579272Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [784 409]: wall (6/7 steps)", "time": "2026-12-12T10:46:14.024391661Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea teleported [734 327] -> [740 324]", "time": "2026-12-12T10:46:14.036441377Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 fell into a hatch at [785 408] and took damage 50 (HP 50/100)", "time": "2026-12-12T10:46:14.036460015Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [741 324]: wall (0/1 steps)", "time": "2026-12-12T10:46:15.524044286Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [783 409]: wall (2/3 steps)", "time": "2026-12-12T10:46:15.524048147Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 hit enemy 6a7baa0f40786a1434692a7f4f70e511 in the side for 30 (enemy HP 70)", "time": "2026-12-12T10:46:15.525864016Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [741 323]: wall (1/2 steps)", "time": "2026-12-12T10:46:17.023346005Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [781 409]: wall (2/3 steps)", "time": "2026-12-12T10:46:17.023350058Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 was hit in the front for 20 from [801 362] (HP 80)", "time": "2026-12-12T10:46:17.025024576Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [741 321]: wall (2/3 steps)", "time": "2026-12-12T10:46:18.527443086Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [779 409]: wall (2/3 steps)", "time": "2026-12-12T10:46:18.527448524Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 was hit in the back for 50 from [799 356] (HP 30)", "time": "2026-12-12T10:46:18.529468652Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 died at [739 334]", "time": "2026-12-12T10:46:18.540739205Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 fell into a hatch at [739 334] and died (HP 50 of 100, at or below half max)", "time": "2026-12-12T10:46:18.540741464Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea fell into a hatch at [742 320] and took damage 50 (HP 50/100)", "time": "2026-12-12T10:46:20.038617939Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea ate 1 cheese: HP 50 -> 100", "time": "2026-12-12T10:46:21.523542891Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 died at [779 406]", "time": "2026-12-12T10:46:21.533627606Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 fell into a hatch at [779 406] and died (HP 50 of 100, at or below half max)", "time": "2026-12-12T10:46:21.533629721Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 at [791 359] picked up 1 coin (cheese 0/2, coins 1/5)", "time": "2026-12-12T10:46:21.542930846Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [788 357]: wall (6/7 steps)", "time": "2026-12-12T10:46:23.025736389Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea at [742 319] picked up 1 cheese (cheese 1/2, coins 2/5)", "time": "2026-12-12T10:46:23.040474619Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [786 357]: wall (2/3 steps)", "time": "2026-12-12T10:46:24.524778095Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d at [728 328] picked up 1 cheese (cheese 2/2, coins 0/5)", "time": "2026-12-12T10:46:24.546002161Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [784 357]: wall (2/3 steps)", "time": "2026-12-12T10:46:26.026734171Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea hit by rolling ball at [731 319], damage 75 (HP 25/100)", "time": "2026-12-12T10:46:26.039600269Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea at [731 318] picked up 1 cheese (cheese 2/2, coins 2/5)", "time": "2026-12-12T10:46:26.045027402Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea ate 1 cheese: HP 25 -> 75", "time": "2026-12-12T10:46:27.523977063Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea at [732 317] picked up 1 coin (cheese 1/2, coins 3/5)", "time": "2026-12-12T10:46:29.041376431Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [792 353]: wall (2/3 steps)", "time": "2026-12-12T10:46:30.523525353Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [790 353]: wall (2/3 steps)", "time": "2026-12-12T10:46:32.021454617Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [788 353]: wall (2/3 steps)", "time": "2026-12-12T10:46:33.528440703Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [786 353]: wall (2/3 steps)", "time": "2026-12-12T10:46:35.022504236Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [784 353]: wall (2/3 steps)", "time": "2026-12-12T10:46:36.520815351Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 hit enemy d0e491362c5bf3de607c97d9eaf9080b in the back for 50 (enemy HP 50)", "time": "2026-12-12T10:46:38.031278562Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d fell into a hatch at [726 332] and took damage 50 (HP 50/100)", "time": "2026-12-12T10:46:39.540976439Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d ate 1 cheese: HP 50 -> 100", "time": "2026-12-12T10:46:41.02710162Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [781 356]: wall (2/3 steps)", "time": "2026-12-12T10:46:42.52258903Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [781 358]: wall (2/3 steps)", "time": "2026-12-12T10:46:44.023511687Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [781 360]: wall (2/3 steps)", "time": "2026-12-12T10:46:45.524466545Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [777 363]: wall (2/3 steps)", "time": "2026-12-12T10:46:48.523613942Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [773 362]: wall (3/4 steps)", "time": "2026-12-12T10:46:50.024556125Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [769 361]: wall (5/6 steps)", "time": "2026-12-12T10:46:51.526776859Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [767 361]: wall (2/3 steps)", "time": "2026-12-12T10:46:53.036587909Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [765 362]: wall (3/4 steps)", "time": "2026-12-12T10:46:54.525073533Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea at [726 305] picked up 1 cheese (cheese 2/2, coins 3/5)", "time": "2026-12-12T10:46:54.542027268Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [763 362]: wall (2/3 steps)", "time": "2026-12-12T10:46:56.023775496Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [729 312]: wall (4/5 steps)", "time": "2026-12-12T10:46:57.522090116Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [761 362]: wall (2/3 steps)", "time": "2026-12-12T10:46:57.522093011Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [725 313]: wall (3/4 steps)", "time": "2026-12-12T10:46:59.022280677Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [761 366]: wall (3/4 steps)", "time": "2026-12-12T10:47:00.523983818Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [719 314]: wall (2/3 steps)", "time": "2026-12-12T10:47:02.028229075Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [759 366]: wall (2/3 steps)", "time": "2026-12-12T10:47:02.028232728Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [757 366]: wall (2/3 steps)", "time": "2026-12-12T10:47:03.522412954Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [753 370]: wall (3/4 steps)", "time": "2026-12-12T10:47:06.524171473Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea died at [731 316], dropped a bag: 2 cheese, 3 coins", "time": "2026-12-12T10:47:06.537773538Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea was crushed by a rolling ball at [731 316] (damage 75)", "time": "2026-12-12T10:47:06.537781113Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 at [752 370] picked up 1 cheese (cheese 1/2, coins 1/5)", "time": "2026-12-12T10:47:09.546660151Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 ate 1 cheese: HP 30 -> 80", "time": "2026-12-12T10:47:11.027666102Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 fell into a hatch at [739 334] and took damage 50 (HP 50/100)", "time": "2026-12-12T10:47:11.039514032Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 ate 1 cheese: HP 50 -> 100", "time": "2026-12-12T10:47:12.523021319Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 hit enemy b8e642c1e3ca428aea0deb4a1ddb8a9c in the front for 20 (enemy HP 50)", "time": "2026-12-12T10:47:12.525716461Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 fell into a hatch at [726 332] and took damage 50 (HP 50/100)", "time": "2026-12-12T10:47:17.032808072Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 died at [724 336], dropped a bag: 1 coins", "time": "2026-12-12T10:47:18.533393363Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 was crushed by a rolling ball at [724 336] (damage 75)", "time": "2026-12-12T10:47:18.533396966Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d teleported [711 341] -> [703 341]", "time": "2026-12-12T10:47:23.033982269Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d fell into a hatch at [695 342] and took damage 50 (HP 50/100)", "time": "2026-12-12T10:47:54.529938287Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d ate 1 cheese: HP 50 -> 100", "time": "2026-12-12T10:47:56.029548181Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d teleported [687 347] -> [685 352]", "time": "2026-12-12T10:48:17.036522323Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d at [683 348] picked up from a bag: 1 belt (cheese 0/2, coins 0/5)", "time": "2026-12-12T10:48:32.037635852Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d hit by rolling ball at [683 348], damage 75 (HP 25/100)", "time": "2026-12-12T10:48:39.545175778Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d at [682 348] picked up from a bag: 1 coins (cheese 0/4, coins 1/7)", "time": "2026-12-12T10:48:41.037632041Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [679 346]: wall (3/4 steps)", "time": "2026-12-12T10:48:44.02452861Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d at [697 341] picked up 1 cheese (cheese 1/4, coins 1/7)", "time": "2026-12-12T10:48:50.041804366Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d ate 1 cheese: HP 25 -> 75", "time": "2026-12-12T10:48:51.524729154Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d at [708 342] picked up 1 coin (cheese 0/4, coins 2/7)", "time": "2026-12-12T10:48:56.047212479Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d fell into a hatch at [715 352] and took damage 50 (HP 25/100)", "time": "2026-12-12T10:49:00.533979463Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d at [715 353] picked up 1 cheese (cheese 1/4, coins 2/7)", "time": "2026-12-12T10:49:02.05428167Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d ate 1 cheese: HP 25 -> 75", "time": "2026-12-12T10:49:03.521756977Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d fell into a hatch at [712 345] and took damage 50 (HP 25/100)", "time": "2026-12-12T10:49:06.532845775Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d at [724 348] picked up 1 coin (cheese 0/4, coins 3/7)", "time": "2026-12-12T10:49:21.545906678Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d died at [724 342], dropped a bag: 3 coins, 1 belt", "time": "2026-12-12T10:49:23.036069011Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d was crushed by a rolling ball at [724 342] (damage 75)", "time": "2026-12-12T10:49:23.036071899Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 fell into a hatch at [747 362] and took damage 50 (HP 30/100)", "time": "2026-12-12T10:49:39.527662475Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 at [747 362] picked up from a bag: 1 coins (cheese 0/2, coins 2/5)", "time": "2026-12-12T10:49:39.533529047Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 was hit in the back for 50 from [744 360] (HP 0)", "time": "2026-12-12T10:49:53.027820943Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 was killed by a hit", "time": "2026-12-12T10:49:53.027873577Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 died at [743 360], dropped a bag: 2 coins", "time": "2026-12-12T10:49:53.027879813Z"}
+{"message": "trip lost 7 mice — points penalty -1 (0.5% each)", "time": "2026-12-12T10:49:53.045078678Z"}
+{"message": "no mice left in the maze — the squad respawns in 5 turn(s)", "time": "2026-12-12T10:49:53.045080089Z"}
+{"message": "no mice left in the maze — respawned 7 in respawn room 311", "time": "2026-12-12T10:50:00.548359747Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [478 20]: wall (6/7 steps)", "time": "2026-12-12T10:50:02.187770348Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [480 21]: cannot enter respawn room 311 from the maze (0/3 steps)", "time": "2026-12-12T10:50:03.528935459Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [475 20]: cannot enter respawn room 310 from the maze (5/6 steps)", "time": "2026-12-12T10:50:03.528940259Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [474 19]: wall (6/7 steps)", "time": "2026-12-12T10:50:03.528944686Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [473 19]: wall (6/7 steps)", "time": "2026-12-12T10:50:03.528948626Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [477 27]: wall (6/7 steps)", "time": "2026-12-12T10:50:03.528952284Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [472 19]: wall (6/7 steps)", "time": "2026-12-12T10:50:03.52895545Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [470 19]: wall (6/7 steps)", "time": "2026-12-12T10:50:05.022584779Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [469 19]: wall (5/6 steps)", "time": "2026-12-12T10:50:05.022587804Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [468 19]: cannot enter respawn room 309 from the maze (5/6 steps)", "time": "2026-12-12T10:50:05.022591724Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [472 26]: wall (4/5 steps)", "time": "2026-12-12T10:50:05.02259465Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [472 25]: wall (4/5 steps)", "time": "2026-12-12T10:50:05.022597543Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [470 25]: wall (4/5 steps)", "time": "2026-12-12T10:50:06.524294326Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [465 18]: wall (5/6 steps)", "time": "2026-12-12T10:50:06.524298308Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 gave up its spawn immunity by attacking", "time": "2026-12-12T10:50:06.528136124Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 hit enemy 1def9c976035ae41bf9421066fdcbd6a in the side for 30 (enemy HP 40)", "time": "2026-12-12T10:50:06.528374197Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [461 18]: cannot enter respawn room 308 from the maze (4/6 steps)", "time": "2026-12-12T10:50:08.023626432Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [465 26]: wall (2/3 steps)", "time": "2026-12-12T10:50:08.023658845Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [470 30]: wall (2/3 steps)", "time": "2026-12-12T10:50:08.023661692Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [461 24]: wall (4/5 steps)", "time": "2026-12-12T10:50:08.023664289Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [455 17]: cannot enter respawn room 307 from the maze (7/8 steps)", "time": "2026-12-12T10:50:09.520357988Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [470 32]: wall (2/3 steps)", "time": "2026-12-12T10:50:09.520361544Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [456 23]: wall (6/7 steps)", "time": "2026-12-12T10:50:09.52036348Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [452 17]: cannot enter respawn room 306 from the maze (3/5 steps)", "time": "2026-12-12T10:50:11.026973421Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [453 23]: wall (3/4 steps)", "time": "2026-12-12T10:50:11.026978697Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 path limited to 5/6 steps: cell [465 31] is taken by another mouse", "time": "2026-12-12T10:50:11.03322233Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [454 23]: wall (6/7 steps)", "time": "2026-12-12T10:50:12.522598071Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 path limited to 0/2 steps: cell [465 32] is taken by another mouse", "time": "2026-12-12T10:50:12.524843686Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 gave up its spawn immunity by attacking", "time": "2026-12-12T10:50:12.524989478Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 dash missed enemy 5ee7d12c779b7d53dd4dfe86f68cfb4b: the target at [465 32] is not right in front of the head at [466 32]", "time": "2026-12-12T10:50:12.525128286Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 hit enemy 1def9c976035ae41bf9421066fdcbd6a in the back for 50 (enemy HP 0)", "time": "2026-12-12T10:50:12.525276315Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 killed enemy 1def9c976035ae41bf9421066fdcbd6a, +1 points (total 1)", "time": "2026-12-12T10:50:12.525377587Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [464 30]: wall (2/3 steps)", "time": "2026-12-12T10:50:14.022627651Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [450 26]: wall (7/8 steps)", "time": "2026-12-12T10:50:14.0226305Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [474 35]: wall (5/6 steps)", "time": "2026-12-12T10:50:14.022633483Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [450 28]: wall (2/3 steps)", "time": "2026-12-12T10:50:15.522174636Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [478 34]: wall (3/4 steps)", "time": "2026-12-12T10:50:15.522177328Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [450 29]: wall (4/5 steps)", "time": "2026-12-12T10:50:15.522179632Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [457 33]: wall (2/3 steps)", "time": "2026-12-12T10:50:17.024718537Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [478 38]: wall (4/5 steps)", "time": "2026-12-12T10:50:17.024725374Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [453 32]: wall (4/5 steps)", "time": "2026-12-12T10:50:17.024728472Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 path limited to 1/4 steps: cell [458 32] is taken by another mouse", "time": "2026-12-12T10:50:17.035772331Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 path limited to 1/2 steps: cell [457 32] is taken by another mouse", "time": "2026-12-12T10:50:17.035774579Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [477 38]: wall (3/4 steps)", "time": "2026-12-12T10:50:18.52731322Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [453 34]: wall (2/3 steps)", "time": "2026-12-12T10:50:18.527316127Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 hit enemy 5ee7d12c779b7d53dd4dfe86f68cfb4b in the back for 50 (enemy HP 50)", "time": "2026-12-12T10:50:18.531489296Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [457 34]: wall (2/3 steps)", "time": "2026-12-12T10:50:20.023486165Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [475 38]: wall (2/3 steps)", "time": "2026-12-12T10:50:20.023493103Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [453 36]: wall (2/3 steps)", "time": "2026-12-12T10:50:20.023495083Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 was hit in the back for 50 from [459 32] (HP 50)", "time": "2026-12-12T10:50:20.026652913Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [449 36]: wall (2/3 steps)", "time": "2026-12-12T10:50:21.527362822Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [457 37]: wall (1/2 steps)", "time": "2026-12-12T10:50:21.527368021Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [453 38]: wall (2/3 steps)", "time": "2026-12-12T10:50:21.527375427Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 path limited to 1/2 steps: cell [457 35] is taken by another mouse", "time": "2026-12-12T10:50:21.529882143Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 dash missed enemy 5ee7d12c779b7d53dd4dfe86f68cfb4b: the target at [457 36] is not right in front of the head at [456 35]", "time": "2026-12-12T10:50:21.530280638Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [459 34]: wall (3/4 steps)", "time": "2026-12-12T10:50:23.028962123Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [482 37]: wall (2/3 steps)", "time": "2026-12-12T10:50:23.028966881Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [461 34]: wall (2/3 steps)", "time": "2026-12-12T10:50:24.524652348Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [442 34]: wall (2/3 steps)", "time": "2026-12-12T10:50:24.524676503Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [462 34]: wall (5/6 steps)", "time": "2026-12-12T10:50:24.524679442Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [482 36]: wall (3/4 steps)", "time": "2026-12-12T10:50:24.524683091Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [443 37]: wall (3/4 steps)", "time": "2026-12-12T10:50:24.524686555Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 path limited to 3/5 steps: cell [461 35] is taken by another mouse", "time": "2026-12-12T10:50:24.532499975Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [463 34]: wall (2/3 steps)", "time": "2026-12-12T10:50:26.032496356Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [440 34]: wall (2/3 steps)", "time": "2026-12-12T10:50:26.032500361Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [464 34]: wall (4/5 steps)", "time": "2026-12-12T10:50:26.032504691Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [438 37]: wall (5/6 steps)", "time": "2026-12-12T10:50:26.032512994Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [466 34]: wall (3/4 steps)", "time": "2026-12-12T10:50:27.523622254Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 hit enemy 36ff718e5c92b6c2926a2cff57ee8420 in the back for 50 (enemy HP 50)", "time": "2026-12-12T10:50:27.525469247Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 path limited to 2/3 steps: cell [466 35] is taken by another mouse", "time": "2026-12-12T10:50:27.528961644Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [433 38]: wall (3/4 steps)", "time": "2026-12-12T10:50:29.027042715Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [467 34]: wall (3/4 steps)", "time": "2026-12-12T10:50:29.027047091Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [482 31]: wall (3/4 steps)", "time": "2026-12-12T10:50:29.027049943Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [434 40]: wall (2/3 steps)", "time": "2026-12-12T10:50:29.027052624Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 hit enemy 5ee7d12c779b7d53dd4dfe86f68cfb4b in the front for 20 (enemy HP 30)", "time": "2026-12-12T10:50:29.030939832Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [469 34]: wall (4/5 steps)", "time": "2026-12-12T10:50:30.537609377Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [431 38]: wall (2/3 steps)", "time": "2026-12-12T10:50:30.537615197Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [470 34]: wall (3/4 steps)", "time": "2026-12-12T10:50:30.537620261Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [482 33]: wall (2/3 steps)", "time": "2026-12-12T10:50:30.537625868Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [434 42]: wall (2/3 steps)", "time": "2026-12-12T10:50:30.537630695Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [434 45]: wall (3/4 steps)", "time": "2026-12-12T10:50:32.025248037Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [434 44]: wall (3/4 steps)", "time": "2026-12-12T10:50:33.524204308Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [481 31]: wall (7/8 steps)", "time": "2026-12-12T10:50:33.524208715Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [433 49]: wall (5/6 steps)", "time": "2026-12-12T10:50:33.524211602Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 path limited to 7/8 steps: cell [469 35] is taken by another mouse", "time": "2026-12-12T10:50:33.531334911Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [434 51]: wall (7/8 steps)", "time": "2026-12-12T10:50:35.028931518Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [434 52]: wall (4/5 steps)", "time": "2026-12-12T10:50:35.028939915Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 was hit in the back for 50 from [469 35] (HP 0)", "time": "2026-12-12T10:50:35.032078078Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 hit enemy 22da5caf2ec601a1bfb112345f98b294 in the back, blocked by the armor, for 0 (enemy HP 100)", "time": "2026-12-12T10:50:35.032252334Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 was killed by a hit", "time": "2026-12-12T10:50:35.032270004Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 died at [470 35]", "time": "2026-12-12T10:50:35.032274018Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [438 50]: wall (3/4 steps)", "time": "2026-12-12T10:50:36.521970868Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [440 53]: wall (5/6 steps)", "time": "2026-12-12T10:50:36.521976485Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [442 55]: wall (5/6 steps)", "time": "2026-12-12T10:50:39.521429629Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [442 56]: wall (3/4 steps)", "time": "2026-12-12T10:50:39.521432823Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [442 58]: wall (3/4 steps)", "time": "2026-12-12T10:50:41.025095393Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [442 59]: wall (3/4 steps)", "time": "2026-12-12T10:50:41.02510124Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [446 54]: wall (6/7 steps)", "time": "2026-12-12T10:50:42.522481331Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 hit enemy 856e750f25b39454c5080023599f41e5 in the back, blocked by immunity or the spawn, for 0 (enemy HP 100)", "time": "2026-12-12T10:50:42.524334419Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [446 59]: wall (5/6 steps)", "time": "2026-12-12T10:50:44.024464746Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [446 60]: wall (3/4 steps)", "time": "2026-12-12T10:50:44.024468095Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [446 62]: wall (3/4 steps)", "time": "2026-12-12T10:50:45.520984925Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [450 58]: wall (6/7 steps)", "time": "2026-12-12T10:50:47.027979973Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 hit enemy 856e750f25b39454c5080023599f41e5 in the back, blocked by immunity or the spawn, for 0 (enemy HP 100)", "time": "2026-12-12T10:50:47.031431948Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc path limited to 0/1 steps: cell [446 64] is taken by another mouse", "time": "2026-12-12T10:50:47.036061699Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc hit by rolling ball at [446 63], damage 75 (HP 25/100)", "time": "2026-12-12T10:50:47.044322664Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc path limited to 1/2 steps: cell [447 64] is taken by another mouse", "time": "2026-12-12T10:50:48.546623014Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [450 64]: wall (2/3 steps)", "time": "2026-12-12T10:50:50.022587603Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [446 22]: wall (5/6 steps)", "time": "2026-12-12T10:50:50.022590416Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [450 66]: wall (2/3 steps)", "time": "2026-12-12T10:50:51.527151047Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [444 22]: wall (2/3 steps)", "time": "2026-12-12T10:50:51.52715656Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [442 22]: wall (2/3 steps)", "time": "2026-12-12T10:50:53.028451569Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea hit by rolling ball at [444 63], damage 75 (HP 25/100)", "time": "2026-12-12T10:50:54.531293945Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [444 33]: wall (7/8 steps)", "time": "2026-12-12T10:50:56.022795758Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [437 22]: wall (4/5 steps)", "time": "2026-12-12T10:50:56.022798417Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [442 33]: wall (2/3 steps)", "time": "2026-12-12T10:50:57.520948953Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [435 22]: wall (2/3 steps)", "time": "2026-12-12T10:50:57.520953493Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [437 33]: wall (5/6 steps)", "time": "2026-12-12T10:50:59.034877517Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [441 66]: wall (3/4 steps)", "time": "2026-12-12T10:50:59.034880526Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [437 26]: wall (2/3 steps)", "time": "2026-12-12T10:51:00.524183896Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc died at [451 68]", "time": "2026-12-12T10:51:00.535766628Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc fell into a hatch at [451 68] and died (HP 25 of 100, at or below half max)", "time": "2026-12-12T10:51:00.535769342Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [434 29]: wall (3/4 steps)", "time": "2026-12-12T10:51:02.027778595Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [437 66]: wall (3/4 steps)", "time": "2026-12-12T10:51:02.027783125Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [434 26]: wall (3/4 steps)", "time": "2026-12-12T10:51:02.027787963Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [431 29]: wall (3/4 steps)", "time": "2026-12-12T10:51:03.524855947Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [435 66]: wall (2/3 steps)", "time": "2026-12-12T10:51:03.524858735Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [431 26]: wall (3/4 steps)", "time": "2026-12-12T10:51:03.524861849Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [433 66]: wall (2/3 steps)", "time": "2026-12-12T10:51:05.021955199Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 path limited to 7/8 steps: cell [439 28] is taken by another mouse", "time": "2026-12-12T10:51:05.028207905Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [433 70]: wall (4/5 steps)", "time": "2026-12-12T10:51:06.522967894Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 path limited to 1/2 steps: cell [438 28] is taken by another mouse", "time": "2026-12-12T10:51:06.526000981Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 dash missed enemy 1ad0929c75fac4f0dd685c8bb59782c0: the target at [439 28] is not right in front of the head at [438 27]", "time": "2026-12-12T10:51:06.526267259Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 hit enemy 1ad0929c75fac4f0dd685c8bb59782c0 in the front for 20 (enemy HP 30)", "time": "2026-12-12T10:51:06.526410184Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [433 72]: wall (2/3 steps)", "time": "2026-12-12T10:51:08.028538795Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [437 21]: wall (3/4 steps)", "time": "2026-12-12T10:51:09.521366769Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [428 73]: wall (4/5 steps)", "time": "2026-12-12T10:51:09.521369696Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [436 21]: wall (3/4 steps)", "time": "2026-12-12T10:51:09.521372204Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [434 21]: wall (3/4 steps)", "time": "2026-12-12T10:51:11.021554504Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [429 70]: wall (2/3 steps)", "time": "2026-12-12T10:51:11.021556626Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [433 21]: wall (3/4 steps)", "time": "2026-12-12T10:51:11.021558554Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [431 21]: wall (3/4 steps)", "time": "2026-12-12T10:51:12.521253377Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 hit enemy aab9cab2e704ad6e11d983e94d3397bd in the front for 20 (enemy HP 60)", "time": "2026-12-12T10:51:12.523609233Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [429 21]: wall (2/3 steps)", "time": "2026-12-12T10:51:14.022630267Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [423 69]: wall (2/3 steps)", "time": "2026-12-12T10:51:14.022632904Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [425 21]: wall (2/3 steps)", "time": "2026-12-12T10:51:14.022638882Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 teleported [444 54] -> [448 58]", "time": "2026-12-12T10:51:14.033429996Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [429 22]: wall (3/4 steps)", "time": "2026-12-12T10:51:15.521911731Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [429 68]: wall (5/6 steps)", "time": "2026-12-12T10:51:15.52191588Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [423 21]: wall (2/3 steps)", "time": "2026-12-12T10:51:15.521918405Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [425 22]: wall (4/5 steps)", "time": "2026-12-12T10:51:17.025953802Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [421 21]: wall (2/3 steps)", "time": "2026-12-12T10:51:17.025962903Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea teleported [428 70] -> [431 70]", "time": "2026-12-12T10:51:17.03485868Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [423 22]: wall (2/3 steps)", "time": "2026-12-12T10:51:18.520948516Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 hit enemy aa2014a66e576f9dbe4c50f4a346cc7a in the back for 50 (enemy HP 25)", "time": "2026-12-12T10:51:18.525039021Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [421 22]: wall (2/3 steps)", "time": "2026-12-12T10:51:20.023421468Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [434 72]: wall (2/3 steps)", "time": "2026-12-12T10:51:20.023423676Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [412 21]: wall (2/3 steps)", "time": "2026-12-12T10:51:20.023425188Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [419 22]: wall (2/3 steps)", "time": "2026-12-12T10:51:21.52423904Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [434 74]: wall (2/3 steps)", "time": "2026-12-12T10:51:21.524242746Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [410 21]: wall (2/3 steps)", "time": "2026-12-12T10:51:21.524245671Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [450 68]: wall (6/7 steps)", "time": "2026-12-12T10:51:23.02900219Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [417 22]: wall (2/3 steps)", "time": "2026-12-12T10:51:23.029005586Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d fell into a hatch at [451 68] and took damage 50 (HP 50/100)", "time": "2026-12-12T10:51:23.041066753Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [417 21]: wall (1/2 steps)", "time": "2026-12-12T10:51:24.522145203Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [413 26]: wall (3/4 steps)", "time": "2026-12-12T10:51:26.021897202Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [417 26]: wall (7/8 steps)", "time": "2026-12-12T10:51:26.021902213Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d died at [452 60]", "time": "2026-12-12T10:51:26.030721966Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d fell into a hatch at [452 60] and died (HP 50 of 100, at or below half max)", "time": "2026-12-12T10:51:26.030723226Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [410 26]: wall (3/4 steps)", "time": "2026-12-12T10:51:27.527103023Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [417 30]: wall (5/6 steps)", "time": "2026-12-12T10:51:30.521062806Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [426 65]: wall (2/3 steps)", "time": "2026-12-12T10:51:32.02597635Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [413 30]: wall (1/2 steps)", "time": "2026-12-12T10:51:33.519460092Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [427 65]: wall (3/4 steps)", "time": "2026-12-12T10:51:33.519462916Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 was hit in the back for 50 from [416 24] (HP 50)", "time": "2026-12-12T10:51:35.032023491Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea teleported [428 70] -> [424 66]", "time": "2026-12-12T10:51:36.53111684Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [408 25]: wall (6/7 steps)", "time": "2026-12-12T10:51:38.025874875Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 path limited to 7/8 steps: cell [419 24] is taken by another mouse", "time": "2026-12-12T10:51:39.526237868Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [434 65]: wall (6/7 steps)", "time": "2026-12-12T10:51:41.020481392Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 was hit in the back for 50 from [417 24] (HP 0)", "time": "2026-12-12T10:51:41.022840615Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 was killed by a hit", "time": "2026-12-12T10:51:41.022960661Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 died at [418 24]", "time": "2026-12-12T10:51:41.022961846Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [408 21]: wall (2/3 steps)", "time": "2026-12-12T10:51:42.52185141Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 hit enemy 0f653621ea73320aa8fea28db991f844 in the front for 20 (enemy HP 80)", "time": "2026-12-12T10:51:44.02515129Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 was hit in the back for 50 from [408 18] (HP 50)", "time": "2026-12-12T10:51:45.525459174Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [405 24]: wall (2/3 steps)", "time": "2026-12-12T10:51:47.023273359Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [405 26]: wall (2/3 steps)", "time": "2026-12-12T10:51:48.522622253Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [406 26]: wall (3/4 steps)", "time": "2026-12-12T10:51:50.023450982Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [408 26]: wall (2/3 steps)", "time": "2026-12-12T10:51:51.529559231Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [411 29]: wall (4/5 steps)", "time": "2026-12-12T10:51:53.021386728Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [407 30]: wall (2/3 steps)", "time": "2026-12-12T10:51:57.522599013Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [406 34]: wall (3/4 steps)", "time": "2026-12-12T10:51:59.023079463Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 fell into a hatch at [444 73] and took damage 50 (HP 50/100)", "time": "2026-12-12T10:51:59.035274023Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [406 36]: wall (2/3 steps)", "time": "2026-12-12T10:52:00.523331148Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [406 38]: wall (2/3 steps)", "time": "2026-12-12T10:52:02.036407396Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [406 40]: wall (2/3 steps)", "time": "2026-12-12T10:52:03.525430181Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [410 46]: wall (4/5 steps)", "time": "2026-12-12T10:52:06.525257246Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [410 48]: wall (2/3 steps)", "time": "2026-12-12T10:52:08.024924765Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [409 42]: wall (7/8 steps)", "time": "2026-12-12T10:52:09.524879069Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [409 46]: wall (4/5 steps)", "time": "2026-12-12T10:52:14.021140621Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [409 48]: wall (2/3 steps)", "time": "2026-12-12T10:52:15.523053064Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [409 50]: wall (2/3 steps)", "time": "2026-12-12T10:52:17.022489527Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [409 52]: wall (2/3 steps)", "time": "2026-12-12T10:52:18.522243916Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [409 54]: wall (2/3 steps)", "time": "2026-12-12T10:52:20.031534451Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [406 57]: wall (3/4 steps)", "time": "2026-12-12T10:52:23.024735438Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea path limited to 0/1 steps: cell [448 80] is taken by another mouse", "time": "2026-12-12T10:52:24.532387638Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [406 66]: wall (4/5 steps)", "time": "2026-12-12T10:52:26.024760613Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [410 66]: wall (3/4 steps)", "time": "2026-12-12T10:52:29.025083044Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [410 68]: wall (2/3 steps)", "time": "2026-12-12T10:52:30.521813547Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [409 70]: wall (5/6 steps)", "time": "2026-12-12T10:52:33.523519999Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [405 75]: wall (6/7 steps)", "time": "2026-12-12T10:52:36.520873107Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [406 78]: wall (4/5 steps)", "time": "2026-12-12T10:52:38.026450095Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [406 80]: wall (2/3 steps)", "time": "2026-12-12T10:52:39.521729664Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [412 73]: wall (5/6 steps)", "time": "2026-12-12T10:52:42.523741938Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [414 73]: wall (2/3 steps)", "time": "2026-12-12T10:52:44.027661003Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 died at [414 75]", "time": "2026-12-12T10:52:47.039733081Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 fell into a hatch at [414 75] and died (HP 50 of 100, at or below half max)", "time": "2026-12-12T10:52:47.039734672Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [458 82]: wall (2/3 steps)", "time": "2026-12-12T10:52:48.522508994Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [458 80]: wall (4/5 steps)", "time": "2026-12-12T10:52:50.023219864Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea teleported [453 76] -> [458 84]", "time": "2026-12-12T10:52:53.037924842Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [458 78]: wall (7/8 steps)", "time": "2026-12-12T10:52:54.526192844Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [458 81]: wall (6/7 steps)", "time": "2026-12-12T10:52:57.523419851Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 teleported [460 79] -> [453 81]", "time": "2026-12-12T10:53:06.535165431Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea was hit in the side for 30 from [450 72] (HP 0)", "time": "2026-12-12T10:53:12.524846904Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea was killed by a hit", "time": "2026-12-12T10:53:12.524893357Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea died at [451 72]", "time": "2026-12-12T10:53:12.524895748Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 teleported [453 76] -> [452 71]", "time": "2026-12-12T10:53:14.040406837Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [445 69]: wall (2/3 steps)", "time": "2026-12-12T10:53:17.028855937Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [443 69]: wall (2/3 steps)", "time": "2026-12-12T10:53:18.522332287Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 hit enemy 68507f16d01fb85488ca99b97d404178 in the front for 20 (enemy HP 5)", "time": "2026-12-12T10:53:21.527396068Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 was hit in the back for 50 from [444 72] (HP 0)", "time": "2026-12-12T10:53:23.025963758Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 was killed by a hit", "time": "2026-12-12T10:53:23.026062128Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 died at [443 72]", "time": "2026-12-12T10:53:23.02606686Z"}
+{"message": "trip lost 7 mice — points penalty -1 (0.5% each)", "time": "2026-12-12T10:53:23.056867191Z"}
+{"message": "no mice left in the maze — the squad respawns in 5 turn(s)", "time": "2026-12-12T10:53:23.056870439Z"}
+{"message": "no mice left in the maze — respawned 7 in respawn room 232", "time": "2026-12-12T10:53:30.544649435Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [60 222]: wall (4/5 steps)", "time": "2026-12-12T10:53:32.027233781Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [61 222]: wall (2/3 steps)", "time": "2026-12-12T10:53:32.027237347Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [62 222]: wall (2/3 steps)", "time": "2026-12-12T10:53:32.027239249Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [62 223]: wall (7/8 steps)", "time": "2026-12-12T10:53:33.524241495Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [61 225]: cannot enter respawn room 231 from the maze (3/8 steps)", "time": "2026-12-12T10:53:35.023813542Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [61 225]: cannot enter respawn room 231 from the maze (0/7 steps)", "time": "2026-12-12T10:53:35.023816727Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [65 230]: wall (4/5 steps)", "time": "2026-12-12T10:53:35.023822371Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 gave up its spawn immunity by attacking", "time": "2026-12-12T10:53:35.02628173Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 hit enemy 2010f959db7990bec7e32792b2e57d20 in the front for 20 (enemy HP 30)", "time": "2026-12-12T10:53:35.026764011Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea path limited to 2/3 steps: cell [62 225] is taken by another mouse", "time": "2026-12-12T10:53:35.031731498Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [70 226]: wall (4/5 steps)", "time": "2026-12-12T10:53:36.523357175Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 at [74 211] picked up 1 coin (cheese 0/2, coins 1/5)", "time": "2026-12-12T10:53:36.539998445Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [61 238]: wall (7/8 steps)", "time": "2026-12-12T10:53:38.026403031Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [76 225]: wall (2/3 steps)", "time": "2026-12-12T10:53:39.523418977Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [69 239]: wall (2/3 steps)", "time": "2026-12-12T10:53:41.025360272Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [61 245]: wall (3/4 steps)", "time": "2026-12-12T10:53:41.025365139Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [58 245]: wall (3/4 steps)", "time": "2026-12-12T10:53:41.025370172Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [61 248]: wall (3/4 steps)", "time": "2026-12-12T10:53:42.524442321Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [58 248]: wall (3/4 steps)", "time": "2026-12-12T10:53:42.524445661Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc path limited to 6/8 steps: cell [64 228] is taken by another mouse", "time": "2026-12-12T10:53:42.531301479Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [66 242]: wall (2/3 steps)", "time": "2026-12-12T10:53:44.025903261Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 hit enemy 1560bd12e919e9316359eb4a78505c12 in the back for 50 (enemy HP 50)", "time": "2026-12-12T10:53:44.028879371Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [68 242]: wall (2/3 steps)", "time": "2026-12-12T10:53:45.522330577Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [61 254]: wall (4/5 steps)", "time": "2026-12-12T10:53:45.522333436Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [58 254]: wall (4/5 steps)", "time": "2026-12-12T10:53:45.522337826Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 path limited to 5/6 steps: cell [80 235] is taken by another mouse", "time": "2026-12-12T10:53:45.528681839Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [70 242]: wall (2/3 steps)", "time": "2026-12-12T10:53:47.023517605Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [62 254]: wall (7/8 steps)", "time": "2026-12-12T10:53:47.02352096Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [70 246]: wall (4/5 steps)", "time": "2026-12-12T10:53:48.525200243Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 path limited to 2/3 steps: cell [65 255] is taken by another mouse", "time": "2026-12-12T10:53:48.530959264Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 dash missed enemy d1b76483f6f8d7c08c73490f757f2a68: the target at [65 256] is not right in front of the head at [64 255]", "time": "2026-12-12T10:53:48.531478339Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [70 248]: wall (2/3 steps)", "time": "2026-12-12T10:53:50.029353388Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [82 231]: wall (2/3 steps)", "time": "2026-12-12T10:53:50.029357179Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 fell into a hatch at [83 230] and took damage 50 (HP 50/100)", "time": "2026-12-12T10:53:50.044494161Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [70 250]: wall (2/3 steps)", "time": "2026-12-12T10:53:51.521418206Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [67 246]: wall (3/4 steps)", "time": "2026-12-12T10:53:51.521422327Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [82 232]: wall (2/3 steps)", "time": "2026-12-12T10:53:51.521425917Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [66 249]: wall (2/3 steps)", "time": "2026-12-12T10:53:51.521429186Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [70 252]: wall (2/3 steps)", "time": "2026-12-12T10:53:53.027166473Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [82 234]: wall (2/3 steps)", "time": "2026-12-12T10:53:53.027172415Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [62 256]: wall (5/6 steps)", "time": "2026-12-12T10:53:54.529929841Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [82 236]: wall (2/3 steps)", "time": "2026-12-12T10:53:54.529933277Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc was hit in the side for 30 from [63 229] (HP 70)", "time": "2026-12-12T10:53:54.532981558Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [74 255]: wall (2/3 steps)", "time": "2026-12-12T10:53:56.031085452Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [86 238]: wall (6/7 steps)", "time": "2026-12-12T10:53:56.031092043Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 was hit in the back for 50 from [83 235] (HP 0)", "time": "2026-12-12T10:53:56.033740386Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc was hit in the back for 50 from [64 234] (HP 20)", "time": "2026-12-12T10:53:56.033799035Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 was killed by a hit", "time": "2026-12-12T10:53:56.034000448Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 died at [83 236]", "time": "2026-12-12T10:53:56.034008085Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 path limited to 4/8 steps: cell [64 252] is taken by another mouse", "time": "2026-12-12T10:53:56.040335528Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [78 254]: wall (3/4 steps)", "time": "2026-12-12T10:53:57.522117943Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [74 242]: wall (2/3 steps)", "time": "2026-12-12T10:53:57.522121025Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc was hit in the side for 30 from [63 229] (HP 0)", "time": "2026-12-12T10:53:57.525428305Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc was killed by a hit", "time": "2026-12-12T10:53:57.52552189Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc died at [64 229]", "time": "2026-12-12T10:53:57.525524108Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [74 244]: wall (2/3 steps)", "time": "2026-12-12T10:53:59.025773434Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 hit enemy fdb105b0f88cb919e0e1ffcb3f5a8524 in the front for 20 (enemy HP 80)", "time": "2026-12-12T10:53:59.029200338Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 was hit in the back for 50 from [89 228] (HP 50)", "time": "2026-12-12T10:54:00.528284743Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [82 242]: wall (3/4 steps)", "time": "2026-12-12T10:54:02.03588424Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [86 242]: wall (4/5 steps)", "time": "2026-12-12T10:54:03.521285517Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [74 246]: wall (6/7 steps)", "time": "2026-12-12T10:54:05.022572019Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [88 242]: wall (2/3 steps)", "time": "2026-12-12T10:54:05.022573873Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [74 250]: wall (4/5 steps)", "time": "2026-12-12T10:54:06.521951912Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [86 246]: wall (4/5 steps)", "time": "2026-12-12T10:54:06.521955103Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 was hit in the side for 30 from [91 227] (HP 70)", "time": "2026-12-12T10:54:06.524267465Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [78 250]: wall (4/5 steps)", "time": "2026-12-12T10:54:08.036685176Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [86 250]: wall (2/3 steps)", "time": "2026-12-12T10:54:12.525258512Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 was hit in the front for 20 from [87 228] (HP 50)", "time": "2026-12-12T10:54:12.528348744Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 hit enemy d1b76483f6f8d7c08c73490f757f2a68 in the front for 20 (enemy HP 5)", "time": "2026-12-12T10:54:12.528391108Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [85 262]: wall (2/3 steps)", "time": "2026-12-12T10:54:14.024063751Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 was hit in the back for 50 from [92 234] (HP 0)", "time": "2026-12-12T10:54:15.524617133Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 was killed by a hit", "time": "2026-12-12T10:54:15.524722546Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 died at [92 235]", "time": "2026-12-12T10:54:15.524724799Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [86 260]: wall (5/6 steps)", "time": "2026-12-12T10:54:17.022183571Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [86 263]: wall (2/3 steps)", "time": "2026-12-12T10:54:20.022318883Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 path limited to 7/8 steps: cell [88 228] is taken by another mouse", "time": "2026-12-12T10:54:20.028319531Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [86 265]: wall (2/3 steps)", "time": "2026-12-12T10:54:21.52826517Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 was hit in the front for 20 from [88 228] (HP 30)", "time": "2026-12-12T10:54:21.531353075Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 fell into a hatch at [88 265] and took damage 50 (HP 50/100)", "time": "2026-12-12T10:54:23.039775717Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [92 266]: wall (2/3 steps)", "time": "2026-12-12T10:54:26.021663453Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [94 266]: wall (2/3 steps)", "time": "2026-12-12T10:54:27.529671007Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [96 266]: wall (2/3 steps)", "time": "2026-12-12T10:54:29.034598836Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [98 266]: wall (2/3 steps)", "time": "2026-12-12T10:54:30.523165613Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [100 266]: wall (2/3 steps)", "time": "2026-12-12T10:54:32.023722726Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [102 266]: wall (2/3 steps)", "time": "2026-12-12T10:54:33.521392876Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [106 265]: wall (5/6 steps)", "time": "2026-12-12T10:54:36.52262325Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [110 266]: wall (5/6 steps)", "time": "2026-12-12T10:54:38.025409634Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea fell into a hatch at [88 265] and took damage 50 (HP 50/100)", "time": "2026-12-12T10:54:38.037436985Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [114 269]: wall (2/3 steps)", "time": "2026-12-12T10:54:41.025998185Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [116 269]: wall (2/3 steps)", "time": "2026-12-12T10:54:42.525820909Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [118 269]: wall (2/3 steps)", "time": "2026-12-12T10:54:44.023400728Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [118 270]: wall (3/4 steps)", "time": "2026-12-12T10:54:45.523177425Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 was hit in the front for 20 from [88 228] (HP 10)", "time": "2026-12-12T10:54:47.030825487Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 was hit in the front for 20 from [92 234] (HP 0)", "time": "2026-12-12T10:54:48.536265694Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 was killed by a hit", "time": "2026-12-12T10:54:48.536433275Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 died at [92 233], dropped a bag: 1 coins", "time": "2026-12-12T10:54:48.53644658Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [126 274]: wall (3/4 steps)", "time": "2026-12-12T10:54:51.524255303Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [130 274]: wall (4/5 steps)", "time": "2026-12-12T10:54:53.027045968Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [136 278]: wall (2/3 steps)", "time": "2026-12-12T10:54:57.523225007Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 died at [135 276]", "time": "2026-12-12T10:54:59.029925888Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 fell into a hatch at [135 276] and died (HP 50 of 100, at or below half max)", "time": "2026-12-12T10:54:59.029928941Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [100 262]: wall (5/6 steps)", "time": "2026-12-12T10:55:02.028679062Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d hit by rolling ball at [93 260], damage 75 (HP 25/100)", "time": "2026-12-12T10:55:03.535012519Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [94 262]: wall (4/5 steps)", "time": "2026-12-12T10:55:11.024916958Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [94 264]: wall (2/3 steps)", "time": "2026-12-12T10:55:12.524225688Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [85 266]: wall (7/8 steps)", "time": "2026-12-12T10:55:35.023370621Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [101 274]: wall (5/6 steps)", "time": "2026-12-12T10:55:42.523358645Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [101 276]: wall (2/3 steps)", "time": "2026-12-12T10:55:44.022403293Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d at [100 268] picked up from a bag: 1 belt (cheese 0/2, coins 0/5)", "time": "2026-12-12T10:55:45.536877603Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [98 277]: wall (3/4 steps)", "time": "2026-12-12T10:55:50.025553262Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [106 273]: wall (2/3 steps)", "time": "2026-12-12T10:55:56.026397584Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [109 276]: wall (3/4 steps)", "time": "2026-12-12T10:55:59.030326182Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea teleported [128 273] -> [136 274]", "time": "2026-12-12T10:56:02.044807972Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d teleported [108 274] -> [106 267]", "time": "2026-12-12T10:56:03.534300791Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [110 265]: wall (7/8 steps)", "time": "2026-12-12T10:56:05.021699531Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [110 270]: wall (3/4 steps)", "time": "2026-12-12T10:56:08.028292421Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [112 270]: wall (2/3 steps)", "time": "2026-12-12T10:56:09.521866719Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [114 270]: wall (2/3 steps)", "time": "2026-12-12T10:56:11.02746397Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d died at [120 272], dropped a bag: 1 belt", "time": "2026-12-12T10:56:14.042461541Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d fell into a hatch at [120 272] and died (HP 25 of 100, at or below half max)", "time": "2026-12-12T10:56:14.042470531Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [131 261]: wall (2/3 steps)", "time": "2026-12-12T10:56:15.525839211Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [133 261]: wall (2/3 steps)", "time": "2026-12-12T10:56:17.024824347Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea died at [133 260]", "time": "2026-12-12T10:56:17.03906267Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea fell into a hatch at [133 260] and died (HP 50 of 100, at or below half max)", "time": "2026-12-12T10:56:17.039064997Z"}
+{"message": "no mice left in the maze — the squad respawns in 5 turn(s)", "time": "2026-12-12T10:56:17.057450112Z"}
+{"message": "no mice left in the maze — respawned 7 in respawn room 71", "time": "2026-12-12T10:56:24.54837672Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [583 768]: wall (7/8 steps)", "time": "2026-12-12T10:56:26.024162501Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [584 773]: wall (2/3 steps)", "time": "2026-12-12T10:56:26.024171045Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [585 767]: cannot enter respawn room 71 from the maze (0/5 steps)", "time": "2026-12-12T10:56:27.524576863Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [577 771]: wall (7/8 steps)", "time": "2026-12-12T10:56:27.524582523Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [576 771]: wall (7/8 steps)", "time": "2026-12-12T10:56:27.524613361Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea gave up its spawn immunity by attacking", "time": "2026-12-12T10:56:27.526883055Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea hit enemy fe3b9756f98682c5a627ad1c8bfda11d in the front for 20 (enemy HP 30)", "time": "2026-12-12T10:56:27.52722843Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [576 765]: wall (4/5 steps)", "time": "2026-12-12T10:56:29.025906355Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 gave up its spawn immunity by attacking", "time": "2026-12-12T10:56:29.028692141Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc gave up its spawn immunity by attacking", "time": "2026-12-12T10:56:29.028702121Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 hit enemy 6dcf23460b141e514b1d6f9755af4d9e in the front for 20 (enemy HP 80)", "time": "2026-12-12T10:56:29.029420377Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc hit enemy 6ce9d08840283af769819778e9cc7fac in the front for 20 (enemy HP 80)", "time": "2026-12-12T10:56:29.029424998Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [590 758]: wall (6/7 steps)", "time": "2026-12-12T10:56:30.529497934Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [586 758]: wall (2/3 steps)", "time": "2026-12-12T10:56:30.529500824Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [570 774]: wall (4/5 steps)", "time": "2026-12-12T10:56:30.52950498Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [586 757]: wall (7/8 steps)", "time": "2026-12-12T10:56:30.529508563Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 gave up its spawn immunity by attacking", "time": "2026-12-12T10:56:30.532896913Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 dash missed enemy cb95b7dfaf50ba502446c65a03f45f9b: the target at [585 766] is not right in front of the head at [578 767]", "time": "2026-12-12T10:56:30.533080165Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [586 754]: wall (3/4 steps)", "time": "2026-12-12T10:56:32.024663819Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [573 766]: wall (5/6 steps)", "time": "2026-12-12T10:56:32.024666579Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea was hit in the back for 50 from [587 759] (HP 50)", "time": "2026-12-12T10:56:32.028727423Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [585 757]: wall (2/3 steps)", "time": "2026-12-12T10:56:33.523285292Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [583 754]: wall (3/4 steps)", "time": "2026-12-12T10:56:33.523293181Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc hit enemy fe3b9756f98682c5a627ad1c8bfda11d in the front for 20 (enemy HP 10)", "time": "2026-12-12T10:56:35.031492155Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [583 753]: wall (6/7 steps)", "time": "2026-12-12T10:56:36.526265246Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [582 753]: wall (4/5 steps)", "time": "2026-12-12T10:56:36.526270005Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [582 747]: wall (7/8 steps)", "time": "2026-12-12T10:56:36.526280191Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 dash missed enemy b2470470b46da2e0aa80692e6518527a: the target at [568 768] is not right in front of the head at [569 769]", "time": "2026-12-12T10:56:36.529617958Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [585 749]: wall (4/5 steps)", "time": "2026-12-12T10:56:38.029751129Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [569 766]: wall (2/3 steps)", "time": "2026-12-12T10:56:38.02976371Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea hit enemy fe3b9756f98682c5a627ad1c8bfda11d in the back for 50 (enemy HP 0)", "time": "2026-12-12T10:56:38.03460762Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea killed enemy fe3b9756f98682c5a627ad1c8bfda11d, +1 points (total 1)", "time": "2026-12-12T10:56:38.034805868Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [586 749]: wall (2/3 steps)", "time": "2026-12-12T10:56:39.529824954Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [567 766]: wall (2/3 steps)", "time": "2026-12-12T10:56:39.529827944Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [550 782]: cannot enter respawn room 77 from the maze (2/3 steps)", "time": "2026-12-12T10:56:41.025896328Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [565 766]: wall (2/3 steps)", "time": "2026-12-12T10:56:41.025901455Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [581 745]: wall (2/3 steps)", "time": "2026-12-12T10:56:42.52303376Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [584 745]: wall (5/6 steps)", "time": "2026-12-12T10:56:42.523035992Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [547 783]: wall (4/5 steps)", "time": "2026-12-12T10:56:42.523038901Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [565 765]: wall (3/4 steps)", "time": "2026-12-12T10:56:42.523046404Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [577 745]: wall (4/5 steps)", "time": "2026-12-12T10:56:44.027093671Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 hit enemy d8cd9fce1c97e397eddc13cac0af6f8e in the back for 50 (enemy HP 50)", "time": "2026-12-12T10:56:44.031024269Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [573 746]: wall (5/6 steps)", "time": "2026-12-12T10:56:45.524929692Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [572 746]: wall (5/6 steps)", "time": "2026-12-12T10:56:45.524932968Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [539 780]: wall (1/2 steps)", "time": "2026-12-12T10:56:45.524935396Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [559 766]: wall (2/3 steps)", "time": "2026-12-12T10:56:45.524938788Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 hit enemy 80713e361ad3fc62e84598406a651443 in the back for 50 (enemy HP 50)", "time": "2026-12-12T10:56:47.029854347Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 was hit in the back for 50 from [539 782] (HP 50)", "time": "2026-12-12T10:56:47.029985403Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 path limited to 3/5 steps: cell [536 782] is taken by another mouse", "time": "2026-12-12T10:56:47.035103344Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [555 762]: wall (2/3 steps)", "time": "2026-12-12T10:56:48.526099915Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc hit enemy dd1eb47b4d0e7231ed1b4842629f0dac in the back for 50 (enemy HP 0)", "time": "2026-12-12T10:56:50.027136876Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc killed enemy dd1eb47b4d0e7231ed1b4842629f0dac, +1 points (total 2)", "time": "2026-12-12T10:56:50.027397236Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [574 737]: wall (4/5 steps)", "time": "2026-12-12T10:56:51.542936572Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [556 761]: wall (2/3 steps)", "time": "2026-12-12T10:56:51.542947789Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 hit enemy 3708d217d0ee21dfd61e0b0b7f3c8ee4 in the front for 20 (enemy HP 10)", "time": "2026-12-12T10:56:51.546492858Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [574 735]: wall (2/3 steps)", "time": "2026-12-12T10:56:53.02384811Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [558 757]: wall (6/7 steps)", "time": "2026-12-12T10:56:53.023895254Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 was hit in the back for 50 from [537 784] (HP 0)", "time": "2026-12-12T10:56:53.029017225Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 was killed by a hit", "time": "2026-12-12T10:56:53.029157925Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 died at [538 784]", "time": "2026-12-12T10:56:53.029159976Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 teleported [575 735] -> [574 739]", "time": "2026-12-12T10:56:53.035946403Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea teleported [579 736] -> [581 743]", "time": "2026-12-12T10:56:53.035975251Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [574 734]: wall (6/7 steps)", "time": "2026-12-12T10:56:54.523571947Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [573 735]: wall (2/3 steps)", "time": "2026-12-12T10:56:54.523577734Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [573 733]: wall (2/3 steps)", "time": "2026-12-12T10:56:56.025384925Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 hit enemy b2470470b46da2e0aa80692e6518527a in the back for 50 (enemy HP 50)", "time": "2026-12-12T10:56:56.028805423Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [573 731]: wall (2/3 steps)", "time": "2026-12-12T10:56:57.526824889Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [554 757]: wall (2/3 steps)", "time": "2026-12-12T10:56:57.526828622Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [565 737]: wall (3/4 steps)", "time": "2026-12-12T10:56:59.033665339Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [573 729]: wall (2/3 steps)", "time": "2026-12-12T10:56:59.033673368Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [573 725]: wall (4/5 steps)", "time": "2026-12-12T10:57:00.528388231Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 teleported [568 732] -> [569 724]", "time": "2026-12-12T10:57:00.544502957Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 hit by rolling ball at [552 755], damage 75 (HP 25/100)", "time": "2026-12-12T10:57:00.544592134Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [574 729]: wall (5/6 steps)", "time": "2026-12-12T10:57:02.027414047Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [553 751]: wall (2/3 steps)", "time": "2026-12-12T10:57:02.027418304Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea teleported [579 736] -> [572 731]", "time": "2026-12-12T10:57:02.041205239Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 teleported [548 752] -> [553 744]", "time": "2026-12-12T10:57:03.544425039Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 at [574 723] picked up 1 cheese (cheese 1/2, coins 0/5)", "time": "2026-12-12T10:57:03.553105373Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [570 721]: wall (5/6 steps)", "time": "2026-12-12T10:57:05.022397575Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [569 729]: wall (3/4 steps)", "time": "2026-12-12T10:57:05.022401288Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 teleported [571 721] -> [572 722]", "time": "2026-12-12T10:57:05.030956654Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [570 719]: wall (4/5 steps)", "time": "2026-12-12T10:57:06.524579535Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [551 742]: wall (2/3 steps)", "time": "2026-12-12T10:57:06.524586822Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [570 717]: wall (2/3 steps)", "time": "2026-12-12T10:57:08.026968413Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [549 742]: wall (2/3 steps)", "time": "2026-12-12T10:57:08.026972271Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [547 742]: wall (2/3 steps)", "time": "2026-12-12T10:57:09.523075309Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [569 721]: wall (3/4 steps)", "time": "2026-12-12T10:57:11.026118649Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [545 742]: wall (2/3 steps)", "time": "2026-12-12T10:57:11.026124676Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [569 719]: wall (2/3 steps)", "time": "2026-12-12T10:57:12.523411792Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [543 742]: wall (2/3 steps)", "time": "2026-12-12T10:57:12.523416365Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [577 722]: wall (4/5 steps)", "time": "2026-12-12T10:57:17.023205609Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [578 730]: wall (4/5 steps)", "time": "2026-12-12T10:57:18.52391588Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [552 741]: wall (2/3 steps)", "time": "2026-12-12T10:57:18.523927339Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 fell into a hatch at [578 720] and took damage 50 (HP 50/100)", "time": "2026-12-12T10:57:18.534133819Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 ate 1 cheese: HP 50 -> 100", "time": "2026-12-12T10:57:20.028257824Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 move truncated at [550 741]: wall (2/3 steps)", "time": "2026-12-12T10:57:20.02826408Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 died at [550 740]", "time": "2026-12-12T10:57:20.039818418Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 fell into a hatch at [550 740] and died (HP 25 of 100, at or below half max)", "time": "2026-12-12T10:57:20.039820294Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [578 717]: wall (4/5 steps)", "time": "2026-12-12T10:57:21.522265296Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [573 713]: wall (4/5 steps)", "time": "2026-12-12T10:57:24.524486727Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [571 713]: wall (2/3 steps)", "time": "2026-12-12T10:57:26.026959461Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [569 713]: wall (2/3 steps)", "time": "2026-12-12T10:57:27.520674226Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [567 713]: wall (2/3 steps)", "time": "2026-12-12T10:57:29.022390821Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 fell into a hatch at [567 712] and took damage 50 (HP 50/100)", "time": "2026-12-12T10:57:29.031776495Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [565 713]: wall (2/3 steps)", "time": "2026-12-12T10:57:30.521467364Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [561 713]: wall (4/5 steps)", "time": "2026-12-12T10:57:32.024463761Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [559 702]: wall (2/3 steps)", "time": "2026-12-12T10:57:36.522221587Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d was hit in the side for 30 from [573 727] (HP 70)", "time": "2026-12-12T10:57:36.524924306Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d path limited to 7/8 steps: cell [572 727] is taken by another mouse", "time": "2026-12-12T10:57:38.033416055Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [578 709]: wall (4/5 steps)", "time": "2026-12-12T10:57:39.52328505Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea dash missed enemy 07935cfb568eae394583fcc5d066b631: the target at [572 732] is not right in front of the head at [571 730]", "time": "2026-12-12T10:57:39.525700932Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 hit by rolling ball at [572 724], damage 75 (HP 25/100)", "time": "2026-12-12T10:57:39.538587895Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [553 701]: wall (3/4 steps)", "time": "2026-12-12T10:57:41.026986756Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [577 709]: wall (3/4 steps)", "time": "2026-12-12T10:57:41.026993813Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea was hit in the back for 50 from [571 731] (HP 0)", "time": "2026-12-12T10:57:41.030163436Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea was hit in the front for 20 from [571 729] (HP 0)", "time": "2026-12-12T10:57:41.030170938Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea was killed by a hit", "time": "2026-12-12T10:57:41.030396407Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea died at [571 730]", "time": "2026-12-12T10:57:41.030401131Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [553 697]: wall (4/5 steps)", "time": "2026-12-12T10:57:42.523098311Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 path limited to 0/1 steps: cell [571 725] is taken by another mouse", "time": "2026-12-12T10:57:42.529512391Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d fell into a hatch at [578 720] and took damage 50 (HP 20/100)", "time": "2026-12-12T10:57:42.530361536Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 died at [571 724]", "time": "2026-12-12T10:57:42.536415384Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 was crushed by a rolling ball at [571 724] (damage 75)", "time": "2026-12-12T10:57:42.536417618Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [573 701]: wall (4/5 steps)", "time": "2026-12-12T10:57:44.022715952Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [569 701]: wall (4/5 steps)", "time": "2026-12-12T10:57:45.520895114Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc teleported [571 701] -> [579 703]", "time": "2026-12-12T10:57:45.531137092Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [578 701]: wall (1/2 steps)", "time": "2026-12-12T10:57:48.525606448Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [581 699]: wall (2/3 steps)", "time": "2026-12-12T10:57:51.531248635Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d died at [567 712]", "time": "2026-12-12T10:57:51.551065612Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d fell into a hatch at [567 712] and died (HP 20 of 100, at or below half max)", "time": "2026-12-12T10:57:51.551068391Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc hit enemy c58b4db60563a079074a1b3a93cc9ee0 in the front for 20 (enemy HP 80)", "time": "2026-12-12T10:57:53.028578756Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [581 689]: wall (2/3 steps)", "time": "2026-12-12T10:57:56.023066805Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [578 696]: wall (2/3 steps)", "time": "2026-12-12T10:57:59.023150399Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [582 689]: wall (2/3 steps)", "time": "2026-12-12T10:58:03.522488234Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 died at [551 688]", "time": "2026-12-12T10:58:05.03331114Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 fell into a hatch at [551 688] and died (HP 50 of 100, at or below half max)", "time": "2026-12-12T10:58:05.033312641Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [577 689]: wall (3/4 steps)", "time": "2026-12-12T10:58:08.024435864Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [577 687]: wall (2/3 steps)", "time": "2026-12-12T10:58:09.519902945Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [577 685]: wall (2/3 steps)", "time": "2026-12-12T10:58:11.023729638Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [577 681]: wall (4/5 steps)", "time": "2026-12-12T10:58:12.526261232Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [577 679]: wall (2/3 steps)", "time": "2026-12-12T10:58:14.025332028Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [578 685]: wall (7/8 steps)", "time": "2026-12-12T10:58:15.522281106Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [577 677]: wall (5/6 steps)", "time": "2026-12-12T10:58:18.525946478Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [576 677]: wall (3/4 steps)", "time": "2026-12-12T10:58:20.028771514Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc teleported [578 676] -> [584 680]", "time": "2026-12-12T10:58:20.045745857Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [582 684]: wall (3/4 steps)", "time": "2026-12-12T10:58:24.523018407Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [586 681]: wall (1/2 steps)", "time": "2026-12-12T10:58:27.525501883Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [589 681]: wall (3/4 steps)", "time": "2026-12-12T10:58:29.021506923Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc hit enemy f8f77bc2380eff47d6ce6eaf8c5b5222 in the back for 50 (enemy HP 50)", "time": "2026-12-12T10:58:30.526548378Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [590 677]: wall (1/2 steps)", "time": "2026-12-12T10:58:32.025115043Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [590 675]: wall (2/3 steps)", "time": "2026-12-12T10:58:33.523739976Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [590 673]: wall (2/3 steps)", "time": "2026-12-12T10:58:35.025375207Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [590 671]: wall (2/3 steps)", "time": "2026-12-12T10:58:36.525305281Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [598 667]: wall (2/3 steps)", "time": "2026-12-12T10:58:41.025865562Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc fell into a hatch at [603 665] and took damage 50 (HP 50/100)", "time": "2026-12-12T10:58:44.038232563Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [601 661]: wall (3/4 steps)", "time": "2026-12-12T10:58:47.025218238Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [597 661]: wall (3/4 steps)", "time": "2026-12-12T10:58:50.025230021Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc move truncated at [597 657]: wall (4/5 steps)", "time": "2026-12-12T10:58:51.523809726Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc died at [599 655]", "time": "2026-12-12T10:58:53.034731647Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc fell into a hatch at [599 655] and died (HP 50 of 100, at or below half max)", "time": "2026-12-12T10:58:53.03473566Z"}
+{"message": "trip lost 7 mice — points penalty -1 (0.5% each)", "time": "2026-12-12T10:58:53.046952656Z"}
+{"message": "no mice left in the maze — the squad respawns in 5 turn(s)", "time": "2026-12-12T10:58:53.046953905Z"}
+{"message": "no mice left in the maze — respawned 7 in respawn room 156", "time": "2026-12-12T10:59:00.558543037Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [105 664]: wall (4/5 steps)", "time": "2026-12-12T10:59:02.024605237Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [106 664]: wall (4/5 steps)", "time": "2026-12-12T10:59:02.024607587Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 path limited to 2/4 steps: cell [104 663] is taken by another mouse", "time": "2026-12-12T10:59:02.037794195Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea path limited to 2/4 steps: cell [105 663] is taken by another mouse", "time": "2026-12-12T10:59:02.037796806Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [101 658]: cannot enter respawn room 157 from the maze (5/8 steps)", "time": "2026-12-12T10:59:05.025739255Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 gave up its spawn immunity by attacking", "time": "2026-12-12T10:59:05.029847932Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 hit enemy b69d61ed3b2e50fee90616b55b70f3c4 in the side for 30 (enemy HP 0)", "time": "2026-12-12T10:59:05.030163102Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 killed enemy b69d61ed3b2e50fee90616b55b70f3c4, +1 points (total 2)", "time": "2026-12-12T10:59:05.030449621Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [106 655]: wall (6/7 steps)", "time": "2026-12-12T10:59:06.526273842Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [103 652]: wall (3/4 steps)", "time": "2026-12-12T10:59:06.526277385Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [118 661]: wall (5/6 steps)", "time": "2026-12-12T10:59:06.526280526Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 gave up its spawn immunity by attacking", "time": "2026-12-12T10:59:06.530228294Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 hit enemy a65d09ec55c8c513e5c17fbcb687e076 in the back for 50 (enemy HP 0)", "time": "2026-12-12T10:59:06.530525776Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 was hit in the side for 30 from [103 657] (HP 70)", "time": "2026-12-12T10:59:06.530559567Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 killed enemy a65d09ec55c8c513e5c17fbcb687e076, +1 points (total 3)", "time": "2026-12-12T10:59:06.530673155Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [102 649]: wall (4/5 steps)", "time": "2026-12-12T10:59:08.026031785Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [118 657]: wall (4/5 steps)", "time": "2026-12-12T10:59:08.026039181Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [114 653]: wall (4/5 steps)", "time": "2026-12-12T10:59:08.026042923Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 was hit in the back for 50 from [103 654] (HP 20)", "time": "2026-12-12T10:59:08.029267479Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea path limited to 7/8 steps: cell [103 649] is taken by another mouse", "time": "2026-12-12T10:59:08.035489593Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [102 645]: wall (4/5 steps)", "time": "2026-12-12T10:59:09.523607958Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [105 644]: wall (4/5 steps)", "time": "2026-12-12T10:59:09.523612828Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [122 657]: wall (4/5 steps)", "time": "2026-12-12T10:59:09.523616917Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [114 651]: wall (2/3 steps)", "time": "2026-12-12T10:59:09.523619722Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [105 641]: wall (5/6 steps)", "time": "2026-12-12T10:59:11.023075104Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 move truncated at [105 640]: wall (4/5 steps)", "time": "2026-12-12T10:59:11.023077909Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [124 657]: wall (2/3 steps)", "time": "2026-12-12T10:59:11.023080046Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 was hit in the front for 20 from [104 643] (HP 0)", "time": "2026-12-12T10:59:11.02553844Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 was killed by a hit", "time": "2026-12-12T10:59:11.025578662Z"}
+{"message": "mouse 611cc1b4-5b62-4b7b-bc9b-cf249bd63d28 died at [104 644]", "time": "2026-12-12T10:59:11.025580602Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [105 639]: wall (4/5 steps)", "time": "2026-12-12T10:59:12.522362643Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [126 657]: wall (2/3 steps)", "time": "2026-12-12T10:59:12.522369796Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea gave up its spawn immunity by attacking", "time": "2026-12-12T10:59:12.526150339Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea hit enemy 608ccfc852eee6a212740fc029a2bc4a in the back for 50 (enemy HP 50)", "time": "2026-12-12T10:59:12.526391987Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [128 657]: wall (2/3 steps)", "time": "2026-12-12T10:59:14.024390605Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 hit enemy 5041b2326ec2fcb3124fdbd069b760c5 in the side for 30 (enemy HP 70)", "time": "2026-12-12T10:59:14.028576061Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [130 657]: wall (2/3 steps)", "time": "2026-12-12T10:59:15.528534079Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [121 647]: wall (3/4 steps)", "time": "2026-12-12T10:59:15.528538783Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea fell into a hatch at [106 628] and took damage 50 (HP 50/100)", "time": "2026-12-12T10:59:15.545362702Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [108 629]: wall (6/7 steps)", "time": "2026-12-12T10:59:17.023281156Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [106 625]: wall (4/5 steps)", "time": "2026-12-12T10:59:17.023282987Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [130 653]: wall (4/5 steps)", "time": "2026-12-12T10:59:17.023284817Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 path limited to 7/8 steps: cell [104 634] is taken by another mouse", "time": "2026-12-12T10:59:17.029686857Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [106 623]: wall (6/7 steps)", "time": "2026-12-12T10:59:18.521263732Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [106 622]: wall (3/4 steps)", "time": "2026-12-12T10:59:18.521267795Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [130 651]: wall (2/3 steps)", "time": "2026-12-12T10:59:18.521270319Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [109 618]: wall (5/6 steps)", "time": "2026-12-12T10:59:21.524101936Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [130 649]: wall (2/3 steps)", "time": "2026-12-12T10:59:21.524105532Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 at [103 621] picked up 1 cheese (cheese 1/2, coins 0/5)", "time": "2026-12-12T10:59:21.546909174Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [105 622]: wall (2/3 steps)", "time": "2026-12-12T10:59:23.020655093Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [109 616]: wall (2/3 steps)", "time": "2026-12-12T10:59:23.02065731Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [130 647]: wall (2/3 steps)", "time": "2026-12-12T10:59:23.020658982Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [109 613]: wall (3/4 steps)", "time": "2026-12-12T10:59:24.523695764Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d path limited to 7/8 steps: cell [116 651] is taken by another mouse", "time": "2026-12-12T10:59:24.530045121Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [109 611]: wall (5/6 steps)", "time": "2026-12-12T10:59:26.02449289Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [109 610]: wall (3/4 steps)", "time": "2026-12-12T10:59:26.024495626Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [134 643]: wall (5/6 steps)", "time": "2026-12-12T10:59:26.024498589Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea move truncated at [106 607]: wall (4/5 steps)", "time": "2026-12-12T10:59:27.532357244Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea died at [107 608]", "time": "2026-12-12T10:59:27.549478773Z"}
+{"message": "mouse a98dd8b9-6811-4d21-a19f-d10517bbc6ea fell into a hatch at [107 608] and died (HP 50 of 100, at or below half max)", "time": "2026-12-12T10:59:27.549484713Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [111 609]: wall (2/3 steps)", "time": "2026-12-12T10:59:29.025839175Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [134 645]: wall (6/7 steps)", "time": "2026-12-12T10:59:29.025844072Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [113 609]: wall (2/3 steps)", "time": "2026-12-12T10:59:30.522900498Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d hit enemy aef8109c1e3897a286cd5db548ef9800 in the side for 30 (enemy HP 70)", "time": "2026-12-12T10:59:30.526287916Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [115 609]: wall (2/3 steps)", "time": "2026-12-12T10:59:32.022594198Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [122 651]: wall (2/3 steps)", "time": "2026-12-12T10:59:33.52439671Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [117 603]: wall (4/5 steps)", "time": "2026-12-12T10:59:35.026116744Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc hit by rolling ball at [132 655], damage 75 (HP 25/100)", "time": "2026-12-12T10:59:35.045038696Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 fell into a hatch at [115 604] and took damage 50 (HP 50/100)", "time": "2026-12-12T10:59:35.045053376Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [117 601]: wall (2/3 steps)", "time": "2026-12-12T10:59:36.520490875Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [118 601]: wall (3/4 steps)", "time": "2026-12-12T10:59:38.027499329Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d hit enemy ebab8b92f1349d42ee3c32465889c5cf in the back for 50 (enemy HP 50)", "time": "2026-12-12T10:59:38.030423016Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [120 601]: wall (2/3 steps)", "time": "2026-12-12T10:59:39.521504728Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [122 601]: wall (2/3 steps)", "time": "2026-12-12T10:59:41.021330041Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [141 653]: wall (7/8 steps)", "time": "2026-12-12T10:59:41.021333698Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [134 648]: wall (2/3 steps)", "time": "2026-12-12T10:59:41.021336602Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 teleported [140 655] -> [147 655]", "time": "2026-12-12T10:59:41.030215006Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [126 602]: wall (5/6 steps)", "time": "2026-12-12T10:59:42.522370179Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [146 653]: wall (2/3 steps)", "time": "2026-12-12T10:59:42.522372773Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [138 649]: wall (3/4 steps)", "time": "2026-12-12T10:59:42.522375456Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [127 597]: wall (4/5 steps)", "time": "2026-12-12T10:59:44.025128253Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [145 649]: wall (5/6 steps)", "time": "2026-12-12T10:59:44.025133564Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [140 649]: wall (2/3 steps)", "time": "2026-12-12T10:59:44.025137717Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [126 603]: wall (5/6 steps)", "time": "2026-12-12T10:59:45.524691108Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [145 653]: wall (4/5 steps)", "time": "2026-12-12T10:59:45.524695496Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [126 605]: wall (2/3 steps)", "time": "2026-12-12T10:59:47.026810315Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [138 645]: wall (2/3 steps)", "time": "2026-12-12T10:59:47.026817371Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [140 645]: wall (2/3 steps)", "time": "2026-12-12T10:59:48.522593608Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [126 608]: wall (4/5 steps)", "time": "2026-12-12T10:59:50.024870134Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [139 650]: wall (1/2 steps)", "time": "2026-12-12T10:59:50.024874705Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [142 645]: wall (2/3 steps)", "time": "2026-12-12T10:59:50.024879584Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [141 650]: wall (2/3 steps)", "time": "2026-12-12T10:59:51.523358162Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [144 645]: wall (2/3 steps)", "time": "2026-12-12T10:59:51.523360766Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [117 597]: wall (6/7 steps)", "time": "2026-12-12T10:59:54.522983068Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [142 637]: wall (3/4 steps)", "time": "2026-12-12T10:59:54.52298951Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [118 597]: wall (3/4 steps)", "time": "2026-12-12T10:59:56.024322611Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 hit enemy 48a23bbd264ad8f4cd217b5c018c1097 in the front for 20 (enemy HP 80)", "time": "2026-12-12T10:59:56.029508168Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d hit enemy 2d07c24d7fde16d5dac0901f9bc9e940 in the side for 30 (enemy HP 70)", "time": "2026-12-12T10:59:56.029514566Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [120 597]: wall (2/3 steps)", "time": "2026-12-12T10:59:57.531798865Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [123 594]: wall (4/5 steps)", "time": "2026-12-12T10:59:59.024062423Z"}
+{"message": "mouse 23be5fca-00a3-4909-9d82-dcd70a4636d8 move truncated at [137 645]: wall (2/3 steps)", "time": "2026-12-12T10:59:59.024066326Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [141 633]: wall (2/3 steps)", "time": "2026-12-12T10:59:59.024068279Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc was hit in the side for 30 from [141 635] (HP 0)", "time": "2026-12-12T10:59:59.028337683Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d was hit in the side for 30 from [138 632] (HP 70)", "time": "2026-12-12T10:59:59.028342709Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc was killed by a hit", "time": "2026-12-12T10:59:59.028418435Z"}
+{"message": "mouse 02e76796-4577-476e-97d3-ae7a749997cc died at [141 636]", "time": "2026-12-12T10:59:59.028421729Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 move truncated at [125 594]: wall (2/3 steps)", "time": "2026-12-12T11:00:00.533375081Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d hit enemy 2d07c24d7fde16d5dac0901f9bc9e940 in the back for 50 (enemy HP 20)", "time": "2026-12-12T11:00:02.143219534Z"}
+{"message": "mouse c85f0981-4c33-402a-b2db-435b4c26dfe5 teleported [125 596] -> [124 596]", "time": "2026-12-12T11:00:02.156471478Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 fell into a hatch at [131 595] and took damage 50 (HP 50/100)", "time": "2026-12-12T11:00:02.15649091Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 ate 1 cheese: HP 50 -> 100", "time": "2026-12-12T11:00:03.528765257Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [137 627]: wall (2/3 steps)", "time": "2026-12-12T11:00:03.52876937Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d was hit in the back for 50 from [136 628] (HP 20)", "time": "2026-12-12T11:00:05.034724401Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 hit by rolling ball at [144 595], damage 75 (HP 25/100)", "time": "2026-12-12T11:00:08.038866999Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 at [144 597] picked up 1 coin (cheese 0/2, coins 1/5)", "time": "2026-12-12T11:00:08.043002712Z"}
+{"message": "mouse 2af5a6d9-1294-4439-a35f-dcd94313ea8d move truncated at [133 634]: wall (1/2 steps)", "time": "2026-12-12T11:00:09.52437304Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 died at [144 597], dropped a bag: 1 coins", "time": "2026-12-12T11:00:09.543735523Z"}
+{"message": "mouse 17fd63bf-979f-4dde-90b2-f3f353cc1548 was crushed by a rolling ball at [144 597] (damage 75)", "time": "2026-12-12T11:00:09.543743052Z"}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "roundId": "18557-a11840",
+  "turnsPlayed": 484,
+  "enabledFlags": [
+    "DATS_CARRIER_GUARD",
+    "DATS_EXIT_ZONE",
+    "DATS_SKIP_EMPTY_POST",
+    "DATS_FACE_THREAT",
+    "DATS_NAV_KNOWN"
+  ],
+  "errorsByType": {},
+  "invalidOrders": 0,
+  "truncatedByReason": {
+    "wall": 265,
+    "collision": 59,
+    "spawn": 6,
+    "dead": 13,
+    "trap": 34,
+    "teleport": 12
+  },
+  "mouseDeaths": [],
+  "requestLatencyMsAverage": 165.29,
+  "requestLatencyMsMax": 594.0,
+  "skippedTurns": 0
+}

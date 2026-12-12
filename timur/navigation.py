@@ -1,0 +1,317 @@
+"""Геометрия арены, опасности и поиск пути."""
+from collections import deque
+from math import dist
+
+if __package__:
+    from .world_state import Point, WorldMemory
+else:
+    from world_state import Point, WorldMemory
+
+BALL_STEPS_PER_TURN = 6
+
+
+def manhattan(a: Point, b: Point) -> int:
+    return abs(a[0] - b[0]) + abs(a[1] - b[1])
+
+
+def get_dir_vectors(y_up_sign: int | None) -> dict[str, Point]:
+    up_y = -1 if y_up_sign is None else y_up_sign
+    return {
+        "right": (1, 0),
+        "left": (-1, 0),
+        "up": (0, up_y),
+        "down": (0, -up_y),
+    }
+
+
+def direction_between(src: Point, dst: Point, y_up_sign: int | None) -> str | None:
+    dx, dy = dst[0] - src[0], dst[1] - src[1]
+    for name, (vx, vy) in get_dir_vectors(y_up_sign).items():
+        if (dx, dy) == (vx, vy):
+            return name
+    return None
+
+
+def ball_trajectory(position: Point, velocity: Point, walls: set[Point], steps: int) -> list[Point]:
+    x, y = position
+    vx, vy = velocity
+    path = [position]
+    for _ in range(steps):
+        nxt = (x + vx, y + vy)
+        if nxt in walls:
+            vx, vy = -vx, -vy
+            nxt = (x + vx, y + vy)
+            if nxt in walls:
+                break
+        x, y = nxt
+        path.append(nxt)
+    return path
+
+
+def predict_ball_danger_cells(
+    traps: list[dict], y_up_sign: int | None, walls: set[Point], *, next_turn: bool = False,
+) -> set[Point]:
+    directions = get_dir_vectors(y_up_sign)
+    horizon = BALL_STEPS_PER_TURN * (2 if next_turn else 1)
+    danger: set[Point] = set()
+    for trap in traps:
+        if trap.get("type") != "ball" or not trap.get("active", True):
+            continue
+        path = ball_trajectory(
+            tuple(trap["position"]), directions.get(trap.get("facing", ""), (0, 0)), walls, horizon,
+        )
+        if next_turn:
+            danger.update(path[min(BALL_STEPS_PER_TURN, len(path) - 1):])
+        else:
+            danger.update(path)
+    return danger
+
+
+def hidden_ball_danger_cells(traps: list[dict], memory: WorldMemory, turn_no: int) -> set[Point]:
+    """Учитывает коридор недавно видимого шара, пока его точное положение неизвестно."""
+    directions = get_dir_vectors(memory.y_up_sign)
+    visible_balls = [trap for trap in traps if trap.get("type") == "ball"]
+    danger: set[Point] = set()
+    for (position, facing), seen_at in memory.ball_sightings.items():
+        age = turn_no - seen_at
+        if age <= 0 or facing not in directions:
+            continue
+        vx, vy = directions[facing]
+        x, y = position
+        if any(
+            (other["position"][0] == x if vy else other["position"][1] == y)
+            and manhattan(position, tuple(other["position"])) <= BALL_STEPS_PER_TURN * age
+            and (other.get("facing") in ("up", "down")) == bool(vy)
+            for other in visible_balls
+        ):
+            continue
+        danger.add(position)
+        for sign in (-1, 1):
+            for step in range(1, BALL_STEPS_PER_TURN * (age + 1) + 1):
+                point = (x + sign * step * vx, y + sign * step * vy)
+                if point in memory.walls:
+                    break
+                danger.add(point)
+    return danger
+
+
+def bfs_path(
+    start: Point,
+    goals: set[Point],
+    memory: WorldMemory,
+    danger_cells: set[Point],
+    turn_no: int,
+    max_dist: int = 80,
+    allow_unknown: bool = True,
+    danger_steps: int = 5,
+    avoid_stop: Point | None = None,
+    domain: set[Point] | None = None,
+    unknown_goal_only: bool = False,
+) -> list[Point] | None:
+    """Быстрый BFS до ближайшей клетки из goals. Возвращает список шагов (без start)."""
+    if start in goals:
+        return []
+
+    queue = deque([start])
+    parent: dict[Point, Point | None] = {start: None}
+    dist: dict[Point, int] = {start: 0}
+
+    while queue:
+        cur = queue.popleft()
+        d = dist[cur]
+        if d >= max_dist:
+            continue
+
+        cx, cy = cur
+        for nx, ny in ((cx + 1, cy), (cx - 1, cy), (cx, cy + 1), (cx, cy - 1)):
+            nxt = (nx, ny)
+            if nxt in parent or (domain is not None and nxt not in domain):
+                continue
+            if nxt in memory.walls or (cur, nxt) in memory.blocked_spawn_entries:
+                continue
+            if memory.is_trap_dangerous(nxt, turn_no):
+                continue
+            if nxt in danger_cells and d < danger_steps:
+                continue
+            if nxt == avoid_stop and d + 1 == danger_steps:
+                continue
+            known = nxt in memory.walkable or (unknown_goal_only and nxt in memory.visited_positions)
+            if not known and (not allow_unknown or (unknown_goal_only and nxt not in goals)):
+                continue
+
+            parent[nxt] = cur
+            dist[nxt] = d + 1
+            if nxt in goals and (nxt != avoid_stop or d + 1 > danger_steps):
+                path = []
+                p: Point | None = nxt
+                while p is not None and p != start:
+                    path.append(p)
+                    p = parent[p]
+                path.reverse()
+                return path
+            if known or not unknown_goal_only:
+                queue.append(nxt)
+
+    return None
+
+
+def scout_route(
+    start: Point, goals: set[Point], center: Point, memory: WorldMemory,
+    danger: set[Point], turn_no: int, speed: int, avoid_stop: Point | None,
+    *, domain: set[Point] | None = None, other_route: set[Point] | None = None,
+    prefer_checked: bool = False,
+) -> list[Point] | None:
+    """Выбирает маршрут вглубь лабиринта по разведанным проходам."""
+    queue = deque([(start, 0)])
+    parent: dict[Point, Point | None] = {start: None}
+    overlap = {start: 0}
+    unchecked_at: dict[Point, int | None] = {start: None}
+    other_route = other_route or set()
+    best: Point | None = None
+    best_cost = float("inf")
+    while queue:
+        (x, y), steps = queue.popleft()
+        if steps >= 60:
+            continue
+        current = (x, y)
+        for point in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if point in parent or (domain is not None and point not in domain):
+                continue
+            if point in memory.walls or (current, point) in memory.blocked_spawn_entries:
+                continue
+            if memory.is_trap_dangerous(point, turn_no) or (steps < speed and point in danger):
+                continue
+            next_steps = steps + 1
+            if point == avoid_stop and next_steps == speed:
+                continue
+            if point not in memory.walkable and point not in goals:
+                continue
+            parent[point] = current
+            overlap[point] = overlap[current] + (point in other_route)
+            if prefer_checked:
+                unchecked_at[point] = unchecked_at[current] or (
+                    next_steps if point not in memory.visited_positions else None
+                )
+            if point in goals and (point != avoid_stop or next_steps > speed):
+                cost = dist(point, center) + 0.25 * next_steps + 1.5 * overlap[point]
+                if prefer_checked:
+                    cost -= 1.25 * min(speed, unchecked_at[point] or next_steps)
+                if cost < best_cost:
+                    best, best_cost = point, cost
+            if point in memory.walkable:
+                queue.append((point, next_steps))
+    if best is None:
+        return None
+    path: list[Point] = []
+    while best is not None and best != start:
+        path.append(best)
+        best = parent[best]
+    return path[::-1]
+
+
+def verified_carrier_route(
+    pos: Point, center: Point, exact_exit: Point | None, has_center_hint: bool,
+    memory: WorldMemory, danger: set[Point], turn_no: int, speed: int, avoid_stop: Point | None,
+) -> list[Point] | None:
+    verified = memory.visited_positions
+    if exact_exit is not None and exact_exit in verified and pos != exact_exit:
+        direct = bfs_path(
+            pos, {exact_exit}, memory, danger, turn_no, max_dist=150,
+            danger_steps=speed, avoid_stop=avoid_stop, domain=verified,
+        )
+        if direct:
+            return direct
+    if not has_center_hint:
+        return None
+    radius = dist(pos, center)
+    forward = {
+        point for point in verified
+        if dist(point, center) <= radius - 2
+        and not memory.is_trap_dangerous(point, turn_no)
+    }
+    for goals in (forward & memory.scout_passages, forward):
+        if goals:
+            path = scout_route(
+                pos, goals, center, memory, danger, turn_no, speed, avoid_stop, domain=verified,
+            )
+            if path:
+                return path
+    return None
+
+
+def staging_route(
+    mid: str, pos: Point, memory: WorldMemory, danger: set[Point],
+    turn_no: int, speed: int, avoid_stop: Point | None,
+) -> list[Point] | None:
+    """Меняет безопасный участок ожидания при остановке или петле в проверенных проходах."""
+    tried = memory.tried_staging.setdefault(mid, set())
+    previous = memory.staging_targets.get(mid)
+    if previous is not None:
+        if previous != pos:
+            path = bfs_path(
+                pos, {previous}, memory, danger, turn_no, max_dist=40,
+                danger_steps=speed, avoid_stop=avoid_stop, domain=memory.visited_positions,
+            )
+            if path:
+                return path
+        tried.add(previous)
+        memory.staging_targets.pop(mid, None)
+    recent = memory.recent_positions.get(mid, ())
+    if not memory.is_looping(mid):
+        return None
+    candidates = {
+        point for point in memory.visited_positions
+        if 3 <= manhattan(point, pos) <= 20 and point not in tried and point not in recent
+    }
+    for goals in (candidates & memory.scout_passages, candidates):
+        if goals:
+            path = bfs_path(
+                pos, goals, memory, danger, turn_no, max_dist=40,
+                danger_steps=speed, avoid_stop=avoid_stop, domain=memory.visited_positions,
+            )
+            if path:
+                memory.staging_targets[mid] = path[-1]
+                return path
+    return None
+
+
+def visible_inward_route(
+    pos: Point, center: Point, memory: WorldMemory, danger: set[Point],
+    turn_no: int, speed: int, blocked_stops: set[Point], avoid_stop: Point | None,
+) -> list[Point] | None:
+    radius = manhattan(pos, center)
+    known = memory.walkable | memory.visited_positions
+    candidates = set()
+    for dx in range(-speed, speed + 1):
+        reach = speed - abs(dx)
+        for dy in range(-reach, reach + 1):
+            point = (pos[0] + dx, pos[1] + dy)
+            if point in known and point not in blocked_stops and manhattan(point, center) <= radius - 2:
+                candidates.add(point)
+    if not candidates:
+        return None
+    strong = {point for point in candidates if manhattan(point, center) <= radius - min(4, speed)}
+    for goals in (strong, candidates - strong):
+        if goals:
+            route = bfs_path(
+                pos, goals, memory, danger, turn_no, max_dist=speed,
+                danger_steps=speed, avoid_stop=avoid_stop,
+                allow_unknown=False, unknown_goal_only=True,
+            )
+            if route:
+                return route
+    return None
+
+
+def safe_move_prefix(
+    path: list[Point], speed: int, scout: bool, memory: WorldMemory,
+    danger: set[Point], turn_no: int,
+) -> list[Point]:
+    planned = []
+    for point in path[:speed]:
+        if point in danger or memory.is_trap_dangerous(point, turn_no):
+            break
+        planned.append(point)
+        if scout and point not in memory.visited_positions:
+            break
+    return planned

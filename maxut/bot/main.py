@@ -42,6 +42,7 @@ def run():
         if not logger:
             return
         payload = {"schema": 1, "roundId": previous_round, "turnsPlayed": played,
+                   "enabledFlags": list(config.enabled_flags()),
                    "errorsByType": dict(logger.error_counts), "invalidOrders": invalid_count,
                    "truncatedByReason": dict(reason_counts), "mouseDeaths": deaths,
                    "requestLatencyMsAverage": round(sum(latencies) / len(latencies), 2) if latencies else 0,

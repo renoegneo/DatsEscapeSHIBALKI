@@ -371,8 +371,9 @@ def try_dash_attack(
 class BotStrategy:
     """Основная стратегия отряда: разведка, сбор монет/экипировки, эвакуация и бой."""
 
-    def __init__(self, memory: WorldMemory) -> None:
+    def __init__(self, memory: WorldMemory, *, flags=()) -> None:
         self.memory = memory
+        self.flags = frozenset(flags)
 
     def assign_roles(self, mice: list[dict], center: Point) -> None:
         by_id = {mouse["id"]: mouse for mouse in mice}
@@ -410,7 +411,7 @@ class BotStrategy:
             )
             self.memory.carrier_id = carrier["id"] if carrier else None
 
-    def decide_turn(self, arena: dict) -> dict:
+    def decide_turn(self, arena: dict, *, trace: dict | None = None) -> dict:
         self.memory.update(arena)
 
         round_id = arena["roundId"]
@@ -434,6 +435,10 @@ class BotStrategy:
         scout_targets: set[Point] = set()
         scout_passage_plan: set[Point] = set()
 
+        def record(mid, role, branch, goal=None, reason=None):
+            if trace is not None:
+                trace[mid] = {"role": role, "branch": branch, "target": goal, "reason": reason}
+
         ordered_mice = sorted(
             mice,
             key=lambda mouse: (
@@ -447,6 +452,7 @@ class BotStrategy:
             mid = mouse["id"]
             scout = mid in self.memory.scout_ids
             carrier = mid == self.memory.carrier_id
+            role = "scout" if scout else "carrier" if carrier else "collector"
             pos = tuple(mouse["position"])
             speed = mouse.get("speed", 5)
             avoid_stop = self.memory.last_collision_destinations.get(mid)
@@ -478,12 +484,14 @@ class BotStrategy:
                         escape.pop()
                     if escape:
                         commands.append({"id": mid, "path": [list(cell) for cell in escape]})
+                        record(mid, role, "escape_hazard", escape[-1])
                         reserved_end_cells.add(escape[-1])
                         continue
 
             # Лечение на безопасной клетке, в том числе перед следующим проходом шара.
             if start_safe and cheese > 0 and (hp * 2 <= max_hp or (hp * 4 <= 3 * max_hp and pos in next_ball_cells)):
                 commands.append({"id": mid, "heal": 1})
+                record(mid, role, "heal", pos)
                 reserved_end_cells.add(pos)
                 continue
 
@@ -492,6 +500,7 @@ class BotStrategy:
                 dash_cmd = try_dash_attack(mouse, enemies, self.memory, danger_cells, turn_no)
                 if dash_cmd is not None:
                     commands.append(dash_cmd)
+                    record(mid, role, "attack", dash_cmd["target"])
                     continue
 
             # 3. Если рядом опасный враг с готовым рывком — повернуться к нему лицом (защита от 50 HP в спину)
@@ -511,6 +520,7 @@ class BotStrategy:
                         face = "up" if dy * up_y > 0 else "down"
                     if face != mouse.get("facing"):
                         commands.append({"id": mid, "facing": face})
+                        record(mid, role, "face_threat", near_threat)
                         reserved_end_cells.add(pos)
                         continue
 
@@ -524,26 +534,35 @@ class BotStrategy:
             )
 
             path: list[Point] | None = None
+            branch, reason = "explore", "no_safe_frontier"
             if not loaded_carrier and not scout and (
                 self.memory.is_looping(mid) or mid in self.memory.staging_targets
             ):
                 path = staging_route(mid, pos, self.memory, danger_cells, turn_no, speed, avoid_stop)
+                if path:
+                    branch = "staging"
                 if not path and start_safe:
                     look = self.memory.inspect_new_direction(mid, pos, mouse["facing"])
                     if look:
                         commands.append({"id": mid, "facing": look})
+                        record(mid, role, "inspect", look)
                         reserved_end_cells.add(pos)
                         continue
             if loaded_carrier:
+                branch = "verified_carrier"
                 path = verified_carrier_route(
                     pos, center, exact_exit, has_center_hint, self.memory, danger_cells, turn_no, speed, avoid_stop,
                 )
                 if not path:
                     path = staging_route(mid, pos, self.memory, danger_cells, turn_no, speed, avoid_stop)
+                    if path:
+                        branch = "staging"
                 if not path:
+                    record(mid, role, branch, exact_exit, "no_verified_route")
                     reserved_end_cells.add(pos)
                     continue
             elif path is None and must_evacuate and exact_exit is not None and 0 < dist_to_center <= 150:
+                branch = "evacuate"
                 path = bfs_path(
                     pos, {center}, self.memory, danger_cells, turn_no,
                     max_dist=150, danger_steps=speed, avoid_stop=avoid_stop,
@@ -572,12 +591,14 @@ class BotStrategy:
                 unclaimed_coins = self.memory.known_coins.keys() - claimed_targets
                 available_targets = (unclaimed_coins or targets - claimed_targets) if carrier else targets - claimed_targets
                 if available_targets:
+                    branch = "loot"
                     path = bfs_path(pos, available_targets, self.memory, danger_cells, turn_no, max_dist=50, danger_steps=speed, avoid_stop=avoid_stop)
                     if path:
                         claimed_targets.add(path[-1])
 
             # 5. Если видимых целей нет — идём к границе тумана войны (или к центру)
             if path is None:
+                branch = "explore"
                 frontier: set[Point] = set()
                 for wx, wy in self.memory.walkable:
                     for nx, ny in ((wx + 1, wy), (wx - 1, wy), (wx, wy + 1), (wx, wy - 1)):
@@ -585,6 +606,8 @@ class BotStrategy:
                         if nxt not in self.memory.walkable and nxt not in self.memory.walls:
                             frontier.add(nxt)
                 frontier -= claimed_targets
+                if not frontier:
+                    reason = "no_frontier"
                 avoid_area = self.memory.avoid_scout_area(mid, turn_no) if scout else None
                 if avoid_area is not None:
                     for radius in (6, 2, 0):
@@ -647,6 +670,8 @@ class BotStrategy:
 
             if not path and not loaded_carrier:
                 path = staging_route(mid, pos, self.memory, danger_cells, turn_no, speed, avoid_stop)
+                if path:
+                    branch = "staging"
 
             if path:
                 step_path = safe_move_prefix(path, speed, scout, self.memory, danger_cells, turn_no)
@@ -656,13 +681,20 @@ class BotStrategy:
                 if (start_safe and cheese > 0 and hp * 4 <= 3 * max_hp
                     and step_path and step_path[-1] in next_ball_cells):
                     commands.append({"id": mid, "heal": 1})
+                    record(mid, role, "heal_before_ball", pos)
                     reserved_end_cells.add(pos)
                     continue
                 if step_path:
                     reserved_end_cells.add(step_path[-1])
                     commands.append({"id": mid, "path": [list(p) for p in step_path]})
+                    record(mid, role, branch, path[-1])
                     continue
 
+            if path:
+                reason = "no_safe_step"
+            elif path == []:
+                reason = "already_at_goal"
+            record(mid, role, branch, path[-1] if path else None, reason)
             reserved_end_cells.add(pos)
 
         self.memory.remember_paths(turn_no, commands)

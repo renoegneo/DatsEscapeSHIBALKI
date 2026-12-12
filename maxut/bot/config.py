@@ -17,3 +17,15 @@ SERVER_LOGS_EVERY_TURNS = int(os.getenv("SERVER_LOGS_EVERY_TURNS", "5"))
 SAVE_RAW = os.getenv("SAVE_RAW", "true").lower() not in {"0", "false", "no"}
 LOGS_DIR = os.getenv("LOGS_DIR", "game_logs")
 RUN_LABEL = os.getenv("RUN_LABEL", getpass.getuser())
+
+
+
+def feature_flag(name: str) -> bool:
+    return os.getenv(name, "").strip().lower() in {"1", "true", "yes", "on"}
+
+
+FEATURE_FLAGS: tuple[str, ...] = ()
+
+
+def enabled_flags() -> tuple[str, ...]:
+    return tuple(name for name in FEATURE_FLAGS if feature_flag(name))

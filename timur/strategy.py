@@ -699,6 +699,25 @@ class BotStrategy:
                 path = verified_carrier_route(
                     pos, center, exact_exit, has_center_hint, self.memory, danger_cells, turn_no, speed, avoid_stop,
                 )
+                if not path and len(mice) == 1 and "DATS_SOLO_CARRIER_PROBE" in self.flags:
+                    verified = self.memory.visited_positions
+                    goals = set()
+                    for x, y in verified | {pos}:
+                        goals.update(((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)))
+                    goals -= verified | {pos, avoid_stop} | self.memory.walls | occupied_now
+                    goals -= next_ball_cells
+                    seen_goals = goals & self.memory.walkable
+                    for candidates in (seen_goals, goals - seen_goals):
+                        if not candidates:
+                            continue
+                        path = bfs_path(
+                            pos, candidates, self.memory, danger_cells, turn_no,
+                            max_dist=40, danger_steps=speed, avoid_stop=avoid_stop,
+                            domain=verified | candidates, unknown_goal_only=True,
+                        )
+                        if path:
+                            branch = "solo_carrier_probe"
+                            break
                 if not path:
                     path = staging_route(mid, pos, self.memory, danger_cells, turn_no, speed, avoid_stop)
                     if path:

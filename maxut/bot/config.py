@@ -34,7 +34,8 @@ def feature_flag(name: str) -> bool:
 # Ручка настройки: предпочитать видимый путь к центру слепому повороту сборщика.
 # Ручка настройки: выводить носильщика из повторяющихся остановок, пока жив отряд.
 # Ручка настройки: учитывать люки и входы телепортов из результатов движения.
-FEATURE_FLAGS = ("DATS_TRAP_MEMORY", "DATS_CARRIER_LOOP_GUARD", "DATS_VISIBLE_ADVANCE", "DATS_SOLO_CARRIER_PROBE", "DATS_CARRIER_GUARD", "DATS_EXIT_ZONE", "DATS_SKIP_EMPTY_POST", "DATS_GUARD_DASH", "DATS_FACE_THREAT", "DATS_NAV_KNOWN")
+# Ручка настройки: разрешать согласованные атаки с разных сторон независимо от роли.
+FEATURE_FLAGS = ("DATS_SQUAD_COMBAT", "DATS_TRAP_MEMORY", "DATS_CARRIER_LOOP_GUARD", "DATS_VISIBLE_ADVANCE", "DATS_SOLO_CARRIER_PROBE", "DATS_CARRIER_GUARD", "DATS_EXIT_ZONE", "DATS_SKIP_EMPTY_POST", "DATS_GUARD_DASH", "DATS_FACE_THREAT", "DATS_NAV_KNOWN")
 
 
 def enabled_flags() -> tuple[str, ...]:

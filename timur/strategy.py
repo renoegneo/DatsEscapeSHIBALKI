@@ -1,5 +1,6 @@
 from collections import deque
 from math import dist
+from typing import NamedTuple
 if __package__:
     from . import config
     from .world_state import Point, WorldMemory
@@ -324,7 +325,7 @@ def try_dash_attack(
     memory: WorldMemory,
     danger_cells: set[Point],
     turn_no: int,
-    *, reserved_stops: set[Point] | None = None,
+    *, reserved_stops: set[Point] | None = None, tactical: bool = False,
 ) -> dict | None:
     """Проверяет, может ли мышь выполнить выгодный атакующий рывок."""
     if mouse.get("dashCooldown", 0) > 0:
@@ -371,7 +372,8 @@ def try_dash_attack(
                 best_cmd = {"id": mid, "target": en["id"], "path": [list(epos)]}
             continue
 
-        max_range = config.DASH_BOOST_RANGE if cheese_count > 0 else config.DASH_RANGE
+        boots = 2 if tactical and mouse.get("equipment", {}).get("boots") else 0
+        max_range = (config.DASH_BOOST_RANGE if cheese_count > 0 else config.DASH_RANGE) + boots
         if manhattan(mpos, stop_cell) > max_range:
             continue
 
@@ -392,7 +394,7 @@ def try_dash_attack(
         # Готовый рывок цели может сместить её до удара. Короткий удар остаётся доступен.
         if reserved_stops is not None and en.get("dashCooldown") == 0 and len(path) > 2:
             continue
-        need_boost = len(path) > config.DASH_RANGE
+        need_boost = len(path) > config.DASH_RANGE + boots
         if need_boost and cheese_count <= 0:
             continue
 
@@ -448,6 +450,118 @@ def approaching_threat(mouse: dict, enemies: list[dict], memory: WorldMemory) ->
         if manhattan(target, stop) <= limit:
             threats.append((distance, target))
     return min(threats)[1] if threats else None
+
+
+def needs_heal(mouse: dict, next_ball_cells: set[Point]) -> bool:
+    hp = mouse.get("hp", 100)
+    maximum = mouse.get("maxHp") or 100
+    return bool(mouse.get("pocket", {}).get("cheese")) and (
+        hp * 2 <= maximum or (hp * 4 <= 3 * maximum and tuple(mouse["position"]) in next_ball_cells)
+    )
+
+
+class Strike(NamedTuple):
+    value: int
+    mid: str
+    stop: Point
+    damage: int
+    immune: bool
+    order: dict
+
+
+def squad_attacks(mice, enemies, memory, danger, next_ball, turn_no, zone, guarded):
+    """Plan simultaneous hits, sharing a target only from distinct landing cells."""
+    if not enemies:
+        return {}
+    occupied = {tuple(m["position"]) for m in mice + enemies}
+    directions = get_dir_vectors(memory.y_up_sign)
+    options = {}
+    for enemy in enemies:
+        if enemy.get("immunityTurns", 0) > 0:
+            continue
+        target = tuple(enemy["position"])
+        for mouse in mice:
+            mid = mouse["id"]
+            pos = tuple(mouse["position"])
+            if (mid not in enemy.get("seenBy", ()) or mouse.get("dashCooldown", 0) > 0
+                    or pos in danger or memory.is_trap_dangerous(pos, turn_no)
+                    or needs_heal(mouse, next_ball) or pos in zone):
+                continue
+            # Do not pull a carrier away from an imminent evacuation.
+            cargo = bool(mouse.get("pocket", {}).get("coins"))
+            if zone and manhattan(pos, memory.arena_center) <= 25:
+                continue
+            dx, dy = directions[mouse["facing"]]
+            stop = (target[0] - dx, target[1] - dy)
+            if (stop != pos and stop in occupied) or stop in next_ball or stop in zone:
+                continue
+            order = try_dash_attack(
+                mouse, [enemy], memory, danger, turn_no,
+                reserved_stops=occupied - {pos} if guarded else None, tactical=True,
+            )
+            if not order:
+                continue
+            steps = len(order["path"]) - 1
+            if cargo and (steps > 2 or any(tuple(p) not in memory.visited_positions
+                                           for p in order["path"][:-1])):
+                continue
+            facing = directions.get(enemy.get("facing"))
+            damage = 50 if facing == (dx, dy) else 20 if facing == (-dx, -dy) else 30
+            immune = bool(mouse.get("immunityTurns"))
+            # Keep the last cheese for recovery on a wounded mouse.
+            if order.get("boost") and mouse["pocket"]["cheese"] == 1 and mouse.get("hp", 100) < 100:
+                continue
+            moving = enemy.get("dashCooldown") == 0
+            value = damage - steps - 12 * bool(order.get("boost")) - 10 * immune
+            if moving and steps > 2:
+                value -= 12
+            if cargo:
+                value -= 8
+            options.setdefault(enemy["id"], []).append(
+                Strike(value, mid, stop, damage, immune, order)
+            )
+
+    attacks = {}
+    taken = set()
+    for _ in mice:
+        best_score = 0
+        best = []
+        for enemy in enemies:
+            choices = options.get(enemy["id"], ())
+            if not choices:
+                continue
+            hp = enemy.get("hp", 100)
+            armored = bool(enemy.get("equipment", {}).get("armor"))
+            used = set()
+            hits = []
+            total = 0
+            for value, mid, stop, damage, immune, order in sorted(choices, reverse=True):
+                if mid in attacks or stop in taken or stop in used:
+                    continue
+                used.add(stop)
+                hits.append(Strike(value, mid, stop, damage, immune, order))
+                total += damage
+                # Armor can absorb any one simultaneous strike.
+                effective = total - (max(h.damage for h in hits) if armored else 0)
+                if effective >= hp:
+                    break
+            if not hits:
+                continue
+            lethal = effective >= hp
+            if not lethal:
+                hits = [hit for hit in hits if not hit.immune and hit.value > 0]
+                if not hits or (armored and len(hits) < 2):
+                    continue
+            score = sum(hit.value for hit in hits) + 100 * lethal + 8 * (len(hits) - 1)
+            if score > best_score:
+                best_score, best = score, hits
+        if not best:
+            break
+        for _, mid, stop, _, _, order in best:
+            attacks[mid] = order
+            taken.add(stop)
+        options.pop(best[0].order["target"])
+    return attacks
 
 
 class BotStrategy:
@@ -540,6 +654,17 @@ class BotStrategy:
             if trace is not None:
                 trace[mid] = {"role": role, "branch": branch, "target": goal, "reason": reason}
 
+        coordinated = "DATS_SQUAD_COMBAT" in self.flags
+        attacks = squad_attacks(
+            mice, enemies, self.memory, danger_cells, next_ball_cells, turn_no, zone,
+            "DATS_GUARD_DASH" in self.flags,
+        ) if coordinated else {}
+        for m in mice:
+            attack = attacks.get(m["id"])
+            if attack:
+                end = attack["path"][-2] if len(attack["path"]) > 1 else m["position"]
+                reserved_end_cells.add(tuple(end))
+
         ordered_mice = sorted(
             mice,
             key=lambda mouse: (
@@ -590,7 +715,7 @@ class BotStrategy:
                         continue
 
             # Лечение на безопасной клетке, в том числе перед следующим проходом шара.
-            if start_safe and cheese > 0 and (hp * 2 <= max_hp or (hp * 4 <= 3 * max_hp and pos in next_ball_cells)):
+            if start_safe and needs_heal(mouse, next_ball_cells):
                 commands.append({"id": mid, "heal": 1})
                 record(mid, role, "heal", pos)
                 reserved_end_cells.add(pos)
@@ -619,6 +744,11 @@ class BotStrategy:
                         record(mid, role, "evacuate_zone", route[-1])
                         continue
 
+            if mid in attacks:
+                commands.append(attacks[mid])
+                record(mid, role, "squad_attack", attacks[mid]["target"])
+                continue
+
             if start_safe and "DATS_FACE_THREAT" in self.flags:
                 threat = approaching_threat(mouse, enemies, self.memory)
                 if threat is not None:
@@ -634,7 +764,7 @@ class BotStrategy:
                         continue
 
             # 2. Атакующий рывок по выгодному врагу
-            if start_safe and not scout and not loaded_carrier:
+            if not coordinated and start_safe and not scout and not loaded_carrier:
                 blocked_stops = None
                 if "DATS_GUARD_DASH" in self.flags:
                     occupied = {

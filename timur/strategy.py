@@ -142,18 +142,24 @@ class BotStrategy:
                 turn_no, {m["id"] for m in mice if needs_heal(m, next_ball_cells)},
             )
             reserved_end_cells.update(route[-1] for route in departure.values())
-        coordinated = "DATS_SQUAD_COMBAT" in self.flags
-        protected = {m["id"] for m in mice if departure and m.get("immunityTurns", 0) > 0}
-        fighters = [m for m in mice if m["id"] not in departure and m["id"] not in protected]
-        unavailable = reserved_end_cells | occupied_now if departure else set()
+        defend = "DATS_DEFEND_ROUTE" in self.flags
+        coordinated = defend or "DATS_SQUAD_COMBAT" in self.flags
+        protected = {m["id"] for m in mice if (departure or defend) and m.get("immunityTurns", 0) > 0}
+        fighters = [m for m in mice if (defend or m["id"] not in departure)
+                    and m["id"] not in protected]
+        unavailable = reserved_end_cells | occupied_now if departure or defend else set()
         attacks = squad_attacks(
             fighters, enemies, self.memory,
             danger_cells, next_ball_cells, turn_no, zone,
             "DATS_GUARD_DASH" in self.flags, reserved=unavailable,
+            defend_allies=mice if defend else None, departing=departure,
         ) if coordinated else {}
         for m in mice:
             attack = attacks.get(m["id"])
             if attack:
+                planned = departure.pop(m["id"], None)
+                if planned:
+                    reserved_end_cells.discard(planned[-1])
                 end = attack["path"][-2] if len(attack["path"]) > 1 else m["position"]
                 reserved_end_cells.add(tuple(end))
 
@@ -370,7 +376,7 @@ class BotStrategy:
                         path = support
                         branch = "retreat" if retreat else "regroup"
             if (path is None and start_safe and enemies and not must_evacuate
-                    and "DATS_INTERCEPT" in self.flags):
+                    and not defend and "DATS_INTERCEPT" in self.flags):
                 path = intercept_route(
                     mouse, mice, enemies, arena.get("size"), self.memory, turn_no, danger_cells,
                     reserved_end_cells | occupied_now | next_ball_cells | {avoid_stop},

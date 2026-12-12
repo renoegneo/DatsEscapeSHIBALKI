@@ -161,7 +161,25 @@ class Strike(NamedTuple):
     order: dict
 
 
-def squad_attacks(mice, enemies, memory, danger, next_ball, turn_no, zone, guarded, *, reserved=()):
+def threatens_group(enemy, allies, memory):
+    """Measure enemy movement against fixed ally positions, not our own approach."""
+    current = tuple(enemy["position"])
+    old = memory.previous_enemy_positions.get(enemy["id"])
+    for ally in allies:
+        pos = tuple(ally["position"])
+        gap = manhattan(pos, current)
+        if gap <= 2:
+            return True
+        if old is not None and manhattan(pos, old) < gap:
+            continue
+        if gap <= 4 or (gap <= 6 and enemy.get("dashCooldown", 0) <= 1
+                        and old is not None and manhattan(pos, old) > gap):
+            return True
+    return False
+
+
+def squad_attacks(mice, enemies, memory, danger, next_ball, turn_no, zone, guarded,
+                  *, reserved=(), defend_allies=None, departing=()):
     """Plan simultaneous hits, sharing a target only from distinct landing cells."""
     if not enemies:
         return {}
@@ -171,6 +189,8 @@ def squad_attacks(mice, enemies, memory, danger, next_ball, turn_no, zone, guard
     options = {}
     for enemy in enemies:
         if enemy.get("immunityTurns", 0) > 0:
+            continue
+        if defend_allies is not None and not threatens_group(enemy, defend_allies, memory):
             continue
         target = tuple(enemy["position"])
         for mouse in mice:
@@ -188,6 +208,9 @@ def squad_attacks(mice, enemies, memory, danger, next_ball, turn_no, zone, guard
             stop = (target[0] - dx, target[1] - dy)
             if (stop != pos and stop in occupied) or stop in next_ball or stop in zone:
                 continue
+            if defend_allies is not None and manhattan(pos, stop) > 2:
+                if not any(a["id"] != mid and manhattan(a["position"], stop) <= 6 for a in defend_allies):
+                    continue
             order = try_dash_attack(
                 mouse, [enemy], memory, danger, turn_no,
                 reserved_stops=occupied - {pos} if guarded else None, tactical=True,
@@ -195,6 +218,8 @@ def squad_attacks(mice, enemies, memory, danger, next_ball, turn_no, zone, guard
             if not order:
                 continue
             steps = len(order["path"]) - 1
+            if defend_allies is not None and steps > (2 if mid in departing else 5):
+                continue
             if cargo and (steps > 2 or any(tuple(p) not in memory.visited_positions
                                            for p in order["path"][:-1])):
                 continue

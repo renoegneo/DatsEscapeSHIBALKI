@@ -281,3 +281,25 @@ def test_defensive_turn_only_for_visible_threat_before_movement(monkeypatch):
     enemy["dashCooldown"] = 0
     mouse["immunityTurns"] = 2
     assert decide(state, WorldMemory()) == []
+
+
+
+def test_checked_bfs_never_crosses_two_unknown_cells_in_a_row():
+    memory = WorldMemory()
+    memory.walkable = {(0, 0), (1, 0)}
+    assert bfs_path((0, 0), {(3, 0)}, memory, set(), 1) == [(1, 0), (2, 0), (3, 0)]
+    assert bfs_path((0, 0), {(3, 0)}, memory, set(), 1, unknown_goal_only=True) is None
+    assert bfs_path((0, 0), {(2, 0)}, memory, set(), 1, unknown_goal_only=True) == [(1, 0), (2, 0)]
+
+
+def test_scout_prefers_reaching_frontier_via_longer_checked_prefix():
+    from timur.strategy import scout_route
+
+    memory = WorldMemory()
+    memory.walkable = {(0, 0), (1, 0), (-1, 0), (-2, 0)}
+    memory.visited_positions = {(0, 0), (-1, 0), (-2, 0)}
+    goals = {(2, 0), (-3, 0)}
+    prior = scout_route((0, 0), goals, (0, 0), memory, set(), 1, 5, None)
+    checked = scout_route((0, 0), goals, (0, 0), memory, set(), 1, 5, None, prefer_checked=True)
+    assert prior == [(1, 0), (2, 0)]
+    assert checked == [(-1, 0), (-2, 0), (-3, 0)]

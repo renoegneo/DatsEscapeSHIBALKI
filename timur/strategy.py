@@ -107,6 +107,7 @@ def bfs_path(
     danger_steps: int = 5,
     avoid_stop: Point | None = None,
     domain: set[Point] | None = None,
+    unknown_goal_only: bool = False,
 ) -> list[Point] | None:
     """Быстрый BFS до ближайшей клетки из goals. Возвращает список шагов (без start)."""
     if start in goals:
@@ -135,7 +136,8 @@ def bfs_path(
                 continue
             if nxt == avoid_stop and d + 1 == danger_steps:
                 continue
-            if not allow_unknown and nxt not in memory.walkable:
+            known = nxt in memory.walkable or (unknown_goal_only and nxt in memory.visited_positions)
+            if not known and (not allow_unknown or (unknown_goal_only and nxt not in goals)):
                 continue
 
             parent[nxt] = cur
@@ -148,7 +150,8 @@ def bfs_path(
                     p = parent[p]
                 path.reverse()
                 return path
-            queue.append(nxt)
+            if known or not unknown_goal_only:
+                queue.append(nxt)
 
     return None
 
@@ -157,11 +160,13 @@ def scout_route(
     start: Point, goals: set[Point], center: Point, memory: WorldMemory,
     danger: set[Point], turn_no: int, speed: int, avoid_stop: Point | None,
     *, domain: set[Point] | None = None, other_route: set[Point] | None = None,
+    prefer_checked: bool = False,
 ) -> list[Point] | None:
     """Выбирает маршрут вглубь лабиринта по разведанным проходам."""
     queue = deque([(start, 0)])
     parent: dict[Point, Point | None] = {start: None}
     overlap = {start: 0}
+    unchecked_at: dict[Point, int | None] = {start: None}
     other_route = other_route or set()
     best: Point | None = None
     best_cost = float("inf")
@@ -184,8 +189,14 @@ def scout_route(
                 continue
             parent[point] = current
             overlap[point] = overlap[current] + (point in other_route)
+            if prefer_checked:
+                unchecked_at[point] = unchecked_at[current] or (
+                    next_steps if point not in memory.visited_positions else None
+                )
             if point in goals and (point != avoid_stop or next_steps > speed):
                 cost = dist(point, center) + 0.25 * next_steps + 1.5 * overlap[point]
+                if prefer_checked:
+                    cost -= 1.25 * min(speed, unchecked_at[point] or next_steps)
                 if cost < best_cost:
                     best, best_cost = point, cost
             if point in memory.walkable:
@@ -471,6 +482,7 @@ class BotStrategy:
         has_center_hint = exact_exit is not None or self.memory.spawn_based_center is not None or config.CENTER_HINT is not None
         self.assign_roles(mice, center)
         turns_left = max(1, config.TOTAL_TURNS - turn_no)
+        checked_navigation = "DATS_NAV_KNOWN" in self.flags
 
         commands: list[dict] = []
         claimed_targets: set[Point] = set()
@@ -635,6 +647,7 @@ class BotStrategy:
                 path = bfs_path(
                     pos, {center}, self.memory, danger_cells, turn_no,
                     max_dist=150, danger_steps=speed, avoid_stop=avoid_stop,
+                    unknown_goal_only=checked_navigation,
                 )
 
             if path is None and not scout and not must_evacuate:
@@ -661,7 +674,10 @@ class BotStrategy:
                 available_targets = (unclaimed_coins or targets - claimed_targets) if carrier else targets - claimed_targets
                 if available_targets:
                     branch = "loot"
-                    path = bfs_path(pos, available_targets, self.memory, danger_cells, turn_no, max_dist=50, danger_steps=speed, avoid_stop=avoid_stop)
+                    path = bfs_path(
+                        pos, available_targets, self.memory, danger_cells, turn_no, max_dist=50,
+                        danger_steps=speed, avoid_stop=avoid_stop, unknown_goal_only=checked_navigation,
+                    )
                     if path:
                         claimed_targets.add(path[-1])
 
@@ -697,7 +713,7 @@ class BotStrategy:
                     }
                     path = scout_route(
                         pos, probes, center, self.memory, danger_cells, turn_no, speed, avoid_stop,
-                        other_route=scout_passage_plan if scout else None,
+                        other_route=scout_passage_plan if scout else None, prefer_checked=checked_navigation and scout,
                     )
 
                 if path is None and scout:
@@ -708,12 +724,12 @@ class BotStrategy:
                     if scout_targets and separated:
                         path = scout_route(
                             pos, separated, scout_center, self.memory, danger_cells, turn_no, speed, avoid_stop,
-                            other_route=scout_passage_plan,
+                            other_route=scout_passage_plan, prefer_checked=checked_navigation,
                         )
                     if path is None and frontier:
                         path = scout_route(
                             pos, frontier, scout_center, self.memory, danger_cells, turn_no, speed, avoid_stop,
-                            other_route=scout_passage_plan,
+                            other_route=scout_passage_plan, prefer_checked=checked_navigation,
                         )
                 if path is None and must_evacuate and has_center_hint:
                     path = scout_route(pos, frontier, center, self.memory, danger_cells, turn_no, speed, avoid_stop)
@@ -724,11 +740,13 @@ class BotStrategy:
                             path = bfs_path(
                                 pos, inward, self.memory, danger_cells, turn_no,
                                 max_dist=40, danger_steps=speed, avoid_stop=avoid_stop,
+                                unknown_goal_only=checked_navigation,
                             )
                     if path is None:
                         path = bfs_path(
                             pos, frontier, self.memory, danger_cells, turn_no,
                             max_dist=40, danger_steps=speed, avoid_stop=avoid_stop,
+                            unknown_goal_only=checked_navigation,
                         )
                 if path:
                     claimed_targets.add(path[-1])

@@ -29,7 +29,13 @@ def arena_mice(arena):
 
 
 def run():
+    from urllib.parse import urlsplit
+    endpoint = urlsplit(config.BASE_URL)
+    if endpoint.scheme not in {"http", "https"} or not endpoint.hostname or "\\" in config.BASE_URL:
+        raise ValueError("Некорректный BASE_URL. Используйте https://games-test.datsteam.dev без обратного слеша")
+    print(f"Запуск бота · профиль {config.RUN_LABEL} · флагов {len(config.enabled_flags())}", flush=True)
     api = GameAPI()
+    print("Подключение к арене…", flush=True)
     memory = WorldMemory()
     logger = None
     errors_in_row = 0
@@ -227,7 +233,14 @@ def run():
                         last_turn = turn_no
                         if played % config.SUMMARY_EVERY_TURNS == 0:
                             summary()
+                if logger is None:
+                    # Connection failures can occur before a round logger exists.
+                    from .logger_setup import scrub
+                    print(scrub(f"Ошибка подключения {errors_in_row}/{config.MAX_CONSECUTIVE_ERRORS}: "
+                                f"{type(exc).__name__}: {exc}"), flush=True)
                 if errors_in_row >= config.MAX_CONSECUTIVE_ERRORS:
+                    if logger is None:
+                        print("Бот остановлен после ошибок подключения. Проверьте BASE_URL и доступность сервера.", flush=True)
                     break
                 wait_seconds = float(value(arena, "nextTurnIn", default=0.5)) if arena else 0.5
                 time.sleep(max(0.05, wait_seconds))

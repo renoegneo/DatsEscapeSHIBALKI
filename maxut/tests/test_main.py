@@ -45,3 +45,21 @@ def test_empty_order_flag_keeps_turn_log_without_sending_post(monkeypatch, tmp_p
         assert OfflineAPI.calls == [("sample", 12, [])]
         assert turn["moveHttpStatus"] == 200
         assert summary["enabledFlags"] == []
+
+def test_bad_url_fails_before_api_creation(monkeypatch):
+    monkeypatch.setattr(main.config, "BASE_URL", r"https\://games-test.datsteam.dev")
+    monkeypatch.setattr(main, "GameAPI", lambda: pytest.fail("API must not be created"))
+    with pytest.raises(ValueError, match="BASE_URL"):
+        main.run()
+
+
+def test_connection_errors_visible_before_round(monkeypatch, capsys):
+    class OfflineAPI:
+        def get_arena(self):
+            raise ConnectionError("offline")
+    monkeypatch.setattr(main, "GameAPI", OfflineAPI)
+    monkeypatch.setattr(main.config, "MAX_CONSECUTIVE_ERRORS", 1)
+    main.run()
+    output = capsys.readouterr().out
+    assert "ConnectionError" in output
+    assert "1/1" in output

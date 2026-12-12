@@ -480,13 +480,21 @@ class BotStrategy:
         center = self.memory.get_estimated_center()
         exact_exit = config.EXIT_OVERRIDE or self.memory.confirmed_exit
         has_center_hint = exact_exit is not None or self.memory.spawn_based_center is not None or config.CENTER_HINT is not None
+        zone = set()
+        if "DATS_EXIT_ZONE" in self.flags and self.memory.arena_center:
+            center = self.memory.arena_center
+            has_center_hint = True
+            exact_exit = None  # A zone is not a reported evacuation event.
+            zone = {(center[0] + x, center[1] + y)
+                    for x in range(-2, 3) for y in range(-2, 3)}
         self.assign_roles(mice, center)
         turns_left = max(1, config.TOTAL_TURNS - turn_no)
         checked_navigation = "DATS_NAV_KNOWN" in self.flags
 
         commands: list[dict] = []
         claimed_targets: set[Point] = set()
-        reserved_end_cells: set[Point] = set()
+        reserved_end_cells = zone & {tuple(m["position"]) for m in mice + enemies}
+        claimed_zone = set()
         scout_targets: set[Point] = set()
         scout_passage_plan: set[Point] = set()
 
@@ -550,6 +558,29 @@ class BotStrategy:
                 reserved_end_cells.add(pos)
                 continue
 
+            if zone and start_safe and manhattan(pos, center) <= 25:
+                if pos in zone:
+                    commands.append({"id": mid, "facing": mouse["facing"]})
+                    record(mid, role, "hold_zone", pos)
+                    continue
+                free = zone - reserved_end_cells - claimed_zone - self.memory.walls
+                # Only the landing cell may be new for a loaded mouse.
+                domain = self.memory.visited_positions if coins else self.memory.walkable
+                route = bfs_path(
+                    pos, free, self.memory, danger_cells, turn_no, max_dist=50,
+                    domain=(domain - zone) | free, danger_steps=speed, avoid_stop=avoid_stop,
+                ) if free else None
+                if route:
+                    steps = safe_move_prefix(route, speed, scout, self.memory, danger_cells, turn_no)
+                    while steps and (steps[-1] in reserved_end_cells or steps[-1] == avoid_stop):
+                        steps.pop()
+                    if steps:
+                        claimed_zone.add(route[-1])
+                        reserved_end_cells.add(steps[-1])
+                        commands.append({"id": mid, "path": [list(p) for p in steps]})
+                        record(mid, role, "evacuate_zone", route[-1])
+                        continue
+
             if start_safe and "DATS_FACE_THREAT" in self.flags:
                 threat = approaching_threat(mouse, enemies, self.memory)
                 if threat is not None:
@@ -576,9 +607,12 @@ class BotStrategy:
                 dash_cmd = try_dash_attack(
                     mouse, enemies, self.memory, danger_cells, turn_no, reserved_stops=blocked_stops,
                 )
+                if dash_cmd and zone and len(dash_cmd["path"]) > 1:
+                    if tuple(dash_cmd["path"][-2]) in zone & reserved_end_cells:
+                        dash_cmd = None
                 if dash_cmd is not None:
                     commands.append(dash_cmd)
-                    if blocked_stops is not None:
+                    if blocked_stops is not None or zone:
                         end = tuple(dash_cmd["path"][-2]) if len(dash_cmd["path"]) > 1 else pos
                         reserved_end_cells.add(end)
                     record(mid, role, "attack", dash_cmd["target"])

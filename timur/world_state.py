@@ -24,6 +24,7 @@ class WorldMemory:
 
     def __init__(self) -> None:
         self.round_id: str | None = None
+        self.arena_center: Point | None = None
         self.walkable: set[Point] = set()
         self.walls: set[Point] = set()
         self.blocked_spawn_entries: set[tuple[Point, Point]] = set()
@@ -172,6 +173,11 @@ class WorldMemory:
         round_id = arena.get("roundId")
         if round_id != self.round_id:
             self.reset(round_id)
+
+        size = arena.get("size")
+        if (isinstance(size, (list, tuple)) and len(size) == 2
+                and all(type(n) is int and n >= 5 for n in size)):
+            self.arena_center = (size[0] // 2, size[1] // 2)
 
         turn_no = arena.get("turnNo", 0)
         self.previous_enemy_positions = self.enemy_positions if self._last_turn == turn_no - 1 else {}

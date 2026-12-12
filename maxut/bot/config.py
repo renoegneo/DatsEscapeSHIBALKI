@@ -28,7 +28,8 @@ def feature_flag(name: str) -> bool:
 # Ручка настройки: проверенные клетки атаки и свободная клетка остановки рывка.
 # Ручка настройки: поворачиваться к лично видимой угрозе с готовым рывком.
 # Ручка настройки: искать проход по известной карте и предпочитать длиннее проверенный префикс.
-FEATURE_FLAGS = ("DATS_SKIP_EMPTY_POST", "DATS_GUARD_DASH", "DATS_FACE_THREAT", "DATS_NAV_KNOWN")
+# Ручка настройки: останавливаться на свободной клетке центральной зоны 5x5.
+FEATURE_FLAGS = ("DATS_EXIT_ZONE", "DATS_SKIP_EMPTY_POST", "DATS_GUARD_DASH", "DATS_FACE_THREAT", "DATS_NAV_KNOWN")
 
 
 def enabled_flags() -> tuple[str, ...]:

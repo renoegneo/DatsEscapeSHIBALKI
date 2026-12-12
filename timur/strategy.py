@@ -494,7 +494,7 @@ class BotStrategy:
             self.memory.carrier_id = carrier["id"] if carrier else None
 
     def decide_turn(self, arena: dict, *, trace: dict | None = None) -> dict:
-        self.memory.update(arena)
+        self.memory.update(arena, track_traps="DATS_TRAP_MEMORY" in self.flags)
 
         round_id = arena["roundId"]
         turn_no = arena["turnNo"]
@@ -505,6 +505,9 @@ class BotStrategy:
         danger_cells = predict_ball_danger_cells(traps, self.memory.y_up_sign, self.memory.walls)
         danger_cells.update(hidden_ball_danger_cells(traps, self.memory, turn_no))
         next_ball_cells = predict_ball_danger_cells(traps, self.memory.y_up_sign, self.memory.walls, next_turn=True)
+        if "DATS_TRAP_MEMORY" in self.flags:
+            # Avoid stopping on a trap just before it reopens under the mouse.
+            danger_cells.update(p for p, t in self.memory.traps_reactivate_at.items() if t == turn_no + 1)
         center = self.memory.get_estimated_center()
         exact_exit = config.EXIT_OVERRIDE or self.memory.confirmed_exit
         has_center_hint = exact_exit is not None or self.memory.spawn_based_center is not None or config.CENTER_HINT is not None

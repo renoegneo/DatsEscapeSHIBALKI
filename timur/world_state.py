@@ -183,7 +183,7 @@ class WorldMemory:
         if all(abs(hypot(px - x, py - y) - radius) <= 6 for px, py in self.spawn_centers):
             self.spawn_based_center = (round(x), round(y))
 
-    def update(self, arena: dict) -> None:
+    def update(self, arena: dict, *, track_traps: bool = False) -> None:
         round_id = arena.get("roundId")
         if round_id != self.round_id:
             self.reset(round_id)
@@ -206,6 +206,12 @@ class WorldMemory:
         self._update_bounds(vis_walls)
 
         self.last_collision_destinations.clear()
+
+        if track_traps:
+            for move in arena.get("moves", []):
+                if move.get("reason") == "trap" and len(move.get("position") or ()) == 2:
+                    # moves describes turn N-1. The hatch reopens at N+5.
+                    self.traps_reactivate_at[tuple(move["position"])] = turn_no + 5
 
         # Сохраняем только подтверждённые препятствия с предыдущего хода.
         if self._last_turn is not None and turn_no == self._last_turn + 1:
@@ -230,6 +236,8 @@ class WorldMemory:
                 reported_position = tuple(move.get("position") or ())
                 if move.get("reason") == "teleport" and mouse_id in self._last_paths:
                     # Сервер сообщает пройденный префикс и отдельную точку приземления.
+                    if track_traps and previous is not None:
+                        self.traps_reactivate_at[previous] = turn_no + 5
                     traversed = set(path[:steps])
                     if len(reported_position) == 2:
                         traversed.add(reported_position)

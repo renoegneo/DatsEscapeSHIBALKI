@@ -634,6 +634,56 @@ def support_route(mouse, anchor, memory, danger, turn_no, blocked, retreat_from=
     return route[::-1]
 
 
+def supply_routes(mice, arena, memory, danger, next_ball, blocked, attackers, zone):
+    """Assign visible pickups reachable this turn. Prefer a wounded mouse without cheese."""
+    cheese = {tuple(c[:2]) for c in arena.get("cheese", [])}
+    armor = {tuple(c[:2]) for c in arena.get("armors", [])}
+    caps = {tuple(c[:2]) for c in arena.get("caps", [])}
+    bags = {tuple(b["position"]) for b in arena.get("bags", [])}
+    goals = (cheese | armor | caps | bags) - blocked - next_ball - zone
+    if not goals:
+        return {}
+    bids = []
+    turn_no = arena["turnNo"]
+    for mouse in mice:
+        mid = mouse["id"]
+        pos = tuple(mouse["position"])
+        if (mid in attackers or pos in danger or memory.is_trap_dangerous(pos, turn_no)
+                or needs_heal(mouse, next_ball) or (zone and manhattan(pos, memory.arena_center) <= 25)):
+            continue
+        speed = mouse.get("speed", 5)
+        pocket = mouse.get("pocket", {})
+        equipment = mouse.get("equipment", {})
+        loaded = bool(pocket.get("coins"))
+        hp = mouse.get("hp", 100)
+        for goal in goals:
+            if manhattan(pos, goal) > speed or goal == memory.last_collision_destinations.get(mid):
+                continue
+            if goal in cheese and not pocket.get("cheese"):
+                priority = 0 if hp <= 50 else 1
+            elif (goal in armor and not equipment.get("armor")) or (goal in caps and not equipment.get("cap")):
+                priority = 2
+            elif goal in bags and manhattan(pos, goal) <= 3 and not loaded:
+                priority = 3
+            else:
+                continue
+            route = bfs_path(
+                pos, {goal}, memory, danger, turn_no, max_dist=speed, danger_steps=speed,
+                domain=memory.visited_positions if loaded else memory.visited_positions | {goal},
+                unknown_goal_only=True,
+            )
+            if not route:
+                continue
+            bids.append((priority, len(route), hp, mid, goal, route))
+    assigned = {}
+    taken = set()
+    for _, _, _, mid, goal, route in sorted(bids):
+        if mid not in assigned and goal not in taken:
+            assigned[mid] = route
+            taken.add(goal)
+    return assigned
+
+
 class BotStrategy:
     """Основная стратегия отряда: разведка, сбор монет/экипировки, эвакуация и бой."""
 
@@ -742,6 +792,14 @@ class BotStrategy:
         if formation:
             # Only group leaders open new exploration corridors at full speed.
             reserved_end_cells.update(positions.values())
+        supplies = supply_routes(
+            mice, arena, self.memory, danger_cells, next_ball_cells,
+            reserved_end_cells | occupied_now, attacks, zone,
+        ) if "DATS_SUPPLIES" in self.flags else {}
+        for route in supplies.values():
+            claimed_targets.add(route[-1])
+            reserved_end_cells.add(route[-1])
+
         ordered_mice = sorted(
             mice,
             key=lambda mouse: (
@@ -899,6 +957,10 @@ class BotStrategy:
             solo_probe = loaded_carrier and len(mice) == 1 and "DATS_SOLO_CARRIER_PROBE" in self.flags
             group_loop_guard = loaded_carrier and len(mice) > 1 and "DATS_CARRIER_LOOP_GUARD" in self.flags
             loop_stops = self.memory.repeated_stops(mid, turn_no) if start_safe and (solo_probe or group_loop_guard) else set()
+            if mid in supplies:
+                supply = supplies[mid]
+                reserved_end_cells.discard(supply[-1])
+                path, branch = supply, "supply"
             follower = formation and leaders[mid] != mid
             anchor = pos
             if formation and start_safe and not loaded_carrier and not must_evacuate:
@@ -916,12 +978,13 @@ class BotStrategy:
                     and e.get("dashCooldown", 0) <= 1
                 ]
                 retreat = threats if (mouse.get("dashCooldown", 0) > 0 or hp <= 50) and not mouse.get("immunityTurns") else []
-                if retreat or (follower and manhattan(pos, anchor) > 2):
-                    path = support_route(
+                if retreat or (not path and follower and manhattan(pos, anchor) > 2):
+                    support = support_route(
                         mouse, anchor, self.memory, danger_cells, turn_no,
                         occupied_now | reserved_end_cells | next_ball_cells | {avoid_stop}, retreat,
                     )
-                    if path:
+                    if support:
+                        path = support
                         branch = "retreat" if retreat else "regroup"
             if path is None and guard and start_safe and (loaded_carrier or (
                 cover_needed and not scout and not coins and hp >= 75

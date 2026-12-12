@@ -686,7 +686,8 @@ class BotStrategy:
             path: list[Point] | None = None
             branch, reason = "explore", "no_safe_frontier"
             solo_probe = loaded_carrier and len(mice) == 1 and "DATS_SOLO_CARRIER_PROBE" in self.flags
-            loop_stops = self.memory.repeated_stops(mid, turn_no) if solo_probe and start_safe else set()
+            group_loop_guard = loaded_carrier and len(mice) > 1 and "DATS_CARRIER_LOOP_GUARD" in self.flags
+            loop_stops = self.memory.repeated_stops(mid, turn_no) if start_safe and (solo_probe or group_loop_guard) else set()
             if guard and start_safe and (loaded_carrier or (
                 cover_needed and not scout and not coins and hp >= 75
             )):
@@ -732,6 +733,24 @@ class BotStrategy:
                 detour = None
                 if path and path[min(speed, len(path)) - 1] in loop_stops:
                     detour, path = path, None
+                if group_loop_guard and loop_stops and not path:
+                    verified = self.memory.visited_positions
+                    nearby = {
+                        point for point in verified
+                        if 2 <= manhattan(pos, point) <= speed
+                        and point not in loop_stops and point not in reserved_end_cells
+                        and point not in occupied_now and point not in next_ball_cells
+                        and point not in self.memory.recent_positions[mid]
+                    }
+                    inward = {point for point in nearby if manhattan(point, center) < dist_to_center}
+                    for goals in (inward, nearby - inward):
+                        if goals:
+                            path = bfs_path(pos, goals, self.memory, danger_cells, turn_no,
+                                            max_dist=speed, danger_steps=speed,
+                                            avoid_stop=avoid_stop, domain=verified)
+                            if path:
+                                branch = "carrier_loop_detour"
+                                break
                 if not path and solo_probe:
                     verified = self.memory.visited_positions
                     goals = set()

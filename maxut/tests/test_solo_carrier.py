@@ -50,3 +50,30 @@ def test_solo_carrier_breaks_repeated_stops_and_keeps_checked_corridor():
     assert memory.repeated_stops("m", 11) == {(10, 0), (5, 0)}
     memory.recent_positions["m"].append(tuple(order["path"][-1]))
     assert memory.repeated_stops("m", 20) == set()
+
+
+
+def test_carrier_with_living_scout_uses_verified_escape_from_cycle():
+    from collections import deque
+
+    def run(flags):
+        memory = WorldMemory()
+        memory.reset("r")
+        memory.visited_positions.update((x, 0) for x in range(12))
+        memory.visited_positions.update({(5, 1), (5, 2), (6, 2), (7, 2)})
+        memory.spawn_based_center = (100, 0)
+        memory.recent_positions["m"] = deque([(10, 0), (5, 0), (10, 0)], maxlen=10)
+        state = {"roundId": "r", "turnNo": 10, "cells": list(memory.visited_positions),
+                 "mice": [{"id": "m", "position": [5, 0], "speed": 5, "facing": "right",
+                           "pocket": {"coins": 1}},
+                          {"id": "scout", "position": [60, 60], "speed": 5, "facing": "right"}]}
+        trace = {}
+        orders = BotStrategy(memory, flags=flags).decide_turn(state, trace=trace)["mice"]
+        path = next(o["path"] for o in orders if o["id"] == "m")
+        assert all(tuple(point) in memory.visited_positions for point in path)
+        return path[-1], trace["m"]["branch"]
+
+    assert run(set()) == ([10, 0], "verified_carrier")
+    stop, branch = run({"DATS_CARRIER_LOOP_GUARD"})
+    assert stop not in [[5, 0], [10, 0]]
+    assert branch == "carrier_loop_detour"

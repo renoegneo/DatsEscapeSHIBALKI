@@ -30,6 +30,8 @@ class WorldMemory:
         self._last_turn: int | None = None
         self._last_paths: dict[str, list[Point]] = {}
         self._last_dashes: set[str] = set()
+        self.enemy_positions: dict[str, Point] = {}
+        self.previous_enemy_positions: dict[str, Point] = {}
         self.last_collision_destinations: dict[str, Point] = {}
         # Ловушки: клетка -> ход повторного включения
         self.traps_reactivate_at: dict[Point, int] = {}
@@ -172,6 +174,8 @@ class WorldMemory:
             self.reset(round_id)
 
         turn_no = arena.get("turnNo", 0)
+        self.previous_enemy_positions = self.enemy_positions if self._last_turn == turn_no - 1 else {}
+        self.enemy_positions = {enemy["id"]: tuple(enemy["position"]) for enemy in arena.get("enemy", [])}
 
         # 1. Обновляем проходимые клетки и стены
         vis_cells = {tuple(c) for c in arena.get("cells", [])}

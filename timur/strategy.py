@@ -379,6 +379,38 @@ def try_dash_attack(
     return best_cmd
 
 
+def approaching_threat(mouse: dict, enemies: list[dict], memory: WorldMemory) -> Point | None:
+    """Проверяет лично видимого противника с готовым рывком."""
+    if mouse.get("immunityTurns", 0):
+        return None
+    pos = tuple(mouse["position"])
+    directions = get_dir_vectors(memory.y_up_sign)
+    threats = []
+    for enemy in enemies:
+        if enemy.get("dashCooldown") != 0 or mouse["id"] not in enemy.get("seenBy", []):
+            continue
+        direction = directions.get(enemy.get("facing"))
+        if direction is None:
+            continue
+        target = tuple(enemy["position"])
+        distance = manhattan(pos, target)
+        previous = memory.previous_enemy_positions.get(enemy["id"])
+        approaching = previous is not None and manhattan(pos, previous) > distance
+        if distance > 3 and not approaching:
+            continue
+        vx, vy = direction
+        if (pos[0] - target[0]) * vx + (pos[1] - target[1]) * vy <= 0:
+            continue
+        stop = (pos[0] - vx, pos[1] - vy)
+        if stop in memory.walls:
+            continue
+        limit = config.DASH_BOOST_RANGE if enemy.get("pocket", {}).get("cheese") else config.DASH_RANGE
+        limit += 2 if enemy.get("equipment", {}).get("boots") else 0
+        if manhattan(target, stop) <= limit:
+            threats.append((distance, target))
+    return min(threats)[1] if threats else None
+
+
 class BotStrategy:
     """Основная стратегия отряда: разведка, сбор монет/экипировки, эвакуация и бой."""
 
@@ -505,6 +537,20 @@ class BotStrategy:
                 record(mid, role, "heal", pos)
                 reserved_end_cells.add(pos)
                 continue
+
+            if start_safe and "DATS_FACE_THREAT" in self.flags:
+                threat = approaching_threat(mouse, enemies, self.memory)
+                if threat is not None:
+                    dx, dy = threat[0] - pos[0], threat[1] - pos[1]
+                    if abs(dx) >= abs(dy):
+                        face = "right" if dx > 0 else "left"
+                    else:
+                        face = "up" if dy * self.memory.y_up_sign > 0 else "down"
+                    if face != mouse.get("facing"):
+                        commands.append({"id": mid, "facing": face})
+                        record(mid, role, "face_approaching_enemy", threat)
+                        reserved_end_cells.add(pos)
+                        continue
 
             # 2. Атакующий рывок по выгодному врагу
             if start_safe and not scout and not loaded_carrier:

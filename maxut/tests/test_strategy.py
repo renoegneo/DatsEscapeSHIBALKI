@@ -261,3 +261,23 @@ def test_guarded_dash_checks_travel_stopping_cell_and_target_cooldown():
     assert try_dash_attack(mouse, [enemy], memory, set(), 1, reserved_stops=set()) is None
     enemy["position"] = [1, 0]
     assert try_dash_attack(mouse, [enemy], memory, set(), 1, reserved_stops=set())["path"] == [[1, 0]]
+
+
+
+def test_defensive_turn_only_for_visible_threat_before_movement(monkeypatch):
+    mouse = {"id": "m", "position": [2, 0], "speed": 5, "facing": "up",
+             "pocket": {"coins": 1}, "hp": 100}
+    enemy = {"id": "e", "position": [5, 0], "facing": "left",
+             "dashCooldown": 0, "seenBy": ["m"]}
+    state = {"roundId": "test", "turnNo": 1, "cells": [[2, 0]], "mice": [mouse], "enemy": [enemy]}
+    assert decide(state, WorldMemory()) == []
+    monkeypatch.setenv("DATS_FACE_THREAT", "1")
+    assert decide(state, WorldMemory()) == [{"id": "m", "facing": "right"}]
+    enemy["seenBy"] = ["other"]
+    assert decide(state, WorldMemory()) == []
+    enemy["seenBy"] = ["m"]
+    enemy["dashCooldown"] = 1
+    assert decide(state, WorldMemory()) == []
+    enemy["dashCooldown"] = 0
+    mouse["immunityTurns"] = 2
+    assert decide(state, WorldMemory()) == []

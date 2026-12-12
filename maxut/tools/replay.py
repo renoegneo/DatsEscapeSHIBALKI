@@ -67,4 +67,4 @@ if __name__ == "__main__":
     args = cli.parse_args()
     if args.raw.resolve() == args.output.resolve():
         cli.error("Выходной файл должен отличаться от входного архива")
-    print(f"Кадров: {replay(args.raw, args.output)}")
+    print(f"Frames: {replay(args.raw, args.output)}")

@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 import gzip
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import math
 from pathlib import Path
 import threading
 import time
@@ -158,6 +159,9 @@ class Recording:
                         }
                 for move in state.get("moves") or []:
                     identifier = move.get("mouseId")
+                    if move.get("reason") in {"evacuation", "evacuated", "recall", "recalled"}:
+                        deaths.pop(identifier, None)
+                        continue
                     if move.get("alive") is not False or not identifier:
                         continue
                     death = deaths.setdefault(identifier, {"position": move.get("position"), "cause": None})
@@ -203,6 +207,83 @@ class Recording:
             "results": {mouse: self.results[round_id, turn, mouse] for mouse in orders
                         if (round_id, turn, mouse) in self.results},
         }
+
+
+def atlas(sources, round_id, turn):
+    """Only use frames available at the cursor, including earlier runs of this round."""
+    rows = {}
+    for log in sources:
+        for key in log.keys:
+            if key[0] == round_id and key[1] <= turn:
+                rows[key[1]] = log
+    seen = set()
+    old = {}
+    tracks = {}
+    deaths = []
+    traps = {}
+    best = None
+    size = None
+    previous_turn = None
+    previous = None
+    previous_mice = {}
+    current = {}
+    series = []
+    for n, log in sorted(rows.items()):
+        state = log.frames[round_id, n]
+        dimensions = state.get("size")
+        if isinstance(dimensions, list) and len(dimensions) == 2 and all(type(v) is int and v >= 5 for v in dimensions):
+            size = dimensions
+        if log is not sources[-1]:
+            for kind, field in (("floor", "cells"), ("wall", "walls")):
+                old.update((tuple(p), kind) for p in state.get(field) or [])
+        current = {m["id"]: m for m in state.get("mice") or [] if m.get("position") and m.get("hp", 1) > 0}
+        moves = {m.get("mouseId"): m for m in state.get("moves") or []}
+        consecutive = previous is log and previous_turn + 1 == n
+        orders = log.orders.get((round_id, n - 1), {}) if consecutive else {}
+        if not consecutive or not previous_mice:
+            series.clear()
+        for mid, move in moves.items():
+            p = move.get("position")
+            reason = move.get("reason")
+            if not p:
+                continue
+            if move.get("alive") is False and reason not in ("evacuation", "evacuated", "recall", "recalled"):
+                deaths.append([*p, n, mid, reason])
+            if reason == "trap":
+                traps[tuple(p)] = [*p, n, reason]
+        for e in state.get("trapEvents") or []:
+            if e.get("position") and e.get("type") in ("hatch", "teleport"):
+                traps[tuple(e["position"])] = [*e["position"], n, e["type"]]
+        for mid, m in current.items():
+            p = m["position"]
+            seen.add(tuple(p))
+            paths = tracks.setdefault(mid, [])
+            move = moves.get(mid, {})
+            order = orders.get(mid, {})
+            steps = move.get("steps")
+            prefix = (order.get("path") or [])[:steps] if type(steps) is int and steps > 0 else []
+            if not consecutive or mid not in previous_mice or move.get("reason") == "teleport":
+                paths.append([p])
+            elif prefix and len(prefix) == steps and prefix[-1] == p and move.get("position") == p:
+                paths[-1].extend(prefix)
+                seen.update(map(tuple, prefix))
+            elif paths[-1][-1] != p:
+                paths.append([p])
+        if current and size:
+            cx, cy = (v // 2 for v in size)
+            distance, mid = min((math.hypot(m["position"][0]-cx, m["position"][1]-cy), mid)
+                                for mid, m in current.items())
+            if not best or distance < best[0]:
+                best = [distance, n, current[mid]["position"]]
+            series.append((n, distance))
+        previous, previous_turn, previous_mice = log, n, current
+    pace = None
+    if len(series) >= 2 and current:
+        first = series[-21] if len(series) > 20 else series[0]
+        pace = (first[1] - series[-1][1]) / (turn - first[0])
+    return dict(size=size, prior=[[*p, kind] for p, kind in old.items()],
+                tracks=tracks, deaths=deaths, traps=[p for p in traps.values() if p],
+                best=best, pace=pace, traversed=len(seen))
 
 
 class Logs:
@@ -261,12 +342,15 @@ def normalize_stats(payload):
 
 
 class Stats:
-    def __init__(self):
+    def __init__(self, offline=False):
+        self.offline = offline
         self.lock = threading.Lock()
         self.checked = float("-inf")
         self.data = {"rounds": [], "updatedAt": None, "error": None}
 
     def get(self):
+        if self.offline:
+            return {**self.data, "error": "Рейтинг отключён в локальном режиме"}
         with self.lock:
             if time.monotonic() - self.checked >= 30:
                 try:
@@ -311,24 +395,32 @@ def handler(logs, stats):
                 return self.json(stats.get())
             if url.path in {"/api/recordings", "/api/frame"}:
                 try:
-                    recordings = {name: log for name, log in logs.scan().items() if log.keys}
                     if url.path == "/api/recordings":
+                        recordings = {name: log for name, log in logs.scan().items() if log.keys}
                         return self.json([
                             {"id": name, "count": len(log.keys), "round": log.keys[-1][0]}
                             for name, log in recordings.items()
                         ])
-                    name = query.get("recording", [next(iter(recordings), None)])[0]
-                    if name not in recordings:
+                    folders = logs.folders()
+                    name = query.get("recording", [None])[0]
+                    if name is None:
+                        name = next((k for k, path in folders.items() if logs.load(path).keys), None)
+                    if name not in folders or not logs.load(folders[name]).keys:
                         return self.json({"error": "Нет записи с доступными кадрами карты."}, 404)
-                    recording = recordings[name]
+                    recording = logs.load(folders[name])
                     index = int(query.get("index", [len(recording.keys) - 1])[0])
                     index = max(0, min(index, len(recording.keys) - 1))
-                    return self.json({"recording": name, **recording.frame(index)})
+                    rid, turn = recording.keys[index]
+                    sources = [logs.load(path) for other, path in sorted(folders.items())
+                               if other < name and other.endswith("_" + rid)]
+                    return self.json({"recording": name, **recording.frame(index),
+                                      "atlas": atlas([*sources, recording], rid, turn)})
                 except ValueError:
                     return self.json({"error": "Некорректный номер кадра."}, 400)
                 except OSError:
                     return self.json({"error": "Журнал сейчас недоступен. Повторите обновление."}, 503)
             static = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
+                      "/atlas.js": ("atlas.js", "text/javascript"),
                       "/arena-art.js": ("arena-art.js", "text/javascript"),
                       "/style.css": ("style.css", "text/css"),
                       "/mouse-overhead.png": ("mouse-overhead.png", "image/png")}
@@ -345,9 +437,11 @@ def handler(logs, stats):
 def main():
     parser = argparse.ArgumentParser(description="Локальный дашборд команды «Щибальки».")
     parser.add_argument("--port", type=int, default=8766)
+    parser.add_argument("--offline", action="store_true", help="Только журналы, без запроса рейтинга")
     args = parser.parse_args()
     logs = Logs(HERE.parent / "maxut" / "game_logs")
-    with ThreadingHTTPServer(("127.0.0.1", args.port), handler(logs, Stats())) as server:
+    stats = Stats(offline=args.offline)
+    with ThreadingHTTPServer(("127.0.0.1", args.port), handler(logs, stats)) as server:
         print(f"DatsEscape: http://localhost:{args.port}", flush=True)
         try:
             server.serve_forever()

@@ -196,3 +196,36 @@ td:nth-child(n+3) { font-family: var(--mono); }
   .speed { font-size: 0; }
   .speed select { font-size: 11px; }
 }
+
+/* Arena overview and progress */
+#depth { padding: 12px; border-bottom: 1px solid var(--line); background:linear-gradient(125deg,#142932,#131d2b); }
+.depth-line { display:flex; align-items:baseline; gap:8px; color:var(--muted); margin:5px 0; font-size:11px; }
+#distance-now { font:600 29px var(--mono); color:var(--mint); }
+.depth-track { height:4px; margin:8px 0 12px; background:#334558; border-radius:3px; }
+#depth-fill { display:block; background:#59deb2; height:100%; border-radius:inherit; }
+#best-jump { font:12px var(--mono); display:flex; gap:6px; width:100%; align-items:center; }
+#best-jump span { margin-left:auto; color:var(--muted); }
+.depth-data { margin:9px 0 0; font-size:12px; }
+.depth-data div { display:flex; justify-content:space-between; padding:2px 0; color:var(--muted); }
+.depth-data dd { margin:0; color:var(--text); font-family:var(--mono); }
+.stage.expanded { position:fixed; inset:0; z-index:100; width:100vw; height:100dvh; }
+body:has(.stage.expanded) { overflow:hidden; }
+.stage.wide #minimap, .stage.wide .legend .detail-key { display:none; }
+.legend .cross { color:#fff; font:bold 15px/10px var(--mono); }
+.legend .memory-key { background:#387167; }
+.legend .center-key { border:2px solid #54efba;border-radius:50%; }
+.legend .trap-key { background:#ff507a; }
+.legend .trail-key { background:linear-gradient(90deg,#65e5dc,#a898ff,#ffba74); }
+.map-actions #arena-fit[aria-pressed=true] { color:#83f8d2;border-color:#3a9685;background:#183738; }
+.map-top { gap:5px; }
+.map-actions, .layers { gap:3px; }
+.map-top button { padding:4px 7px; }
+#map-hud { display:none; font:12px var(--mono); background:#0a1018de; color:#c3d2e4; padding:6px; }
+.expanded #map-hud { display:block; }
+@media(max-width:650px) {
+  .map-top button {font-size:10px;min-height:23px;padding:3px 5px;}
+  .layers button::before {display:none;}
+  .map-bottom .coordinates {display:none;}
+  .arena {height: max(470px,68dvh);}
+  .stage.wide .legend {font-size:10px;}
+}

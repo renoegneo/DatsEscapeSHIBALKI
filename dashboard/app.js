@@ -14,7 +14,7 @@ const art = createArenaArt(ctx, () => draw());
 const followScale = 38;
 const minimap = element("minimap");
 const overview = minimap.getContext("2d");
-const layers = {fog: true, grid: true, route: true, traps: true, loot: true, labels: true};
+const layers = {rings: true, tracks: true, deaths: true, fog: true, grid: true, route: true, traps: true, loot: true, labels: true};
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const facingAngle = {up: 0, right: Math.PI / 2, down: Math.PI, left: -Math.PI / 2};
 
@@ -193,6 +193,8 @@ function draw(time = performance.now()) {
     view.y = lerp(from.y, target.y, smooth);
     view.scale = 1 / lerp(1 / from.scale, 1 / target.scale, smooth);
     if (progress === 1) cameraMotion = undefined;
+  } else if (view.mode === "arena") {
+    Object.assign(view, arenaView());
   } else if (view.mode === "overview") {
     Object.assign(view, overviewTarget ??= overviewView());
   } else if (view.mode === "follow") {
@@ -216,12 +218,15 @@ function draw(time = performance.now()) {
     ctx.moveTo(0, y);
     ctx.lineTo(width, y);
   }
-  if (layers.grid) ctx.stroke();
-  set("coordinates", frame ? position([Math.round(view.x), Math.round(view.y)]) : "X / Y");
+  if (layers.grid && !compactMap()) ctx.stroke();
+  canvas.parentElement.classList.toggle("wide", compactMap());
+  set("coordinates", frame ? position(view.mode === "arena" && atlasCenter() || [Math.round(view.x), Math.round(view.y)]) : "X / Y");
   if (!frame) return;
   const size = scale > 5 ? scale - (layers.grid ? .8 : 0) : Math.max(1, scale);
+  drawRings();
+  drawAtlasFloor();
   const walls = [];
-  for (const [x, y, kind] of frame.terrain) {
+  if (!compactMap() || !frame.atlas) for (const [x, y, kind] of frame.terrain) {
     const [px, py] = project([x, y]);
     if (px < -scale || py < -scale || px > width + scale || py > height + scale) continue;
     const active = !layers.fog || visibleCells.has([x, y].join(","));
@@ -233,6 +238,7 @@ function draw(time = performance.now()) {
   for (const [left, top, active, edgeRight, edgeBelow] of walls) {
     art.tile(left, top, size, scale, true, active, edgeRight, edgeBelow);
   }
+  drawAtlasMarks();
   const iconSize = Math.max(3, Math.min(16, scale * .29));
   for (const trap of layers.traps ? frame.traps : []) {
     if (!trap.position) continue;
@@ -260,12 +266,18 @@ function draw(time = performance.now()) {
   for (const enemy of frame.enemy) {
     if (!enemy.position) continue;
     const visual = sampleMouse(enemy);
+    if (compactMap()) { dot(visual.position, 3, "#ff5178"); continue; }
     art.mouse(enemy, ...project(visual.position), scale, "enemy", false, visual.facing);
   }
   for (const member of frame.mice) {
     if (!member.position) continue;
     const visual = sampleMouse(member);
     const [x, y] = project(visual.position);
+    if (compactMap()) {
+      dot(visual.position, 3.5, "#64f4d4");
+      if (member.id === mouse) dot(visual.position, 7, "#ffcf73", true);
+      continue;
+    }
     art.mouse(member, x, y, scale, "own", member.id === mouse, visual.facing);
     if (!layers.labels || scale < 13) continue;
     const radius = Math.max(8, Math.min(23, scale * .52));
@@ -299,7 +311,7 @@ function draw(time = performance.now()) {
     ctx.lineWidth = 2;
     ctx.strokeRect(x - side / 2, y - side / 2, side, side);
   }
-  drawMinimap();
+  if (!compactMap()) drawMinimap();
   if (movement.size || cameraMotion) requestDraw();
 }
 
@@ -352,6 +364,7 @@ function prepareMinimap(width, height, ratio) {
 function camera(mode) {
   view.mode = mode;
   element("follow").setAttribute("aria-pressed", String(mode === "follow"));
+  element("arena-fit").setAttribute("aria-pressed", String(mode === "arena"));
   element("fit").setAttribute("aria-pressed", String(mode === "overview"));
 }
 
@@ -389,6 +402,7 @@ function selectMouse(id) {
   mouse = id;
   clearEventPin();
   renderMouse();
+  updateDepth();
   renderEvents();
   const target = frame?.roster.find(item => item.id === mouse)?.position;
   if (view.mode === "follow" && previous !== mouse && target) {
@@ -581,6 +595,7 @@ async function goToEvent(event) {
     (mode === "live" && event.turn !== frame.turn ? " · на текущей карте" : ""));
   element("event-jump").hidden = false;
   renderMouse();
+  updateDepth();
   renderEvents();
   draw();
   if (matchMedia("(max-width: 850px)").matches) canvas.scrollIntoView({block: "center"});
@@ -741,6 +756,13 @@ function indexMapItems(data) {
     const type = trapTypes[trap.type] ?? ["portal", "Ловушка"];
     add(trap.position, type, "traps");
   }
+  for (const [x,y,t,id,cause] of data.atlas?.deaths ?? []) {
+    const label = !cause || cause === "dead" ? "Причина неизвестна" : eventNames[cause] ?? cause;
+    add([x,y], ["dash", "Гибель · ход " + t + " · " + label], "deaths");
+  }
+  for (const [x,y,t,kind] of data.atlas?.traps ?? []) {
+    add([x,y], ["portal", (eventNames[kind] ?? "Ловушка") + " · ход " + t], "traps");
+  }
   return items;
 }
 
@@ -750,7 +772,14 @@ function showMapItem(event) {
   const x = event.clientX - box.left, y = event.clientY - box.top;
   const gridX = Math.round(view.x + (x - view.width / 2) / view.scale);
   const gridY = Math.round(view.y + (y - view.height / 2) / view.scale);
-  const key = [gridX, gridY].join(",");
+  let key = [gridX, gridY].join(",");
+  if (compactMap() && frame?.atlas) {
+    let nearest = 6;
+    for (const p of [...(layers.deaths ? frame.atlas.deaths : []), ...(layers.traps ? frame.atlas.traps : [])]) {
+      const [px,py] = project(p), delta = Math.hypot(px-x,py-y);
+      if (delta < nearest) { nearest=delta; key=p.slice(0,2).join(","); }
+    }
+  }
   const hits = (mapItems.get(key) ?? []).filter(item => layers[item.layer]);
   if (!hits.length) {
     tip.hidden = true;
@@ -778,7 +807,7 @@ function display(data, animate = false) {
     cameraMotion = undefined;
     names.clear();
     expandedEvents.clear();
-    camera("follow");
+    camera(data.atlas?.size ? "arena" : "overview");
   }
   if (pinnedEvent && (frame?.recording !== data.recording || mode === "replay" && data.index !== frame?.index)) {
     clearEventPin();
@@ -811,6 +840,9 @@ function display(data, animate = false) {
   updateTransport();
   set("frame-counter", (data.index + 1) + " / " + data.count);
   renderMouse();
+  updateDepth();
+  set("map-hud", "Ход " + data.turn + "  ·  До центра " + element("distance-now").textContent +
+    "  ·  В строю " + data.mice.length);
   renderActivity(data);
   draw();
   renderStats();
@@ -997,6 +1029,17 @@ canvas.addEventListener("pointerup", event => {
         Math.max(8, Math.min(22, view.scale * .53));
     });
     if (hit) selectMouse(hit.id);
+    else if (layers.deaths && frame?.atlas) {
+      const death = frame.atlas.deaths.find(p => {
+        const [x,y] = project(p);
+        return Math.hypot(x-event.clientX+box.left,y-event.clientY+box.top) <= 7;
+      });
+      if (death) {
+        const [x,y,turn,id] = death;
+        const recorded = frame.events.find(e => e.kind === "death" && e.turn === turn && e.mouse === id);
+        goToEvent(recorded ?? {position:[x,y],turn});
+      }
+    }
   }
 });
 canvas.addEventListener("lostpointercapture", () => { drag = undefined; });
@@ -1020,6 +1063,27 @@ canvas.addEventListener("keydown", event => {
 
 element("zoom-in").onclick = () => zoom(1.4);
 element("zoom-out").onclick = () => zoom(1 / 1.4);
+element("arena-fit").onclick = () => {
+  cameraMotion = undefined;
+  camera("arena");
+  draw();
+};
+element("best-jump").onclick = () => {
+  const point = frame?.atlas?.best?.[2];
+  if (!point) return;
+  camera("free");
+  moveCamera({x:point[0], y:point[1], scale:18});
+};
+element("expand-map").onclick = () => {
+  const expanded = canvas.parentElement.classList.toggle("expanded");
+  element("expand-map").setAttribute("aria-pressed", String(expanded));
+  set("expand-map", expanded ? "Свернуть" : "Развернуть");
+  cameraMotion = undefined;
+  if (expanded) element("arena-fit").click();
+};
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && canvas.parentElement.classList.contains("expanded")) element("expand-map").click();
+});
 element("fit").onclick = () => {
   camera("overview");
   moveCamera(overviewTarget ??= overviewView(), 225);

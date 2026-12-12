@@ -6,6 +6,7 @@
   <title>DatsEscape · Щибальки</title>
   <link rel="stylesheet" href="/style.css">
   <script src="/arena-art.js" defer></script>
+  <script src="/atlas.js" defer></script>
   <script src="/app.js" defer></script>
 </head>
 <body>
@@ -123,6 +124,9 @@
           <canvas id="map" aria-label="Карта разведанных клеток" tabindex="0"></canvas>
           <div class="map-top">
             <div class="layers" role="group" aria-label="Слои карты">
+              <button data-layer="rings" aria-pressed="true">Кольца</button>
+              <button data-layer="tracks" aria-pressed="true">Следы</button>
+              <button data-layer="deaths" aria-pressed="true">Потери</button>
               <button data-layer="fog" aria-pressed="true">Туман</button>
               <button data-layer="grid" aria-pressed="true">Сетка</button>
               <button data-layer="route" aria-pressed="true">Маршрут</button>
@@ -131,24 +135,30 @@
               <button data-layer="labels" aria-pressed="true">Подписи</button>
             </div>
             <div class="map-actions" role="group" aria-label="Управление камерой">
-              <button id="follow" aria-pressed="true">За мышью</button>
-              <button id="fit">Обзор</button>
+              <button id="arena-fit" aria-pressed="true">Вся арена</button>
+              <button id="follow" aria-pressed="false">За мышью</button>
+              <button id="fit" title="Показать разведанную область">Разведано</button>
               <button id="zoom-out" aria-label="Уменьшить">−</button>
               <button id="zoom-in" aria-label="Увеличить">+</button>
+              <button id="expand-map" aria-pressed="false" title="Развернуть карту или свернуть (Esc)">Развернуть</button>
             </div>
+            <div id="map-hud"></div>
           </div>
           <div id="map-empty" class="map-empty" hidden>Нет доступных кадров карты</div>
           <canvas id="minimap" aria-label="Мини-карта. Нажмите, чтобы переместить камеру"></canvas>
           <div id="map-item" class="map-item" hidden></div>
           <div class="map-bottom">
             <div class="legend" aria-label="Легенда карты">
-              <span><i class="floor"></i>Клетка</span><span><i class="wall"></i>Стена</span>
+              <span><i class="center-key"></i>Выход</span>
+              <span><i class="memory-key"></i>Ранее</span><span><i class="wall"></i>Разведано</span>
+              <span><i class="trail-key"></i>Следы</span><span><b class="cross">×</b>Гибель</span>
+              <span><i class="trap-key"></i>Срабатывание</span>
               <span><i class="mouse"></i>Мышь</span><span><i class="enemy"></i>Враг</span>
-              <span><svg class="hud-icon" aria-hidden="true"><use href="#icon-portal"/></svg>Ловушка</span>
-              <span><svg class="hud-icon" aria-hidden="true"><use href="#icon-ball"/></svg>Шар</span>
-              <span><svg class="hud-icon" aria-hidden="true"><use href="#icon-coin"/></svg>Монета</span>
-              <span><svg class="hud-icon" aria-hidden="true"><use href="#icon-cheese"/></svg>Сыр</span>
-              <span><svg class="hud-icon" aria-hidden="true"><use href="#icon-bag"/></svg>Мешок</span>
+              <span class="detail-key"><svg class="hud-icon" aria-hidden="true"><use href="#icon-portal"/></svg>Ловушка</span>
+              <span class="detail-key"><svg class="hud-icon" aria-hidden="true"><use href="#icon-ball"/></svg>Шар</span>
+              <span class="detail-key"><svg class="hud-icon" aria-hidden="true"><use href="#icon-coin"/></svg>Монета</span>
+              <span class="detail-key"><svg class="hud-icon" aria-hidden="true"><use href="#icon-cheese"/></svg>Сыр</span>
+              <span class="detail-key"><svg class="hud-icon" aria-hidden="true"><use href="#icon-bag"/></svg>Мешок</span>
               <span><i class="route"></i>План</span>
               <span><i class="result"></i>Итог</span>
             </div>
@@ -158,6 +168,18 @@
       </section>
 
       <aside class="panel activity">
+        <section id="depth" hidden>
+          <div class="slide-heading"><h2>До центра</h2><span id="depth-turn-live"></span></div>
+          <div class="depth-line"><strong id="distance-now">—</strong> <span>клеток по прямой</span></div>
+          <div class="depth-track"><i id="depth-fill"></i></div>
+          <button id="best-jump" title="Показать ближайшую к центру позицию">Рекорд <b id="distance-best"></b> <span id="depth-turn"></span> ↗</button>
+          <dl class="depth-data">
+            <div><dt>Выбранная мышь</dt><dd id="distance-selected"></dd></div>
+            <div title="Изменение расстояния до ближайшей живой мыши за последние 20 ходов этого похода"><dt>Темп, кл./ход</dt><dd id="depth-rate"></dd></div>
+            <div title="Грубая оценка по прямой при сохранении темпа"><dt>Ходов до центра</dt><dd id="depth-eta"></dd></div>
+            <div><dt>Зона 5×5</dt><dd id="depth-center"></dd></div>
+          </dl>
+        </section>
         <section class="signal">
           <h2>Карта</h2>
           <p id="map-status" role="status">Читаю журналы…</p>

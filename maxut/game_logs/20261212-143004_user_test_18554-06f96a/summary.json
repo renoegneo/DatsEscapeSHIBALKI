@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "roundId": "18554-06f96a",
+  "turnsPlayed": 720,
+  "errorsByType": {},
+  "invalidOrders": 0,
+  "truncatedByReason": {
+    "missing_from_moves": 11,
+    "collision": 106,
+    "wall": 535,
+    "spawn": 136,
+    "trap": 23,
+    "dead": 22,
+    "teleport": 20
+  },
+  "mouseDeaths": [],
+  "requestLatencyMsAverage": 179.68,
+  "requestLatencyMsMax": 378.53,
+  "skippedTurns": 0
+}

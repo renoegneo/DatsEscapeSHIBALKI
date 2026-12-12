@@ -124,6 +124,17 @@ class BotStrategy:
             if trace is not None:
                 trace[mid] = {"role": role, "branch": branch, "target": goal, "reason": reason}
 
+        if ("DATS_STALLED_RECALL" in self.flags
+                and self.memory.should_recall(arena, turns_left, exact_exit)):
+            for m in mice:
+                mid = m["id"]
+                role = "scout" if mid in self.memory.scout_ids else (
+                    "carrier" if mid == self.memory.carrier_id else "collector")
+                commands.append({"id": mid, "recall": True})
+                record(mid, role, "recall", reason="stalled_without_cargo")
+            self.memory.remember_paths(turn_no, commands)
+            return {"roundId": round_id, "turnNo": turn_no, "mice": commands}
+
         departure = {}
         if "DATS_SPAWN_EXIT" in self.flags and self.memory.arena_center:
             departure = spawn_routes(

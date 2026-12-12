@@ -25,6 +25,10 @@ class WorldMemory:
     def __init__(self) -> None:
         self.round_id: str | None = None
         self.arena_center: Point | None = None
+        self.stalled_since: int | None = None
+        self.stalled_roster: frozenset[str] = frozenset()
+        self.stalled_area = 0
+        self.best_radius = float("inf")
         self.walkable: set[Point] = set()
         self.walls: set[Point] = set()
         self.blocked_spawn_entries: set[tuple[Point, Point]] = set()
@@ -391,6 +395,35 @@ class WorldMemory:
                 self.confirmed_exit = self.pending_exit_positions[match.group("id")]
             if self.confirmed_exit is not None:
                 self.visited_positions.add(self.confirmed_exit)
+
+    def should_recall(self, arena, turns_left, exact_exit):
+        """Only recall a stalled, empty remnant with time to start a new run."""
+        mice = arena.get("mice", [])
+        turn = arena["turnNo"]
+        if (not 1 <= len(mice) <= 2 or turns_left <= 60 or not self.arena_center
+                or exact_exit or self.confirmed_exit or arena.get("enemy") or arena.get("coins")
+                or any(m.get("pocket", {}).get("coins") != 0 for m in mice)):
+            self.stalled_since = None
+            return False
+        radius = min(hypot(m["position"][0] - self.arena_center[0],
+                           m["position"][1] - self.arena_center[1]) for m in mice)
+        if radius <= 60:
+            self.stalled_since = None
+            return False
+        roster = frozenset(m["id"] for m in mice)
+        if (self.stalled_since is None or self._last_turn != turn - 1
+                or roster != self.stalled_roster or radius < self.best_radius
+                or len(self.walkable) > self.stalled_area):
+            self.stalled_since = turn
+            self.stalled_roster = roster
+            self.best_radius = radius
+            self.stalled_area = len(self.walkable)
+            return False
+        if turn - self.stalled_since < 25:
+            return False
+        # Never resend every turn if the server declines the command.
+        self.stalled_since = None
+        return True
 
     def remember_paths(self, turn_no: int, commands: list[dict]) -> None:
         self._last_turn = turn_no

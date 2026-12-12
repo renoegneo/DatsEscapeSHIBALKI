@@ -7,7 +7,7 @@ if __package__:
     from .navigation import (
         BALL_STEPS_PER_TURN, manhattan, get_dir_vectors, direction_between, ball_trajectory,
         predict_ball_danger_cells, hidden_ball_danger_cells, bfs_path, scout_route,
-        spawn_routes, frontier_route, verified_carrier_route, staging_route, visible_inward_route, safe_move_prefix,
+        spawn_routes, frontier_route, verified_carrier_route, staging_route, visible_inward_route, safe_move_prefix, scout_move_prefix,
     )
     from .combat import try_dash_attack, approaching_threat, needs_heal, squad_attacks
     from .squad import (
@@ -19,7 +19,7 @@ else:
     from navigation import (
         BALL_STEPS_PER_TURN, manhattan, get_dir_vectors, direction_between, ball_trajectory,
         predict_ball_danger_cells, hidden_ball_danger_cells, bfs_path, scout_route,
-        spawn_routes, frontier_route, verified_carrier_route, staging_route, visible_inward_route, safe_move_prefix,
+        spawn_routes, frontier_route, verified_carrier_route, staging_route, visible_inward_route, safe_move_prefix, scout_move_prefix,
     )
     from combat import try_dash_attack, approaching_threat, needs_heal, squad_attacks
     from squad import (
@@ -78,6 +78,7 @@ class BotStrategy:
                 m if "speed" in m else dict(m, speed=config.arena_speed(m))
                 for m in arena.get("mice", [])
             ]}
+        fast_scout = "DATS_FAST_SCOUT" in self.flags
         together = "DATS_STAY_INWARD" in self.flags
         self.memory.update(
             arena, track_traps="DATS_TRAP_MEMORY" in self.flags,
@@ -147,7 +148,8 @@ class BotStrategy:
         if "DATS_SPAWN_EXIT" in self.flags and self.memory.arena_center:
             departure = spawn_routes(
                 mice, enemies, self.memory.arena_center, self.memory, danger_cells, next_ball_cells,
-                turn_no, {m["id"] for m in mice if needs_heal(m, next_ball_cells)}, together=together,
+                turn_no, {m["id"] for m in mice if needs_heal(m, next_ball_cells)},
+                together=together, fast_scout=fast_scout,
             )
             reserved_end_cells.update(route[-1] for route in departure.values())
         defend = "DATS_DEFEND_ROUTE" in self.flags
@@ -546,6 +548,19 @@ class BotStrategy:
                         if p not in self.memory.walkable and p not in self.memory.walls
                     }
                 frontier = frontier_cells - claimed_targets
+                if fast_scout and scout and not coins:
+                    # Reach the end of visible corridors before requesting another frame.
+                    visible_frontier = {
+                        p for p in self.memory.walkable - self.memory.visited_positions
+                        if any(q not in self.memory.walkable and q not in self.memory.walls
+                               for q in ((p[0]+1,p[1]), (p[0]-1,p[1]),
+                                         (p[0],p[1]+1), (p[0],p[1]-1)))
+                    }
+                    frontier.update(visible_frontier - claimed_targets)
+                    # Keep one goal until reached, blocked, or the loop detector changes area.
+                    previous = self.memory.scout_targets.get(mid)
+                    if previous in visible_frontier:
+                        frontier.add(previous)
                 if together and scout:
                     # A single unexplored opening can serve both groups. Stops remain exclusive.
                     frontier.update(scout_targets & frontier_cells)
@@ -639,7 +654,10 @@ class BotStrategy:
 
             if path:
                 cautious = scout or branch == "reconnect" or (formation and branch in {"explore", "visible_advance", "loot"})
-                step_path = safe_move_prefix(path, speed, cautious, self.memory, danger_cells, turn_no)
+                if fast_scout and scout and not coins:
+                    step_path = scout_move_prefix(path, mouse, self.memory, danger_cells, turn_no)
+                else:
+                    step_path = safe_move_prefix(path, speed, cautious, self.memory, danger_cells, turn_no)
                 if follower and start_safe and branch in {"explore", "visible_advance"} and not must_evacuate:
                     # Keep a local fallback if a verified connection to the leader is missing.
                     if manhattan(pos, anchor) <= 6:

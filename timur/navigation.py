@@ -230,7 +230,7 @@ def scout_route(
     return path[::-1]
 
 
-def spawn_routes(mice, enemies, center, memory, danger, next_ball, turn, healing, *, together=False):
+def spawn_routes(mice, enemies, center, memory, danger, next_ball, turn, healing, *, together=False, fast_scout=False):
     """Choose one visible opening for the squad, then reserve distinct stops."""
     if not mice or memory.spawn_origin is None or turn >= memory.depart_until:
         return {}
@@ -292,7 +292,10 @@ def spawn_routes(mice, enemies, center, memory, danger, next_ball, turn, healing
                          max_dist=30, danger_steps=30, allow_unknown=False, unknown_goal_only=True)
         if not route:
             continue
-        steps = safe_move_prefix(route, speed, True, memory, blocked, turn)
+        if fast_scout and mid in memory.scout_ids:
+            steps = scout_move_prefix(route, m, memory, blocked, turn)
+        else:
+            steps = safe_move_prefix(route, speed, True, memory, blocked, turn)
         while steps and (steps[-1] in reserved or steps[-1] == avoid):
             steps.pop()
         if steps:
@@ -412,6 +415,31 @@ def visible_inward_route(
             if route:
                 return route
     return None
+
+
+def scout_move_prefix(path, mouse, memory, danger, turn_no):
+    """Cross visible floor within an HP-dependent exploration budget."""
+    speed = mouse.get("speed", 8)
+    hp = mouse.get("hp", 100)
+    maximum = mouse.get("maxHp") or 100
+    if mouse.get("pocket", {}).get("coins"):
+        return safe_move_prefix(path, speed, True, memory, danger, turn_no)
+    if hp * 2 <= maximum:
+        budget = 2
+    elif mouse.get("equipment", {}).get("cap") and hp * 4 > maximum * 3:
+        budget = speed
+    else:
+        budget = min(6, speed)
+    planned = []
+    for point in path[:speed]:
+        if point in danger or point in memory.walls or memory.is_trap_dangerous(point, turn_no):
+            break
+        unvisited = point not in memory.visited_positions
+        if unvisited and (point not in memory.walkable or budget <= 0):
+            break
+        planned.append(point)
+        budget -= unvisited
+    return planned
 
 
 def safe_move_prefix(

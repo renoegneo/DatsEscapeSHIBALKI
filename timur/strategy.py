@@ -564,6 +564,29 @@ def squad_attacks(mice, enemies, memory, danger, next_ball, turn_no, zone, guard
     return attacks
 
 
+def alternate_step(mouse, anchor, memory, danger, blocked, turn_no):
+    """Leave a blocked lane via checked floor, ending on at most one new tile."""
+    pos = tuple(mouse["position"])
+    speed = mouse.get("speed", 5)
+    recent = memory.recent_positions[mouse["id"]]
+    radius = min(4, speed)
+    goals = set()
+    for dx in range(-radius, radius + 1):
+        reach = radius - abs(dx)
+        for dy in range(-reach, reach + 1):
+            point = (pos[0] + dx, pos[1] + dy)
+            if point not in memory.walkable or point in blocked or point in recent:
+                continue
+            if anchor and manhattan(point, anchor) > max(6, manhattan(pos, anchor)):
+                continue
+            goals.add(point)
+    if not goals:
+        return None
+    # Search only the verified interior. The first new tile ends this turn.
+    return bfs_path(pos, goals, memory, danger, turn_no, max_dist=radius, danger_steps=speed,
+                    domain=memory.visited_positions | goals, unknown_goal_only=True)
+
+
 def group_leaders(mice, memory):
     """Keep two nearby teams with stable leaders. Merge at four survivors."""
     if not mice:
@@ -1310,26 +1333,13 @@ class BotStrategy:
                     step_path.pop()
                 if (formation and not step_path and start_safe and not coins
                         and branch in {"explore", "visible_advance", "staging", "loot"}):
-                    # A one-step scout prefix can end on another mouse. Try a free
-                    # checked neighbor first, then one visible untested floor tile.
-                    neighbors = {
-                        (pos[0] + dx, pos[1] + dy)
-                        for dx, dy in get_dir_vectors(self.memory.y_up_sign).values()
-                    }
-                    candidates = (neighbors & self.memory.walkable) - (
-                        blocked_stops | danger_cells | next_ball_cells | occupied_now | self.memory.walls
+                    alternate = alternate_step(
+                        mouse, anchor if follower else None, self.memory, danger_cells,
+                        blocked_stops | next_ball_cells | occupied_now, turn_no,
                     )
-                    candidates = {p for p in candidates
-                                  if not self.memory.is_trap_dangerous(p, turn_no)
-                                  and (pos, p) not in self.memory.blocked_spawn_entries
-                                  and p not in self.memory.recent_positions[mid]}
-                    if candidates:
-                        target = anchor if follower else center
-                        step_path = [min(candidates, key=lambda p: (
-                            p not in self.memory.visited_positions, manhattan(p, target), p,
-                        ))]
+                    if alternate:
+                        step_path = path = alternate
                         branch = "sidestep"
-                        path = step_path
                 if (start_safe and cheese > 0 and hp * 4 <= 3 * max_hp
                     and step_path and step_path[-1] in next_ball_cells):
                     commands.append({"id": mid, "heal": 1})

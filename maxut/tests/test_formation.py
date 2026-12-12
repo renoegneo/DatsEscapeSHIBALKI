@@ -36,3 +36,16 @@ def test_follower_uses_leaders_planned_stop_without_claiming_it():
         state, trace=trace)["mice"]
     assert trace["a"]["branch"] == "regroup"
     assert len({tuple(o["path"][-1]) for o in orders}) == 2
+
+
+
+def test_alternate_can_pass_occupied_ally_but_stops_at_first_new_cell():
+    from timur.strategy import alternate_step
+    memory = WorldMemory()
+    mouse = {"id": "m", "position": [0, 0], "speed": 5}
+    memory.walkable.update({(0, 0), (1, 0), (2, 0), (3, 0)})
+    memory.recent_positions["m"] = [(0, 0)]
+    memory.visited_positions.update({(0, 0), (1, 0)})
+    route = alternate_step(mouse, (4, 0), memory, set(), {(1, 0)}, 1)
+    assert route == [(1, 0), (2, 0)]
+    assert not alternate_step(mouse, (4, 0), memory, {(1, 0)}, {(1, 0)}, 1)

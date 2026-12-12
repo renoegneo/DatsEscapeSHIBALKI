@@ -159,12 +159,14 @@ def scout_route(
     start: Point, goals: set[Point], center: Point, memory: WorldMemory,
     danger: set[Point], turn_no: int, speed: int, avoid_stop: Point | None,
     *, domain: set[Point] | None = None, other_route: set[Point] | None = None,
-    prefer_checked: bool = False,
+    prefer_checked: bool = False, recent_trail: set[Point] | None = None,
+    previous_goal: Point | None = None,
 ) -> list[Point] | None:
     """Выбирает маршрут вглубь лабиринта по разведанным проходам."""
     queue = deque([(start, 0)])
     parent: dict[Point, Point | None] = {start: None}
     overlap = {start: 0}
+    retraced = {start: 0}
     unchecked_at: dict[Point, int | None] = {start: None}
     other_route = other_route or set()
     best: Point | None = None
@@ -188,13 +190,23 @@ def scout_route(
                 continue
             parent[point] = current
             overlap[point] = overlap[current] + (point in other_route)
-            if prefer_checked:
+            if recent_trail is not None:
+                retraced[point] = retraced[current] + (point in recent_trail)
+            if prefer_checked or recent_trail is not None:
                 unchecked_at[point] = unchecked_at[current] or (
                     next_steps if point not in memory.visited_positions else None
                 )
             if point in goals and (point != avoid_stop or next_steps > speed):
                 cost = dist(point, center) + 0.25 * next_steps + 1.5 * overlap[point]
-                if prefer_checked:
+                if recent_trail is not None:
+                    # Penalize retracing a corridor without forbidding the only way out.
+                    cost += 2.0 * retraced[point]
+                    first_new = unchecked_at[point]
+                    if first_new is not None and first_new <= speed:
+                        cost -= 6.0
+                    if point == previous_goal:
+                        cost -= 3.0
+                elif prefer_checked:
                     cost -= 1.25 * min(speed, unchecked_at[point] or next_steps)
                 if cost < best_cost:
                     best, best_cost = point, cost

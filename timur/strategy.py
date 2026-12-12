@@ -71,7 +71,10 @@ class BotStrategy:
             self.memory.carrier_id = carrier["id"] if carrier else None
 
     def decide_turn(self, arena: dict, *, trace: dict | None = None) -> dict:
-        self.memory.update(arena, track_traps="DATS_TRAP_MEMORY" in self.flags)
+        self.memory.update(
+            arena, track_traps="DATS_TRAP_MEMORY" in self.flags,
+            track_progress="DATS_SCOUT_PROGRESS" in self.flags,
+        )
 
         round_id = arena["roundId"]
         turn_no = arena["turnNo"]
@@ -487,6 +490,8 @@ class BotStrategy:
                 frontier = frontier_cells - claimed_targets
                 if not frontier:
                     reason = "no_frontier"
+                progress = scout and "DATS_SCOUT_PROGRESS" in self.flags
+                trail = set(self.memory.scout_trails.get(mid, ())) if progress else None
                 avoid_area = self.memory.avoid_scout_area(mid, turn_no) if scout else None
                 if avoid_area is not None:
                     for radius in (6, 2, 0):
@@ -507,7 +512,8 @@ class BotStrategy:
                     }
                     path = scout_route(
                         pos, probes, center, self.memory, danger_cells, turn_no, speed, avoid_stop,
-                        other_route=scout_passage_plan if scout else None, prefer_checked=checked_navigation and scout,
+                        other_route=scout_passage_plan if scout else None,
+                        prefer_checked=checked_navigation and scout and not progress, recent_trail=trail,
                     )
 
                 if path is None and scout:
@@ -515,15 +521,18 @@ class BotStrategy:
                         cell for cell in frontier if all(manhattan(cell, target) >= 8 for target in scout_targets)
                     }
                     scout_center = center if has_center_hint else pos
+                    previous = self.memory.scout_targets.get(mid)
                     if scout_targets and separated:
                         path = scout_route(
                             pos, separated, scout_center, self.memory, danger_cells, turn_no, speed, avoid_stop,
-                            other_route=scout_passage_plan, prefer_checked=checked_navigation,
+                            other_route=scout_passage_plan, prefer_checked=checked_navigation and not progress,
+                            recent_trail=trail, previous_goal=previous,
                         )
                     if path is None and frontier:
                         path = scout_route(
                             pos, frontier, scout_center, self.memory, danger_cells, turn_no, speed, avoid_stop,
-                            other_route=scout_passage_plan, prefer_checked=checked_navigation,
+                            other_route=scout_passage_plan, prefer_checked=checked_navigation and not progress,
+                            recent_trail=trail, previous_goal=previous,
                         )
                 if path is None and must_evacuate and has_center_hint:
                     path = scout_route(pos, frontier, center, self.memory, danger_cells, turn_no, speed, avoid_stop)

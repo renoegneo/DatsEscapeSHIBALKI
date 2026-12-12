@@ -68,6 +68,7 @@ class WorldMemory:
         self.squad_leaders: dict[str, str] = {}
         self.recent_positions: dict[str, deque[Point]] = {}
         self.scout_targets: dict[str, Point] = {}
+        self.scout_trails: dict[str, deque[Point]] = {}
         self.scout_detours: dict[str, tuple[Point, int]] = {}
         self.carrier_loop_stops: dict[str, tuple[set[Point], int]] = {}
         self.inspected_facings: dict[str, tuple[Point, set[str]]] = {}
@@ -184,7 +185,7 @@ class WorldMemory:
         if all(abs(hypot(px - x, py - y) - radius) <= 6 for px, py in self.spawn_centers):
             self.spawn_based_center = (round(x), round(y))
 
-    def update(self, arena: dict, *, track_traps: bool = False) -> None:
+    def update(self, arena: dict, *, track_traps: bool = False, track_progress: bool = False) -> None:
         round_id = arena.get("roundId")
         if round_id != self.round_id:
             self.reset(round_id)
@@ -207,6 +208,9 @@ class WorldMemory:
         self._update_bounds(vis_walls)
 
         self.last_collision_destinations.clear()
+        if track_progress and self._last_turn != turn_no - 1:
+            self.scout_trails.clear()
+            self.scout_targets.clear()
 
         if track_traps:
             for move in arena.get("moves", []):
@@ -236,6 +240,9 @@ class WorldMemory:
                 previous = path[steps - 1] if steps else self._last_positions.get(mouse_id)
                 reported_position = tuple(move.get("position") or ())
                 if move.get("reason") == "teleport" and mouse_id in self._last_paths:
+                    if track_progress:
+                        self.scout_trails.pop(mouse_id, None)
+                        self.scout_targets.pop(mouse_id, None)
                     # Сервер сообщает пройденный префикс и отдельную точку приземления.
                     if track_traps and previous is not None:
                         self.traps_reactivate_at[previous] = turn_no + 5
@@ -252,6 +259,11 @@ class WorldMemory:
                 self.visited_positions.update(path[:steps])
                 if mouse_id in self.scout_ids:
                     self.scout_passages.update(path[:steps])
+                    start = self._last_positions.get(mouse_id)
+                    if track_progress and start is not None and steps:
+                        trail = self.scout_trails.setdefault(mouse_id, deque(maxlen=24))
+                        trail.append(start)
+                        trail.extend(path[:steps - 1])
                 if mouse_id not in alive_ids and move.get("completed") and steps == len(path):
                     self.pending_exit_positions[mouse_id] = previous
 
@@ -292,6 +304,11 @@ class WorldMemory:
         self.tried_staging = {
             mid: targets for mid, targets in self.tried_staging.items() if mid in self._last_positions
         }
+        if track_progress:
+            self.scout_trails = {
+                mid: trail for mid, trail in self.scout_trails.items()
+                if mid in self._last_positions and mid in self.scout_ids
+            }
         self.scout_targets = {mid: target for mid, target in self.scout_targets.items() if mid in self._last_positions}
         self.scout_detours = {mid: detour for mid, detour in self.scout_detours.items() if mid in self._last_positions}
         self.visited_positions.update(self._last_positions.values())

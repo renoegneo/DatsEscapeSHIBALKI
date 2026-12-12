@@ -177,9 +177,9 @@ def test_scout_changes_branch_when_finishing_positions_repeat():
     memory = WorldMemory()
     area = [[x, y] for x in range(-12, 13) for y in range(-3, 4)]
     mice = [
-        {"id": f"m{i}", "position": [i - 2, 0], "speed": 7 if i in (0, 4) else 5,
+        {"id": f"m{i}", "position": [i - 3, 0], "speed": 7 if i in (0, 6) else 5,
          "hp": 100, "facing": "up"}
-        for i in range(5)
+        for i in range(7)
     ]
     state = {"roundId": "test", "turnNo": 1, "cells": area, "mice": mice}
     with patch.object(config, "CENTER_HINT", (0, -30)), patch.object(world_state, "CENTER_HINT", (0, -30)):

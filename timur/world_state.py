@@ -51,6 +51,9 @@ class WorldMemory:
         self.max_y = -(10**9)
         self.spawn_centers: list[tuple[float, float]] = []
         self.spawn_based_center: Point | None = None
+        # Состав команды берём из первого ответа арены, чтобы смена размера отряда
+        # не требовала зашитого числа в алгоритме распознавания спавна.
+        self.roster_size: int | None = None
         self.confirmed_exit: Point | None = None
         self.pending_exit_positions: dict[str, Point] = {}
         self.round_mouse_ids: set[str] = set()
@@ -126,7 +129,11 @@ class WorldMemory:
                 self.max_y = y
 
     def _observe_spawn(self, mice: list[dict]) -> None:
-        if len(mice) != 5 or any(m["id"] in self._last_positions for m in mice):
+        if not mice:
+            return
+        if self.roster_size is None:
+            self.roster_size = len(mice)
+        if len(mice) != self.roster_size or any(m["id"] in self._last_positions for m in mice):
             return
         positions = [m["position"] for m in mice]
         sx = sum(x for x, _ in positions) / len(positions)

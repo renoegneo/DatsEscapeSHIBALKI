@@ -1,3 +1,6 @@
+from .config import feature_flag
+
+
 def validate_order(order: dict, mice_by_id: dict, enemies: list[dict] | None = None, *, y_up_sign: int = -1) -> str | None:
     """Проверяет локальные условия команды до отправки на сервер."""
     mouse_id = order.get("id", order.get("mouseId"))
@@ -46,7 +49,10 @@ def validate_order(order: dict, mice_by_id: dict, enemies: list[dict] | None = N
                    if mouse_id in enemy.get("seenBy", [])}
         if order["target"] not in visible:
             return f"цель рывка {order['target']!r} не видна этой мыши"
-    speed = mouse.get("speed", 0)
+    balanced = feature_flag("DATS_BALANCE_8_11")
+    if balanced:
+        from timur.config import arena_speed, dash_limit
+    speed = arena_speed(mouse) if balanced else mouse.get("speed", 0)
     dash = "target" in order
     # При рывке последняя координата — клетка противника, мышь туда не входит.
     walked_steps = max(0, len(path) - 1) if dash else len(path)
@@ -57,7 +63,10 @@ def validate_order(order: dict, mice_by_id: dict, enemies: list[dict] | None = N
         target_enemy = enemy_by_id.get(order["target"])
         if target_enemy and path[-1] != target_enemy.get("position"):
             return "последняя клетка path должна совпадать с позицией цели"
-        max_dash = 8 + max(0, speed - 5) + (3 if order.get("boost") else 0)
+        boost = order.get("boost")
+        if balanced and boost and not mouse.get("pocket", {}).get("cheese"):
+            return "для усиленного рывка нужен сыр"
+        max_dash = dash_limit(mouse, boost) if balanced else 8 + max(0, speed - 5) + (3 if boost else 0)
         if walked_steps > max_dash:
             return f"длина рывка {walked_steps} больше допустимой дальности {max_dash}"
         if order.get("boost") not in (None, True, False):

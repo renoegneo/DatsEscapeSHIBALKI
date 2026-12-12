@@ -17,6 +17,16 @@ BELT_BONUS = 2
 DASH_RANGE = 8
 DASH_BOOST_RANGE = 11
 
+
+def arena_speed(mouse: dict) -> int:
+    # API speed already includes boots.
+    return mouse.get("speed", 8 + 2 * bool(mouse.get("equipment", {}).get("boots")))
+
+
+def dash_limit(mouse: dict, boost=False) -> int:
+    return 11 + max(0, arena_speed(mouse) - 8) + (3 if boost else 0)
+
+
 # Если известны точные координаты центра (выхода) в текущем раунде,
 # можно задать их через переменную окружения, например: "500,500"
 def read_position(name: str) -> tuple[int, int] | None:

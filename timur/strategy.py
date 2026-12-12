@@ -71,6 +71,13 @@ class BotStrategy:
             self.memory.carrier_id = carrier["id"] if carrier else None
 
     def decide_turn(self, arena: dict, *, trace: dict | None = None) -> dict:
+        balanced = "DATS_BALANCE_8_11" in self.flags
+        if balanced:
+            # Normalise incomplete recordings without mutating raw arena frames.
+            arena = {**arena, "mice": [
+                m if "speed" in m else dict(m, speed=config.arena_speed(m))
+                for m in arena.get("mice", [])
+            ]}
         together = "DATS_STAY_INWARD" in self.flags
         self.memory.update(
             arena, track_traps="DATS_TRAP_MEMORY" in self.flags,
@@ -153,7 +160,7 @@ class BotStrategy:
             fighters, enemies, self.memory,
             danger_cells, next_ball_cells, turn_no, zone,
             "DATS_GUARD_DASH" in self.flags, reserved=unavailable,
-            defend_allies=mice if defend else None, departing=departure,
+            defend_allies=mice if defend else None, departing=departure, balanced=balanced,
         ) if coordinated else {}
         for m in mice:
             attack = attacks.get(m["id"])
@@ -274,7 +281,7 @@ class BotStrategy:
                 continue
 
             if start_safe and "DATS_FACE_THREAT" in self.flags:
-                threat = approaching_threat(mouse, enemies, self.memory)
+                threat = approaching_threat(mouse, enemies, self.memory, balanced=balanced)
                 if threat is not None:
                     dx, dy = threat[0] - pos[0], threat[1] - pos[1]
                     if abs(dx) >= abs(dy):
@@ -297,7 +304,7 @@ class BotStrategy:
                     }
                     blocked_stops = reserved_end_cells | occupied
                 dash_cmd = try_dash_attack(
-                    mouse, enemies, self.memory, danger_cells, turn_no, reserved_stops=blocked_stops,
+                    mouse, enemies, self.memory, danger_cells, turn_no, reserved_stops=blocked_stops, balanced=balanced,
                 )
                 if dash_cmd and zone and len(dash_cmd["path"]) > 1:
                     if tuple(dash_cmd["path"][-2]) in zone & reserved_end_cells:

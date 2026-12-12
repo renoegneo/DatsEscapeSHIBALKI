@@ -17,7 +17,7 @@ def try_dash_attack(
     memory: WorldMemory,
     danger_cells: set[Point],
     turn_no: int,
-    *, reserved_stops: set[Point] | None = None, tactical: bool = False,
+    *, reserved_stops: set[Point] | None = None, tactical: bool = False, balanced: bool = False,
 ) -> dict | None:
     """Проверяет, может ли мышь выполнить выгодный атакующий рывок."""
     if mouse.get("dashCooldown", 0) > 0:
@@ -64,8 +64,13 @@ def try_dash_attack(
                 best_cmd = {"id": mid, "target": en["id"], "path": [list(epos)]}
             continue
 
-        boots = 2 if tactical and mouse.get("equipment", {}).get("boots") else 0
-        max_range = (config.DASH_BOOST_RANGE if cheese_count > 0 else config.DASH_RANGE) + boots
+        if balanced:
+            normal_range = config.dash_limit(mouse)
+            max_range = config.dash_limit(mouse, cheese_count > 0)
+        else:
+            boots = 2 if tactical and mouse.get("equipment", {}).get("boots") else 0
+            normal_range = config.DASH_RANGE + boots
+            max_range = (config.DASH_BOOST_RANGE if cheese_count > 0 else config.DASH_RANGE) + boots
         if manhattan(mpos, stop_cell) > max_range:
             continue
 
@@ -86,7 +91,7 @@ def try_dash_attack(
         # Готовый рывок цели может сместить её до удара. Короткий удар остаётся доступен.
         if reserved_stops is not None and en.get("dashCooldown") == 0 and len(path) > 2:
             continue
-        need_boost = len(path) > config.DASH_RANGE + boots
+        need_boost = len(path) > normal_range
         if need_boost and cheese_count <= 0:
             continue
 
@@ -112,7 +117,7 @@ def try_dash_attack(
     return best_cmd
 
 
-def approaching_threat(mouse: dict, enemies: list[dict], memory: WorldMemory) -> Point | None:
+def approaching_threat(mouse: dict, enemies: list[dict], memory: WorldMemory, *, balanced=False) -> Point | None:
     """Проверяет лично видимого противника с готовым рывком."""
     if mouse.get("immunityTurns", 0):
         return None
@@ -137,8 +142,12 @@ def approaching_threat(mouse: dict, enemies: list[dict], memory: WorldMemory) ->
         stop = (pos[0] - vx, pos[1] - vy)
         if stop in memory.walls:
             continue
-        limit = config.DASH_BOOST_RANGE if enemy.get("pocket", {}).get("cheese") else config.DASH_RANGE
-        limit += 2 if enemy.get("equipment", {}).get("boots") else 0
+        cheese = bool(enemy.get("pocket", {}).get("cheese"))
+        if balanced:
+            limit = config.dash_limit(enemy, cheese)
+        else:
+            limit = config.DASH_BOOST_RANGE if cheese else config.DASH_RANGE
+            limit += 2 if enemy.get("equipment", {}).get("boots") else 0
         if manhattan(target, stop) <= limit:
             threats.append((distance, target))
     return min(threats)[1] if threats else None
@@ -179,7 +188,7 @@ def threatens_group(enemy, allies, memory):
 
 
 def squad_attacks(mice, enemies, memory, danger, next_ball, turn_no, zone, guarded,
-                  *, reserved=(), defend_allies=None, departing=()):
+                  *, reserved=(), defend_allies=None, departing=(), balanced=False):
     """Plan simultaneous hits, sharing a target only from distinct landing cells."""
     if not enemies:
         return {}
@@ -213,13 +222,19 @@ def squad_attacks(mice, enemies, memory, danger, next_ball, turn_no, zone, guard
                     continue
             order = try_dash_attack(
                 mouse, [enemy], memory, danger, turn_no,
-                reserved_stops=occupied - {pos} if guarded else None, tactical=True,
+                reserved_stops=occupied - {pos} if guarded else None, tactical=True, balanced=balanced,
             )
             if not order:
                 continue
             steps = len(order["path"]) - 1
             if defend_allies is not None and steps > (2 if mid in departing else 5):
-                continue
+                # Long moves are for rescuing an ally, never for chasing a distant target.
+                if (not balanced or mid in departing or cargo or not enemy.get("dashCooldown")
+                        or not any(a["id"] != mid and manhattan(a["position"], target) <= 2
+                                   for a in defend_allies)
+                        or any(tuple(p) not in memory.visited_positions or tuple(p) in occupied
+                               for p in order["path"][:-1])):
+                    continue
             if cargo and (steps > 2 or any(tuple(p) not in memory.visited_positions
                                            for p in order["path"][:-1])):
                 continue

@@ -715,6 +715,48 @@ def reconnect_carrier(mice, cargo, memory, danger, turn_no, unavailable):
     return {mid: route}
 
 
+def intercept_route(mouse, allies, enemies, arena_size, memory, turn_no, danger, blocked):
+    """Approach a vulnerable opponent near the rim without leaving friendly support."""
+    pos = tuple(mouse["position"])
+    if (not arena_size or len(arena_size) != 2 or not all(type(v) is int and v >= 5 for v in arena_size)
+            or mouse.get("dashCooldown", 0) or mouse.get("hp", 100) <= 50
+            or mouse.get("pocket", {}).get("coins") or memory.is_looping(mouse["id"])):
+        return None
+    width, height = arena_size
+    if min(pos[0], pos[1], width - pos[0] - 1, height - pos[1] - 1) > min(width, height) // 8:
+        return None
+    allies = [tuple(a["position"]) for a in allies if a["id"] != mouse["id"]
+              and manhattan(pos, a["position"]) <= 6 and a.get("hp", 100) > 25]
+    if not allies:
+        return None
+    nearby = [e for e in enemies if manhattan(pos, e["position"]) <= 14]
+    if len(nearby) > len(allies) + 1:
+        return None
+    targets = [e for e in nearby if not e.get("immunityTurns") and manhattan(pos, e["position"]) > 4]
+    if not targets:
+        return None
+    enemy = min(targets, key=lambda e: (e.get("hp", 100), manhattan(pos, e["position"])))
+    target = tuple(enemy["position"])
+    gap = manhattan(pos, target)
+    recent = memory.recent_positions.get(mouse["id"], ())
+    goals = set()
+    for dx in range(-4, 5):
+        for dy in range(-4 + abs(dx), 5 - abs(dx)):
+            point = (pos[0] + dx, pos[1] + dy)
+            if point not in memory.visited_positions or point in blocked or point in recent:
+                continue
+            if not 3 <= manhattan(point, target) <= gap - 2:
+                continue
+            if any(manhattan(point, other["position"]) < 3 for other in nearby):
+                continue
+            if any(manhattan(point, ally) <= 6 for ally in allies):
+                goals.add(point)
+    if goals:
+        return bfs_path(pos, goals, memory, danger, turn_no, max_dist=min(4, mouse.get("speed", 5)),
+                        domain=memory.visited_positions, danger_steps=4)
+    return None
+
+
 class BotStrategy:
     """Основная стратегия отряда: разведка, сбор монет/экипировки, эвакуация и бой."""
 
@@ -1023,6 +1065,14 @@ class BotStrategy:
                     if support:
                         path = support
                         branch = "retreat" if retreat else "regroup"
+            if (path is None and start_safe and enemies and not must_evacuate
+                    and "DATS_INTERCEPT" in self.flags):
+                path = intercept_route(
+                    mouse, mice, enemies, arena.get("size"), self.memory, turn_no, danger_cells,
+                    reserved_end_cells | occupied_now | next_ball_cells | {avoid_stop},
+                )
+                if path:
+                    branch = "intercept"
             if path is None and guard and start_safe and (loaded_carrier or (
                 cover_needed and not scout and not coins and hp >= 75
             )):

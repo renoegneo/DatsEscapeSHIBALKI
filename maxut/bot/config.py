@@ -38,7 +38,8 @@ def feature_flag(name: str) -> bool:
 # Ручка настройки: двигаться группами, прикрывать союзников и отступать при перезарядке.
 # Ручка настройки: согласовать сбор сыра, снаряжения и близких мешков с лечением.
 # Ручка настройки: проверить путь к отрезанному носильщику силами одной свободной мыши.
-FEATURE_FLAGS = ("DATS_RECONNECT", "DATS_SUPPLIES", "DATS_FORMATION", "DATS_SQUAD_COMBAT", "DATS_TRAP_MEMORY", "DATS_CARRIER_LOOP_GUARD", "DATS_VISIBLE_ADVANCE", "DATS_SOLO_CARRIER_PROBE", "DATS_CARRIER_GUARD", "DATS_EXIT_ZONE", "DATS_SKIP_EMPTY_POST", "DATS_GUARD_DASH", "DATS_FACE_THREAT", "DATS_NAV_KNOWN")
+# Ручка настройки: подходить к видимым противникам у края по проверенному пути с поддержкой.
+FEATURE_FLAGS = ("DATS_INTERCEPT", "DATS_RECONNECT", "DATS_SUPPLIES", "DATS_FORMATION", "DATS_SQUAD_COMBAT", "DATS_TRAP_MEMORY", "DATS_CARRIER_LOOP_GUARD", "DATS_VISIBLE_ADVANCE", "DATS_SOLO_CARRIER_PROBE", "DATS_CARRIER_GUARD", "DATS_EXIT_ZONE", "DATS_SKIP_EMPTY_POST", "DATS_GUARD_DASH", "DATS_FACE_THREAT", "DATS_NAV_KNOWN")
 
 
 def enabled_flags() -> tuple[str, ...]:
